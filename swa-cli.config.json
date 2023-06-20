@@ -1,0 +1,14 @@
+{
+  "$schema": "https://aka.ms/azure/static-web-apps-cli/schema",
+  "configurations": {
+    "moedim-blog": {
+      "appLocation": ".",
+      "outputLocation": "out",
+      "appBuildCommand": "npm run build",
+      "run": "npm run dev",
+      "appDevserverUrl": "http://localhost:3000",
+      "appName": "moedim-blog",
+      "resourceGroup": "moedim-blog-rg"
+    }
+  }
+}

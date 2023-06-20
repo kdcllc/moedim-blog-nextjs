@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+    <channel>
+        <title><![CDATA[Your Name]]></title>
+        <description><![CDATA[Your Name]]></description>
+        <link>https://moedim.dev</link>
+        <generator>RSS for Node</generator>
+        <lastBuildDate>Tue, 20 Jun 2023 02:35:07 GMT</lastBuildDate>
+        <atom:link href="https://moedim.dev/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Land of Israel]]></title>
+            <description><![CDATA[Jewish people and the Land of Israel]]></description>
+            <link>/posts/land-of-israel</link>
+            <guid isPermaLink="true">/posts/land-of-israel</guid>
+            <category><![CDATA[israel]]></category>
+            <category><![CDATA[land]]></category>
+            <category><![CDATA[people of israel]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Mon, 19 Jun 2023 04:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[What is Messianic Judaism?]]></title>
+            <description><![CDATA[What make Messianic Judaism the part of the Jewish History]]></description>
+            <link>/posts/what-is-judaism</link>
+            <guid isPermaLink="true">/posts/what-is-judaism</guid>
+            <category><![CDATA[israel]]></category>
+            <category><![CDATA[judaism messianic]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Mon, 19 Jun 2023 04:00:00 GMT</pubDate>
+        </item>
+    </channel>
+</rss>
