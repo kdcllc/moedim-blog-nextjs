@@ -1,11 +1,3 @@
----
-type: page
-title: About
-date: 2023-06-19
----
-
-![Image](../public/images/logo.png)
-
 At [Moedim.dev](Modedim.dev), we recognize the significance of the moedim and their rich spiritual heritage. The moedim are sacred and appointed times that have been observed by the Jewish people for generations. They are not merely historical events but are living celebrations that hold profound spiritual meaning and relevance in our lives today.
 
 Our ministry seeks to explore and illuminate the significance of each moed through in-depth studies, educational materials, and insightful teachings. We aim to provide a platform where individuals can deepen their knowledge, experience the joy and blessings of observing the moedim, and find inspiration for their faith journey.
@@ -26,12 +18,4 @@ Thank you for visiting [Moedim.dev](Modedim.dev). We look forward to journeying 
 
 Shalom and blessings,
 
-[Moedim.dev](Modedim.dev) Team
----
-
-<div>
-  GitHub [@kdcllc](https://github.com/kdcllc)
-  <br />
-  <br />
-  Email info@moedim.dev
-</div>
+Moedim.dev Team
