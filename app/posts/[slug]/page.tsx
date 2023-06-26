@@ -10,11 +10,11 @@ const PostPage = (props: any) => {
     
     return (
         <div>
-            <div>
-                <h1>{post.data.title}</h1>
-                <p>{post.data.date}</p>
+            <div className="my-12 text-center">
+                <h1 className="text-2xl text-slate-600" >{post.data.title}</h1>
+                <p className="mt-2 text-slate-400">{post.data.date}</p>
             </div>
-           <article>
+           <article className="prose">
             <Markdown>{post.content}</Markdown>
            </article>
         </div>
