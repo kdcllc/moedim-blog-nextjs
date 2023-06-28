@@ -20,6 +20,13 @@ export default function RootLayout({
           {children}
           <Footer/>
            </div>
+
+
+        <noscript>
+          <img src="https://shynet.azurewebsites.net/ingress/2214bb5d-f26f-4817-8cd6-02b603964788/pixel.gif"/>
+        </noscript>
+        <script defer src="https://shynet.azurewebsites.net/ingress/2214bb5d-f26f-4817-8cd6-02b603964788/script.js"></script>
+        
         </body>
     </html>
   );
