@@ -23,9 +23,9 @@ export default function RootLayout({
 
 
         <noscript>
-          <img src="https://shynet.azurewebsites.net/ingress/2214bb5d-f26f-4817-8cd6-02b603964788/pixel.gif"/>
+            <img src="https://shynet.kingdavidconsulting.com/ingress/c3fee6ca-0559-4afc-bc81-49c63b4de30b/pixel.gif"/>
         </noscript>
-        <script defer src="https://shynet.azurewebsites.net/ingress/2214bb5d-f26f-4817-8cd6-02b603964788/script.js"></script>
+        <script defer src="https://shynet.kingdavidconsulting.com/ingress/c3fee6ca-0559-4afc-bc81-49c63b4de30b/script.js"></script>
         
         </body>
     </html>
