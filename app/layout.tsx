@@ -3,6 +3,7 @@ import Footer from "./components/Footer";
 import Head from "./components/Head";
 import Header from "./components/Header";
 import ClarityAnalytics from "./components/ClarityAnalytics";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function RootLayout({
   children
@@ -40,6 +41,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer/>
+          <ScrollToTop />
         </body>
     </html>
   );
