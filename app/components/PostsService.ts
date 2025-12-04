@@ -1,11 +1,20 @@
 import fs from "fs";
 import matter from "gray-matter";
-import { PostMetadata } from "./PostMetadata";
+import { PostMetadata, TagData } from "./PostMetadata";
 import { calculateReadingTime } from "./readingTime";
 
 const folder = "posts/";
 
 type SortOrder = 'asc' | 'desc';
+
+// Convert tag to URL-friendly slug
+const tagToSlug = (tag: string): string => {
+    return tag
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+};
 
 export const getPostMetadata = (sortOrder: SortOrder = 'desc'): PostMetadata[] => {
     const files = fs.readdirSync(folder);
@@ -17,13 +26,19 @@ export const getPostMetadata = (sortOrder: SortOrder = 'desc'): PostMetadata[] =
         const content = fs.readFileSync(`posts/${fileName}`, "utf8");
         const metadata = matter(content);
 
+        const tagString = metadata.data.tags || metadata.data.tag || '';
+        const tagsArray = typeof tagString === 'string' 
+            ? tagString.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag.length > 0)
+            : [];
+
         return {
             title: metadata.data.title,
             date: metadata.data.date,
             subtitle: metadata.data.subtitle,
             description: metadata.data.description,
             author: metadata.data.author,
-            tag: metadata.data.tags || metadata.data.tag,
+            tag: tagString,
+            tags: tagsArray,
             slug: fileName.replace(".md", ""),
             coverImage: metadata.data.coverImage,
             readingTime: calculateReadingTime(metadata.content),
@@ -54,4 +69,47 @@ export const getSlugParams = () => {
     return posts.map((post) => ({
         slug: post.slug,
     }));
+}
+
+export const getAllTags = (): TagData[] => {
+    const posts = getPostMetadata();
+    const tagMap = new Map<string, { tag: string; count: number }>();
+
+    posts.forEach(post => {
+        post.tags.forEach(tag => {
+            const normalizedTag = tag.toLowerCase();
+            const slug = tagToSlug(normalizedTag);
+            
+            if (tagMap.has(slug)) {
+                const existing = tagMap.get(slug)!;
+                existing.count++;
+            } else {
+                tagMap.set(slug, { tag: normalizedTag, count: 1 });
+            }
+        });
+    });
+
+    return Array.from(tagMap.entries())
+        .map(([slug, { tag, count }]) => ({ tag, slug, count }))
+        .sort((a, b) => b.count - a.count);
+}
+
+export const getPostsByTag = (tagSlug: string, sortOrder: SortOrder = 'desc'): PostMetadata[] => {
+    const allPosts = getPostMetadata(sortOrder);
+    
+    return allPosts.filter(post => 
+        post.tags.some(postTag => tagToSlug(postTag.toLowerCase()) === tagSlug)
+    );
+}
+
+export const getTagParams = () => {
+    const tags = getAllTags();
+    return tags.map((tagData) => ({
+        tag: tagData.slug,
+    }));
+}
+
+export const getTagBySlug = (slug: string): TagData | undefined => {
+    const tags = getAllTags();
+    return tags.find(t => t.slug === slug);
 }

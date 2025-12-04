@@ -13,6 +13,7 @@ export default function Header() {
         <div className="flex items-center gap-6">
           <nav className="nav">
             <Link href="/about" className="text-base font-medium text-stone-300 hover:text-amber-400 transition-colors">About</Link>
+            <Link href="/tags" className="text-base font-medium text-stone-300 hover:text-amber-400 transition-colors">Tags</Link>
             <Link href="/photos" className="text-base font-medium text-stone-300 hover:text-amber-400 transition-colors">Photos</Link>
           </nav>
           <ThemeToggle />
