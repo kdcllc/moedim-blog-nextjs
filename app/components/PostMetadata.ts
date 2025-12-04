@@ -7,4 +7,6 @@ export interface PostMetadata {
   tag: string;
   author: string;
   slug: string;
+  coverImage?: string;
+  readingTime?: string;
 }

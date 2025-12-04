@@ -1,9 +1,12 @@
 ---
+
 title: What is Messianic Judaism?
 date: 2023/6/19
 description: What make Messianic Judaism the part of the Jewish History
-tag: israel, judaism messianic
+tag: "israel, judaism messianic"
 author: You
+coverImage: /images/red-sea.jpg
+
 ---
 
 Messianic Judaism finds its connection to the Tanakh, the Hebrew Bible, through its emphasis on the fulfillment of messianic prophecies and the continuity of Jewish faith. One significant aspect that ties Messianic Judaism to the Tanakh is its belief in the resurrection from the dead, which has roots in the faith of Abraham.

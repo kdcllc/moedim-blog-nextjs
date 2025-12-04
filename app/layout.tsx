@@ -2,6 +2,7 @@ import "../styles/globals.css";
 import Footer from "./components/Footer";
 import Head from "./components/Head";
 import Header from "./components/Header";
+import ClarityAnalytics from "./components/ClarityAnalytics";
 
 export default function RootLayout({
   children
@@ -10,31 +11,35 @@ export default function RootLayout({
 }) {
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
         <head>
           <Head/>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function() {
+                  try {
+                    var theme = localStorage.getItem('theme');
+                    if (!theme) {
+                      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                    }
+                    if (theme === 'dark') {
+                      document.documentElement.classList.add('dark');
+                    }
+                    document.documentElement.setAttribute('data-theme', theme);
+                  } catch (e) {}
+                })();
+              `,
+            }}
+          />
         </head>
         <body>
-          <div className="mx-auto  max-w-2xl px-6">
+          <ClarityAnalytics />
           <Header/>
-          {children}
+          <main className="site-container">
+            {children}
+          </main>
           <Footer/>
-           </div>
-
-
-        <noscript>
-            <img src="https://shynet.kingdavidconsulting.com/ingress/c3fee6ca-0559-4afc-bc81-49c63b4de30b/pixel.gif"/>
-        </noscript>
-        <script defer src="https://shynet.kingdavidconsulting.com/ingress/c3fee6ca-0559-4afc-bc81-49c63b4de30b/script.js"></script>
-        
-        <iframe src="https://web.powerva.microsoft.com/environments/Default-97ceb2e5-d017-46b3-b5f7-7537b8d24ffa/bots/Default_moedimCopilot/webchat?__version__=2"  
-            style={{ 
-        width: '300px', 
-        height: '400px', 
-        position: 'fixed', 
-        right: '0px', 
-        bottom: '0px' 
-    }}></iframe>
         </body>
     </html>
   );

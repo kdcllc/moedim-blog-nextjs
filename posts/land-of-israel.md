@@ -1,9 +1,12 @@
 ---
+
 title: Land of Israel
 date: 2023/6/19
 description: Jewish people and the Land of Israel
-tag: israel, land, people of israel
+tag: "israel, land, people of israel"
 author: You
+coverImage: /images/wall.jpg
+
 ---
 
 The Tanakh, also known as the Hebrew Bible, holds immense significance for the Jewish people. It encompasses the foundational texts of Judaism, including the Torah (Pentateuch), Nevi'im (Prophets), and Ketuvim (Writings). The Tanakh is considered a sacred and authoritative scripture that reflects the history, laws, wisdom, and prophetic messages of the Jewish faith.
