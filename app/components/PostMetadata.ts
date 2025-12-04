@@ -5,8 +5,15 @@ export interface PostMetadata {
   subtitle: string;
   description: string;
   tag: string;
+  tags: string[];
   author: string;
   slug: string;
   coverImage?: string;
   readingTime?: string;
+}
+
+export interface TagData {
+  tag: string;
+  slug: string;
+  count: number;
 }
