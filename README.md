@@ -4,6 +4,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 
 ## ✨ Features
 
+- **Progressive Web App (PWA)**: Works offline and can be installed as an app
 - **Modern Dark Theme**: Jerusalem stone-inspired color palette with warm amber accents
 - **Cover Images**: Support for article cover images in post cards and article pages
 - **Reading Time**: Automatic calculation of estimated reading time (based on 200 WPM)
@@ -14,9 +15,26 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
 - **Typography**: Enhanced readability with 18px base font and prose styling
 
+## 📱 Offline Support
+
+This blog is a **Progressive Web App** that works offline:
+
+- Once visited, pages are cached and available offline
+- Can be installed on mobile and desktop as a standalone app
+- Service worker automatically caches pages, images, fonts, and assets
+- Smart caching strategy ensures fresh content when online
+
+For more details, see [docs/offline-support.md](docs/offline-support.md).
+
+**Note**: You'll need to provide PWA icons before building:
+
+- Create or convert an icon to 192x192px and save as `/public/images/icon-192.png`
+- Create or convert an icon to 512x512px and save as `/public/images/icon-512.png`
+
 ## 🚀 Tech Stack
 
 - **Framework**: Next.js 16.0.7 (React 19.2.1)
+- **PWA**: next-pwa with Workbox for offline support
 - **Styling**: Tailwind CSS 3.4.18 with Typography plugin
 - **Content**: Markdown with gray-matter frontmatter parsing
 - **Analytics**: @microsoft/clarity npm package
