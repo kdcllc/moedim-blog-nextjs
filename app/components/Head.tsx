@@ -19,6 +19,18 @@ export default function Head() {
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
 
+        {/* PWA Meta Tags */}
+        <meta name="application-name" content="Moedim Blog" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Moedim Blog" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="theme-color" content="#2563eb" />
+        
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/images/icon-192.png" />
+
         <link
             rel="alternate"
             type="application/rss+xml"
