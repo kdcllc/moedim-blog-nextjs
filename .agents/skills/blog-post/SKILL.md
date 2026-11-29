@@ -1,5 +1,5 @@
 ---
-name: moedim-dev-blog-post
+name: blog-post
 description: Write consistent, publish-ready blog posts for moedim.dev in its house voice (modeled on "A Jewish Kingdom"). Use for any moedim.dev post, feast article, Torah or Messiah teaching, or series entry.
 ---
 
