@@ -8,7 +8,7 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
 
 ### 1. Dependencies Added
 - **next-pwa**: Added PWA support with service worker and caching
-- **sharp**: Added as dev dependency for icon generation
+- **sharp**: Used for icon generation; resolved from existing `node_modules` (a transitive dependency of `next`), not a declared dependency
 
 ### 2. Configuration Files
 
@@ -52,9 +52,11 @@ Added entries to exclude generated service worker files:
 
 ### 5. Icons
 
-Generated PWA icons from existing logo:
-- `icon-192.png` (192x192px) - 8.7 KB
-- `icon-512.png` (512x512px) - 28 KB
+Icons are generated from the shofar SVG (`public/images/logo-mark.svg`):
+- `icon-192.png` (192x192px)
+- `icon-512.png` (512x512px)
+- `apple-touch-icon.png` (180x180px)
+- `favicon.ico` (16, 32 and 48px)
 
 These icons are used for:
 - App icon when installed
@@ -64,8 +66,9 @@ These icons are used for:
 ### 6. Scripts
 
 #### `scripts/generate-pwa-icons.js`
-Created utility script to generate PWA icons from source images.
+Utility script that renders the shofar mark (`public/images/logo-mark.svg`) onto a `#faf7f0` background and always regenerates `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `public/favicon.ico`.
 Can be run with: `npm run generate-icons`
+It needs `sharp`, which is resolved from the existing `node_modules`; if it is missing the script prints an install hint.
 
 ### 7. Documentation
 
@@ -174,7 +177,7 @@ These are excluded from git via `.gitignore`.
 
 ## Next Steps
 
-1. **Customize Icons**: Replace generated icons with custom designed versions
+1. **Customize Icons**: Icons are generated from `public/images/logo-mark.svg`; edit it and run `npm run generate-icons`
 2. **Test Installation**: Try installing on your phone/desktop
 3. **Monitor Cache**: Check Application tab in DevTools to see what's cached
 4. **Deploy**: Deploy to production to make PWA available to users
