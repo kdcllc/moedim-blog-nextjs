@@ -1,33 +1,31 @@
 import Image from 'next/image';
+import PageHero from '../components/PageHero';
+
+const photos = [
+  { src: '/images/wall.jpg', alt: 'Jerusalem Wailing Wall', caption: 'Jerusalem - Wailing Wall' },
+  { src: '/images/red-sea.jpg', alt: 'Red Sea', caption: 'Red Sea' },
+];
 
 export default function PhotosPage() {
   return (
-    <div className="py-8">
-      <h1 className="text-3xl font-bold mb-8">Photos</h1>
-      
-      <div className="space-y-12">
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Jerusalem - Wailing Wall</h2>
-          <Image
-            src="/images/wall.jpg"
-            alt="Jerusalem Wailing Wall"
-            width={1125}
-            height={750}
-            priority
-            className="rounded-lg shadow-lg"
-          />
-        </div>
+    <div>
+      <PageHero title="Photos" />
 
-        <div>
-          <h2 className="text-xl font-semibold mb-4">Red Sea</h2>
-          <Image
-            src="/images/red-sea.jpg"
-            alt="Red Sea"
-            width={1125}
-            height={750}
-            className="rounded-lg shadow-lg"
-          />
-        </div>
+      <div className="space-y-12">
+        {photos.map((photo, i) => (
+          <figure key={photo.src}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={1125}
+              height={750}
+              sizes="(min-width: 1024px) 896px, 100vw"
+              priority={i === 0}
+              className="w-full h-auto rounded-xl border border-line"
+            />
+            <figcaption className="mt-3 text-sm text-ink-muted">{photo.caption}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   );

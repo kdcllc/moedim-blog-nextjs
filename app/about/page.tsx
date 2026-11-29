@@ -1,14 +1,14 @@
+import PageHero from "../components/PageHero";
+
 const AboutPage = () => {
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-12 pb-8 border-b border-stone-700">
-        <h1 className="text-4xl md:text-5xl font-bold text-stone-50 mb-4 leading-tight">About Moedim.dev</h1>
-        <p className="text-lg text-stone-300 leading-relaxed">
-          Perspectives on Faith, History, and Life through the lens of Messianic Judaism
-        </p>
-      </div>
+    <>
+      <PageHero
+        title="About Moedim.dev"
+        description="Perspectives on Faith, History, and Life through the lens of Messianic Judaism"
+      />
 
-      <article className="prose prose-lg prose-invert prose-headings:text-stone-100 prose-p:text-stone-200 prose-a:text-amber-400 prose-p:leading-relaxed prose-strong:text-stone-100 max-w-none">
+      <article className="prose prose-lg mx-auto max-w-[43rem]">
         
         <h2>Definition and Core Beliefs of Messianic Judaism</h2>
         
@@ -88,9 +88,9 @@ const AboutPage = () => {
           significance of Israel and the Hebrew Bible in its theology and community life.
         </p>
 
-        <div className="mt-12 p-6 bg-stone-800 border border-stone-700 rounded-xl">
-          <h3 className="text-amber-400 mb-3">About This Blog</h3>
-          <p className="text-stone-300 mb-0">
+        <div className="card mt-12 p-6 bg-surface-muted">
+          <h3 className="text-accent mt-0 mb-3">About This Blog</h3>
+          <p className="mb-0">
             Moedim.dev is dedicated to sharing essays, photos, and reflections on Judaism, Israel, and the 
             intersection of faith and history. Through these writings, we explore the rich heritage of the 
             Jewish people and the fulfillment of God's promises through Yeshua the Messiah.
@@ -98,7 +98,7 @@ const AboutPage = () => {
         </div>
 
       </article>
-    </div>
+    </>
   );
 };
 

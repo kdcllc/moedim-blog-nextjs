@@ -5,7 +5,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 ## ✨ Features
 
 - **Progressive Web App (PWA)**: Works offline and can be installed as an app
-- **Modern Dark Theme**: Jerusalem stone-inspired color palette with warm amber accents
+- **Light / Dark / System Theme**: Jerusalem stone-inspired color palette with warm amber accents; a three-way toggle saves the choice in `localStorage` (key `theme`), System follows the OS live, and a pre-paint script avoids a flash
 - **Cover Images**: Support for article cover images in post cards and article pages
 - **Reading Time**: Automatic calculation of estimated reading time (based on 200 WPM)
 - **Responsive Design**: Mobile-first design with Tailwind CSS
@@ -13,7 +13,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
-- **Typography**: Enhanced readability with 18px base font and prose styling
+- **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
 
@@ -26,10 +26,7 @@ This blog is a **Progressive Web App** that works offline:
 
 For more details, see [docs/offline-support.md](docs/offline-support.md).
 
-**Note**: You'll need to provide PWA icons before building:
-
-- Create or convert an icon to 192x192px and save as `/public/images/icon-192.png`
-- Create or convert an icon to 512x512px and save as `/public/images/icon-512.png`
+**Note**: The PWA icons are committed to the repository. To regenerate them, run `npm run generate-icons`: it renders `public/images/logo-mark.svg` onto `#faf7f0` and rewrites `public/images/icon-192.png`, `public/images/icon-512.png`, `public/images/apple-touch-icon.png` and `public/favicon.ico`. The script uses `sharp` from the existing `node_modules` (it is not a declared dependency) and prints an install hint if it is missing.
 
 ## 🚀 Tech Stack
 
@@ -151,7 +148,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests run with `node --test scripts/check-generated-feeds.test.js` (they are not run in CI).
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests run with `node --test scripts/check-generated-feeds.test.js` (they are not run in CI); `node --test 'scripts/*.test.js'` also runs `scripts/ui-theme.test.js`.
 
 ### Manual Deployment Steps (fallback)
 
@@ -183,20 +180,28 @@ npx @azure/static-web-apps-cli@latest start
 
 ## 🎨 Design System
 
-### Color Palette (Jerusalem Stone Theme)
+### Color Tokens (Jerusalem Stone Theme)
 
-- **Background**: Dark stone (rgb(41 37 36))
-- **Text**: Light stone (rgb(250 250 249))
-- **Accent**: Amber (rgb(133 77 14) / rgb(251 191 36))
-- **Cards**: Stone-800 with hover effects
+Colors are semantic tokens defined in `styles/globals.css` as space-separated RGB triplets: `--canvas`, `--surface`, `--surface-muted`, `--ink`, `--ink-muted`, `--ink-subtle`, `--line`, `--accent`, `--accent-strong`, `--accent-solid`, `--on-accent` and `--ring`. Light values live in `:root`, dark values in `.dark`. `tailwind.config.js` exposes them as Tailwind colors (`bg-canvas`, `text-ink`, `border-line`, `text-accent`, ...). Shared classes: `.btn`, `.btn-outline`, `.card`, `.chip`, `.page-hero`, `.skip-link`. Prose is themed through the `--tw-prose-*` variables.
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| Canvas (background) | rgb(250 247 240) / `#faf7f0` | rgb(28 25 23) / `#1c1917` |
+| Ink (text) | rgb(41 37 36) | rgb(245 245 244) |
+| Accent (links) | rgb(146 64 14) | rgb(251 191 36) |
+| Accent solid (buttons) | rgb(180 83 9) / `#b45309` | rgb(217 119 6) |
+
+### Theme Toggle
+
+The header has a Light / Dark / System toggle (`ThemeToggle.tsx`). The choice is stored in `localStorage` under `theme`; System follows the OS setting live. `app/components/theme-init.js` runs before first paint and sets the `dark` class on `<html>`, so there is no flash of the wrong theme.
 
 ### Typography
 
 - **Base Font Size**: 18px
 - **Line Height**: 1.7
-- **Headings**: Stone-50 to Stone-100
-- **Body Text**: Stone-200 to Stone-300
-- **Links**: Amber-400
+- **Sans (`--font-sans`)**: Inter, self-hosted from `public/fonts` via `next/font/local`
+- **Serif (`--font-serif`)**: Source Serif 4 via `next/font/google` (downloaded at build time), used for headings and prose
+- **Colors**: ink tokens for text and `accent` for links, in both themes
 
 ## 📋 Project Structure
 
@@ -211,6 +216,15 @@ moedim-blog-nextjs/
 │   ├── components/         # Reusable components
 │   │   ├── Header.tsx      # Navigation with theme toggle
 │   │   ├── Footer.tsx      # Site footer
+│   │   ├── NavLinks.tsx    # Navigation links with active-page indicator
+│   │   ├── ThemeToggle.tsx # Light / Dark / System toggle
+│   │   ├── theme-init.js   # Pre-paint theme script (avoids flash)
+│   │   ├── Logo.tsx        # Shofar mark + "Moedim.dev" wordmark
+│   │   ├── ShofarMark.tsx  # Inline SVG shofar mark
+│   │   ├── TagChip.tsx     # Tag link chip
+│   │   ├── PostMeta.tsx    # Post date and reading time
+│   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
+│   │   ├── PostNav.tsx     # Previous / next post links
 │   │   ├── PostPreview.tsx # Post card component
 │   │   ├── PostsService.ts # Post data fetching
 │   │   ├── PostMetadata.ts # TypeScript interface
@@ -220,11 +234,12 @@ moedim-blog-nextjs/
 │   ├── posts/[slug]/       # Dynamic post pages
 │   ├── about/              # About page
 │   ├── photos/             # Photos page
+│   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── layout.tsx          # Root layout
 │   └── page.tsx            # Homepage
 ├── posts/                  # Markdown blog posts
 ├── public/
-│   ├── images/             # Images for posts
+│   ├── images/             # Images for posts, PWA icons, logo-mark.svg
 │   ├── fonts/              # Custom fonts
 │   ├── feed.xml            # RSS feed (generated)
 │   └── sitemap.xml         # Sitemap (generated)
@@ -232,15 +247,16 @@ moedim-blog-nextjs/
 │   └── globals.css         # Global styles & theme tokens
 └── scripts/
     ├── gen-rss.js                  # RSS feed generation (runs as part of build)
-    ├── generate-pwa-icons.js       # PWA icon generation
+    ├── generate-pwa-icons.js       # PWA icon generation (npm run generate-icons)
     ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
-    └── check-generated-feeds.test.js # Tests for the feed check
+    ├── check-generated-feeds.test.js # Tests for the feed check
+    └── ui-theme.test.js            # Tests for theme tokens, theme script, logo, icons, manifest
 ```
 
 ## 🔧 Configuration Files
 
 - `next.config.js`: Next.js configuration (static export)
-- `tailwind.config.js`: Tailwind with dark mode class strategy
+- `tailwind.config.js`: Tailwind with dark mode class strategy; semantic color tokens and font families
 - `tsconfig.json`: TypeScript configuration
 - `next-sitemap.config.js`: Sitemap generation
 - `staticwebapp.config.json`: Azure SWA configuration

@@ -8,7 +8,7 @@ const folder = "posts/";
 type SortOrder = 'asc' | 'desc';
 
 // Convert tag to URL-friendly slug
-const tagToSlug = (tag: string): string => {
+export const tagToSlug = (tag: string): string => {
     return tag
         .toLowerCase()
         .trim()

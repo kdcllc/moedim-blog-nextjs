@@ -1,23 +1,30 @@
+import Link from "next/link";
+
 const appVersion = process.env.NEXT_PUBLIC_APP_VERSION;
 const commitSha = process.env.NEXT_PUBLIC_COMMIT_SHA;
 
+const linkClass = "inline-block py-1.5 rounded transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
 export default function Footer() {
     return (
-        <footer className="mt-16 border-t border-stone-200 dark:border-stone-800">
-            <div className="site-container py-8 flex items-center justify-between text-sm text-stone-500 dark:text-stone-400">
+        <footer className="mt-auto border-t border-line bg-surface">
+            <div className="site-container flex flex-col gap-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
                 <p>
                     © {new Date().getFullYear()} Moedim.dev
                     {appVersion && (
-                        <span className="ml-2 text-stone-400 dark:text-stone-500" title="Site version">
+                        <span className="ml-2 text-ink-subtle" title="Site version">
                             · v{appVersion}{commitSha ? ` · ${commitSha}` : ''}
                         </span>
                     )}
                 </p>
-                <p>
-                    <a className="hover:text-amber-700 dark:hover:text-amber-400 transition-colors" href="https://kingdavidconsulting.com" target="_blank" rel="noreferrer">
+                <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <a className={linkClass} href="/feed.xml">RSS</a>
+                    <Link className={linkClass} href="/about">About</Link>
+                    <Link className={linkClass} href="/tags">Tags</Link>
+                    <a className={linkClass} href="https://kingdavidconsulting.com" target="_blank" rel="noopener noreferrer">
                         King David Consulting LLC
                     </a>
-                </p>
+                </nav>
             </div>
         </footer>
     );

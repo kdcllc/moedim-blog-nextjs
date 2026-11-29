@@ -8,12 +8,11 @@ export default function Head() {
 
     return (
     <>
-        <title>{meta.title}</title>
         <meta content="width=device-width, initial-scale=1" name="viewport" />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/images/logo-mark.svg" type="image/svg+xml" />
         
         <meta name="robots" content="follow, index" />
-        <meta name="description" content={meta.description} />
         <meta property="og:site_name" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:title" content={meta.title} />
@@ -26,24 +25,18 @@ export default function Head() {
         <meta name="apple-mobile-web-app-title" content="Moedim Blog" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f0" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1917" />
         
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/images/icon-192.png" />
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
 
         <link
             rel="alternate"
             type="application/rss+xml"
             title="RSS"
             href="/feed.xml"
-        />
-
-        <link
-          rel="preload"
-          href="/fonts/Inter-roman.latin.var.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
         />
     </>
   );
