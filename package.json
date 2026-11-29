@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next",
+    "dev": "next dev --webpack",
     "build": "node ./scripts/gen-rss.js && next build --webpack",
     "postbuild": "next-sitemap",
     "start": "npx serve@latest out",
-    "debug": "NODE_OPTIONS='--inspect' next dev",
+    "debug": "NODE_OPTIONS='--inspect' next dev --webpack",
     "clean": "rimraf .next .turbo dist out",
     "import:xml": "node ./scripts/import-xml.js",
     "generate-icons": "node ./scripts/generate-pwa-icons.js"
