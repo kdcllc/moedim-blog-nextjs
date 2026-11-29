@@ -39,7 +39,7 @@ For more details, see [docs/offline-support.md](docs/offline-support.md).
 - **Content**: Markdown with gray-matter frontmatter parsing
 - **Analytics**: @microsoft/clarity npm package
 - **TypeScript**: 5.9.3
-- **Deployment**: Azure Static Web Apps (via CLI)
+- **Deployment**: Azure Static Web Apps (GitHub Actions; SWA CLI as manual fallback)
 
 ## 📝 Writing Articles
 
@@ -125,7 +125,37 @@ npm run clean
 
 ## 📦 Deployment
 
-### Manual Deployment Steps
+### Automated CI/CD (GitHub Actions)
+
+**Pull request checks** (`.github/workflows/ci.yml`) run on every pull request to `master`, using the Node version from `.nvmrc` (22):
+
+1. `npm ci`
+2. `npx tsc --noEmit`
+3. `npm run build`
+4. `node scripts/check-generated-feeds.js`
+5. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
+
+**Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build, copies `staticwebapp.config.json` into `out/`, and uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1`. The job uses the GitHub environment `production` (<https://moedim.dev>).
+
+**Required secret**: `AZURE_STATIC_WEB_APPS_API_TOKEN`. Add it **before the first merge to `master`**, otherwise every Deploy run fails at the guard step. Get the token with:
+
+```bash
+az staticwebapp secrets list --name moedim-blog --resource-group moedim-blog-rg --query properties.apiKey -o tsv
+```
+
+Recommended: store it as an **environment secret** on the `production` environment and restrict that environment's deployment branches to `master` (Settings → Environments), because a repository secret is readable by workflows running on any branch. A repository secret (Settings → Secrets and variables → Actions) also works.
+
+**Generated feed check**: after `npm run build`, compare the regenerated `public/feed.xml` and `public/sitemap*.xml` post URLs with the committed versions (timestamps and ordering are ignored):
+
+```bash
+node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
+```
+
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests run with `node --test scripts/check-generated-feeds.test.js` (they are not run in CI).
+
+### Manual Deployment Steps (fallback)
+
+The steps below remain available if you need to deploy without GitHub Actions.
 
 **1. Build the project:**
 
@@ -168,14 +198,15 @@ npx @azure/static-web-apps-cli@latest start
 - **Body Text**: Stone-200 to Stone-300
 - **Links**: Amber-400
 
-## 🗑️ Removed Features
-
-- **Scripts Folder**: The `scripts/` folder has been removed as part of the project updates. Please refer to the updated project structure for current components and utilities.
-
 ## 📋 Project Structure
 
 ```text
 moedim-blog-nextjs/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml          # Pull request checks
+│       └── deploy.yml      # Deploy to Azure Static Web Apps
+├── .nvmrc                  # Node version (22)
 ├── app/
 │   ├── components/         # Reusable components
 │   │   ├── Header.tsx      # Navigation with theme toggle
@@ -199,7 +230,11 @@ moedim-blog-nextjs/
 │   └── sitemap.xml         # Sitemap (generated)
 ├── styles/
 │   └── globals.css         # Global styles & theme tokens
-└── scripts/                # (removed)
+└── scripts/
+    ├── gen-rss.js                  # RSS feed generation (runs as part of build)
+    ├── generate-pwa-icons.js       # PWA icon generation
+    ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
+    └── check-generated-feeds.test.js # Tests for the feed check
 ```
 
 ## 🔧 Configuration Files
@@ -210,6 +245,9 @@ moedim-blog-nextjs/
 - `next-sitemap.config.js`: Sitemap generation
 - `staticwebapp.config.json`: Azure SWA configuration
 - `swa-cli.config.json`: SWA CLI settings
+- `.nvmrc`: Node version (`22`) used locally and by the CI/CD workflows
+- `.github/workflows/ci.yml`: Pull request checks
+- `.github/workflows/deploy.yml`: Production deployment to Azure Static Web Apps
 
 ## 📊 Analytics
 
@@ -221,7 +259,7 @@ Microsoft Clarity is integrated for visitor analytics:
 
 ## 🔒 Security
 
-- Zero npm audit vulnerabilities
+- `npm audit --audit-level=high` runs on every pull request as an advisory CI check (results appear in the job summary and as a warning; it never fails the PR)
 - Cookie override for security patches
 - CVE-2025-66478 (Next.js) patched
 - CVE-2025-55182 (React RSC) patched

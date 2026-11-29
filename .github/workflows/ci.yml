@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      SITE_URL: https://moedim.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        id: install
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Check generated feeds
+        run: node scripts/check-generated-feeds.js
+
+      - name: Audit dependencies (advisory)
+        id: audit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          # Advisory only: capture the exit code, report it, never fail the job.
+          audit_exit=0
+          audit_output="$(npm audit --audit-level=high 2>&1)" || audit_exit=$?
+          printf '%s\n' "$audit_output"
+          {
+            echo "## npm audit"
+            echo
+            echo '```'
+            printf '%s\n' "$audit_output"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$audit_exit" -ne 0 ]; then
+            vuln_re='[1-9][0-9]* ([a-z]+ severity )?vulnerabilit(y|ies)'
+            if [[ $audit_output =~ $vuln_re ]]; then
+              echo "::warning::npm audit reported high or critical vulnerabilities (exit code ${audit_exit}); see the job summary."
+            else
+              echo "::warning::npm audit could not complete (exit code ${audit_exit}); see the job summary."
+            fi
+          fi
+          exit 0
