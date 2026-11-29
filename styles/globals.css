@@ -2,112 +2,158 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens - Jerusalem stone inspired */
+/* Theme tokens - Jerusalem stone. Values are space-separated RGB triplets. */
 :root {
-	--bg: 41 37 36; /* dark stone background */
-	--fg: 250 250 249; /* light text */
-	--muted: 168 162 158; /* stone-400 */
-	--brand: 133 77 14; /* amber-800 */
-	--accent: 217 119 6; /* amber-600 */
-	--card-bg: 57 50 46; /* darker warm card background */
-	--border: 68 64 60; /* stone-700 */
-	font-size: 18px; /* base font size */
-	line-height: 1.7; /* improved line height for readability */
+	--canvas: 250 247 240;
+	--surface: 255 253 248;
+	--surface-muted: 243 238 228;
+	--ink: 41 37 36;
+	--ink-muted: 87 83 78;
+	--ink-subtle: 113 106 100;
+	--line: 226 219 205;
+	--accent: 146 64 14;
+	--accent-strong: 120 53 15;
+	--accent-solid: 180 83 9;
+	--on-accent: 255 255 255;
+	--ring: 180 83 9;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: 41 37 36;
-		--fg: 250 250 249;
-		--muted: 168 162 158;
-		--brand: 133 77 14;
-		--accent: 217 119 6;
-		--card-bg: 57 50 46;
-		--border: 68 64 60;
+.dark {
+	--canvas: 28 25 23;
+	--surface: 41 37 36;
+	--surface-muted: 57 50 46;
+	--ink: 245 245 244;
+	--ink-muted: 214 211 209;
+	--ink-subtle: 168 162 158;
+	--line: 68 64 60;
+	--accent: 251 191 36;
+	--accent-strong: 252 211 77;
+	--accent-solid: 217 119 6;
+	--on-accent: 28 25 23;
+	--ring: 251 191 36;
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+		font-size: 18px;
+		line-height: 1.7;
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+	}
+
+	html.dark {
+		color-scheme: dark;
+	}
+
+	html,
+	body {
+		min-height: 100%;
+	}
+
+	body {
+		@apply bg-canvas text-ink font-sans;
+	}
+
+	:focus-visible {
+		outline: 2px solid rgb(var(--ring));
+		outline-offset: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
+		}
 	}
 }
 
-html,
-body {
-	min-height: 100%;
-	background-color: rgb(var(--bg));
-	color: rgb(var(--fg));
-	scroll-behavior: smooth;
-	font-size: 18px;
-	line-height: 1.7;
-}
+@layer components {
+	.site-container {
+		@apply mx-auto max-w-3xl px-6 lg:max-w-4xl;
+	}
 
-/* Support explicit theme via data-theme on html */
-html[data-theme="dark"] {
-	--bg: 41 37 36;
-	--fg: 250 250 249;
-	--muted: 168 162 158;
-	--brand: 133 77 14;
-	--accent: 217 119 6;
-	--card-bg: 57 50 46;
-	--border: 68 64 60;
-}
+	.btn {
+		@apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg bg-accent-solid px-5 py-2 font-medium text-on-accent shadow-sm transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+	}
 
-/* Container */
-.site-container {
-	@apply mx-auto max-w-3xl px-6 lg:max-w-4xl;
-}
+	.btn-outline {
+		@apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg border border-line bg-transparent px-5 py-2 font-medium text-accent transition-colors hover:bg-surface-muted hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+	}
 
-/* Prose: use typography classes directly on elements */
+	.card {
+		@apply block rounded-xl border border-line bg-surface p-6 shadow-sm transition-colors hover:border-accent has-[h2_a:focus-visible]:outline has-[h2_a:focus-visible]:outline-2 has-[h2_a:focus-visible]:outline-offset-2 has-[h2_a:focus-visible]:outline-ring;
+	}
 
-/* Buttons */
-.btn {
-	@apply inline-flex items-center rounded-lg bg-amber-700 px-4 py-2 text-white shadow-sm transition-colors hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-400;
-}
+	.chip {
+		@apply inline-flex items-center rounded-full bg-surface-muted px-3 py-1 text-sm text-accent transition-colors hover:text-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+	}
 
-/* Post cards */
-.post-card {
-	@apply block border border-stone-700 bg-stone-800 rounded-xl p-8 shadow-sm hover:shadow-md transition-all hover:border-amber-600;
-}
+	.page-hero {
+		@apply rounded-2xl border border-line bg-surface-muted p-6 sm:p-10 md:p-12;
+	}
 
-.post-card h3 {
-	@apply text-xl font-bold mb-3 text-amber-500;
-}
+	.skip-link {
+		@apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-on-accent;
+	}
 
-.post-card p {
-	@apply text-base leading-relaxed text-stone-300;
-}
+	/* Prose theming: maps typography plugin variables to tokens (no prose-invert needed) */
+	.prose {
+		--tw-prose-body: rgb(var(--ink-muted));
+		--tw-prose-headings: rgb(var(--ink));
+		--tw-prose-lead: rgb(var(--ink));
+		--tw-prose-links: rgb(var(--accent));
+		--tw-prose-bold: rgb(var(--ink));
+		--tw-prose-counters: rgb(var(--ink-subtle));
+		--tw-prose-bullets: rgb(var(--ink-subtle));
+		--tw-prose-hr: rgb(var(--line));
+		--tw-prose-quotes: rgb(var(--ink));
+		--tw-prose-quote-borders: rgb(var(--accent-solid));
+		--tw-prose-captions: rgb(var(--ink-subtle));
+		--tw-prose-code: rgb(var(--accent));
+		--tw-prose-pre-code: rgb(var(--ink));
+		--tw-prose-pre-bg: rgb(var(--surface-muted));
+		--tw-prose-th-borders: rgb(var(--line));
+		--tw-prose-td-borders: rgb(var(--line));
+		overflow-wrap: break-word;
+		@apply font-serif;
+	}
 
-/* Header */
-.brand {
-	@apply flex items-center gap-3;
-}
+	.prose h1,
+	.prose h2,
+	.prose h3,
+	.prose h4,
+	.prose h5,
+	.prose h6 {
+		@apply font-serif;
+	}
 
-.nav {
-	@apply flex items-center gap-6 text-sm text-stone-600 dark:text-stone-300;
-}
+	.prose a:hover {
+		color: rgb(var(--accent-strong));
+	}
 
-.nav a {
-	@apply hover:text-amber-700 dark:hover:text-amber-400 transition-colors;
-}
+	.prose pre {
+		@apply overflow-x-auto rounded-lg border border-line bg-surface-muted p-4 font-mono;
+	}
 
-/* Logo tile: helps logo stand out on dark backgrounds */
-.logo-tile {
-	@apply rounded-lg border border-stone-700 bg-stone-800 shadow-sm flex items-center justify-center overflow-hidden;
-}
+	.prose code {
+		@apply rounded bg-surface-muted px-1 py-0.5 font-mono;
+	}
 
-/* Code blocks */
-pre, code {
-	@apply font-mono;
-}
-pre {
-	@apply bg-stone-50 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg p-4 overflow-x-auto;
-}
-code {
-	@apply bg-stone-100 dark:bg-stone-800 rounded px-1 py-0.5 text-amber-700 dark:text-amber-400;
-}
+	.prose code::before,
+	.prose code::after {
+		content: none;
+	}
 
-/* Pull quotes */
-.pull-quote {
-	@apply border-l-4 border-amber-700 dark:border-amber-400 pl-4 italic text-lg text-stone-700 dark:text-stone-200 my-6;
-}
-
-/* Link previews (simple) */
-.link-card {
-	@apply block border border-stone-200 dark:border-stone-800 rounded-lg p-4 hover:border-amber-400 transition-colors;
+	.prose pre code {
+		@apply bg-transparent p-0 text-ink;
+	}
 }

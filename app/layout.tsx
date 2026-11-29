@@ -1,9 +1,26 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Metadata } from "next";
 import "../styles/globals.css";
 import Footer from "./components/Footer";
 import Head from "./components/Head";
 import Header from "./components/Header";
 import ClarityAnalytics from "./components/ClarityAnalytics";
 import ScrollToTop from "./components/ScrollToTop";
+import { sans, serif } from "./fonts";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Moedim.dev - Appointed Times",
+    template: "%s — Moedim.dev",
+  },
+  description: "Messianic Judaism and beyond",
+};
+
+const themeInit = fs.readFileSync(
+  path.join(process.cwd(), "app/components/theme-init.js"),
+  "utf8"
+);
 
 export default function RootLayout({
   children
@@ -12,32 +29,16 @@ export default function RootLayout({
 }) {
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
         <head>
+          <script dangerouslySetInnerHTML={{ __html: themeInit }} />
           <Head/>
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                (function() {
-                  try {
-                    var theme = localStorage.getItem('theme');
-                    if (!theme) {
-                      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    if (theme === 'dark') {
-                      document.documentElement.classList.add('dark');
-                    }
-                    document.documentElement.setAttribute('data-theme', theme);
-                  } catch (e) {}
-                })();
-              `,
-            }}
-          />
         </head>
-        <body>
+        <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
+          <a href="#main" className="skip-link">Skip to content</a>
           <ClarityAnalytics />
           <Header/>
-          <main className="site-container">
+          <main id="main" tabIndex={-1} className="site-container w-full flex-1 py-8 md:py-12 focus:outline-none">
             {children}
           </main>
           <Footer/>
