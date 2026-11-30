@@ -57,6 +57,16 @@ const serwist = new Serwist({
                 plugins: [
                     new ExpirationPlugin({ maxEntries: 64, maxAgeSeconds: 30 * DAY, maxAgeFrom: "last-used" }),
                     {
+                        // /search?q=...&tag=... is one client-rendered shell: read and write it under the bare "/search" key.
+                        cacheKeyWillBeUsed: async ({ request }) => {
+                            const u = new URL(request.url);
+                            if (u.origin === self.location.origin && (u.pathname === "/search" || u.pathname === "/search/" || u.pathname === "/search.html")) {
+                                return new Request(u.origin + "/search");
+                            }
+                            return request;
+                        },
+                    },
+                    {
                         // A redirected response cannot be used for a navigation; rebuild it without the flag.
                         cachedResponseWillBeUsed: async ({ cachedResponse }) =>
                             cachedResponse?.redirected
@@ -129,11 +139,11 @@ self.addEventListener("activate", () => { // pages-refresh
     void refresh.catch(() => {});
 });
 
-// Warm the "pages" cache with "/" so the home page works offline even if never visited under SW control.
+// Warm the "pages" cache with "/" and "/search" so the home page and the search shell work offline even if never visited under SW control.
 self.addEventListener("install", (event) => {
     event.waitUntil(
         Promise.race([
-            caches.open("pages").then((c) => c.add("/")),
+            caches.open("pages").then((c) => Promise.allSettled([c.add("/"), c.add("/search")])),
             new Promise<void>((r) => setTimeout(r, 10000)),
         ]).catch(() => {})
     );

@@ -52,3 +52,4 @@ _memory/loop/breaker-state.json
 _memory/loop/ledger.jsonl
 _memory/loop/attempts/
 /AGENTS.md
+public/search-index.json

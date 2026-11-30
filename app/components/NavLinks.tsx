@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ThemeToggle from './ThemeToggle';
+import SearchTrigger from './search/SearchTrigger';
 
 const LINKS = [
   { href: '/about', label: 'About' },
-  { href: '/tags', label: 'Tags' },
+  { href: '/search', label: 'Search' },
   { href: '/photos', label: 'Photos' },
 ];
 
@@ -64,10 +65,10 @@ export default function NavLinks() {
   return (
     <>
       {/* Desktop */}
-      <div className="hidden items-center gap-4 md:flex">
+      <div className="hidden items-center gap-3 md:flex lg:gap-4">
         <nav aria-label="Main">
           <ul className="flex items-center gap-2">
-            {LINKS.map(({ href, label }) => {
+            {LINKS.filter((l) => l.href !== '/search').map(({ href, label }) => {
               const active = isActive(pathname, href);
               return (
                 <li key={href}>
@@ -89,20 +90,22 @@ export default function NavLinks() {
             })}
           </ul>
         </nav>
+        <SearchTrigger />
         <ThemeToggle />
       </div>
 
       {/* Mobile */}
-      <div id="mobile-nav" className="md:hidden">
+      <div id="mobile-nav" className="flex items-center md:hidden">
         {/* No-JS fallback: show the links statically, hide the inert controls. */}
         <noscript>
           <style
             dangerouslySetInnerHTML={{
               __html:
-                '@media (max-width:767px){#mobile-menu[hidden]{display:block!important}button[aria-controls="mobile-menu"],#mobile-menu [role="radiogroup"]{display:none!important}#site-header{position:static}#site-header-row{flex-wrap:wrap;height:auto;padding-block:.5rem}#mobile-nav{width:100%}#mobile-menu{position:static;box-shadow:none;border-bottom:0}#mobile-menu .site-container{padding-inline:0}}',
+                '#site-header button[data-search-trigger]{display:none!important}@media (max-width:767px){#mobile-menu[hidden]{display:block!important}button[aria-controls="mobile-menu"],#mobile-nav button[data-search-trigger],#mobile-menu [role="radiogroup"]{display:none!important}#site-header{position:static}#site-header-row{flex-wrap:wrap;height:auto;padding-block:.5rem}#mobile-nav{width:100%;display:block}#mobile-menu{position:static;box-shadow:none;border-bottom:0}#mobile-menu .site-container{padding-inline:0}}',
             }}
           />
         </noscript>
+        <SearchTrigger shortcuts={false} />
         <button
           ref={buttonRef}
           type="button"

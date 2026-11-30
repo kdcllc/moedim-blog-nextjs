@@ -741,7 +741,7 @@ function loadIsActive() {
   const mod = { exports: {} }
   const stub = new Proxy({}, { get: () => () => null })
   const req = (id) => {
-    if (id === 'react' || id === 'react/jsx-runtime' || id === 'next/link' || id === 'next/navigation' || id === './ThemeToggle') return stub
+    if (id === 'react' || id === 'react/jsx-runtime' || id === 'next/link' || id === 'next/navigation' || id === './ThemeToggle' || id === './search/SearchTrigger') return stub
     throw new Error(`unexpected require("${id}") from NavLinks.tsx`)
   }
   const rel = 'app/components/NavLinks.tsx'
@@ -860,8 +860,15 @@ describe('Content page guards', () => {
   test('TagChip label has capitalize', () => {
     assert.match(read('app/components/TagChip.tsx'), /className=\{`[^`]*\bcapitalize\b/)
   })
-  test('tags index <h2> has font-serif', () => {
-    assert.match(read('app/tags/page.tsx'), /<h2\s+className="[^"]*\bfont-serif\b/)
+  test('search page renders PageHero (serif heading)', () => {
+    assert.match(read('app/search/page.tsx'), /<PageHero\b/)
+  })
+  test('both tag pages render ClientRedirect to /search and declare robots index: false', () => {
+    const index = read('app/tags/page.tsx')
+    const detail = read('app/tags/[tag]/page.tsx')
+    assert.match(index, /<ClientRedirect\s+to="\/search"\s*\/>/)
+    assert.match(detail, /<ClientRedirect\s+to=\{[^}]*\/search\?tag=/)
+    for (const src of [index, detail]) assert.match(src, /robots\s*:\s*\{\s*index\s*:\s*false/)
   })
   test('PostsService wraps getPostContent in cache(', () => {
     assert.match(read('app/components/PostsService.ts'), /export\s+const\s+getPostContent\s*=\s*cache\(/)
@@ -912,7 +919,8 @@ describe('Shared cache is never mutated', () => {
   test('no app/ consumer calls an in-place mutator on a service result', () => {
     const files = walkSrc(path.join(ROOT, 'app')).filter((f) => !f.endsWith('PostsService.ts'))
     const consumers = files.filter((f) => new RegExp(GETTERS).test(fs.readFileSync(f, 'utf8')))
-    assert.ok(consumers.length >= 3, `expected >= 3 consumer files, found ${consumers.length}`)
+    // tag pages became redirect stubs (offline-search task 05)
+    assert.ok(consumers.length >= 2, `expected >= 2 consumer files, found ${consumers.length}`)
     const hits = []
     for (const f of files) {
       const src = fs.readFileSync(f, 'utf8')
