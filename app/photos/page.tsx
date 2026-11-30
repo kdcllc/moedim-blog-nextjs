@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import PageHero from '../components/PageHero';
+
+export const metadata: Metadata = {
+  title: 'Photos',
+  description: 'Photos from Israel: Jerusalem and the Red Sea.',
+};
 
 const photos = [
   { src: '/images/wall.jpg', alt: 'Jerusalem Wailing Wall', caption: 'Jerusalem - Wailing Wall' },

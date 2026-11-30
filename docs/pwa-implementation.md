@@ -7,21 +7,22 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
 ## Changes Made
 
 ### 1. Dependencies Added
-- **next-pwa**: Added PWA support with service worker and caching
-- **sharp**: Used for icon generation; resolved from existing `node_modules` (a transitive dependency of `next`), not a declared dependency
+- **@serwist/next** and **serwist**: Added PWA support with service worker and caching (replaces next-pwa)
+- **sharp**: Used for icon generation; a declared devDependency
 
 ### 2. Configuration Files
 
-#### `next.config.js`
-- Wrapped with `withPWA()` configuration
+#### `next.config.js` and `app/sw.ts`
+- Wrapped with `withSerwist()` configuration (service worker source `app/sw.ts`, output `public/sw.js`)
 - Service worker disabled in development mode
+- The caching rules live in `app/sw.ts`, not `next.config.js`
 - Comprehensive caching strategies implemented:
   - **Google Fonts**: Cache-first (1 year)
   - **Local Fonts**: Stale-while-revalidate (7 days)
   - **Images**: Stale-while-revalidate (24 hours, max 64 entries)
   - **JS/CSS**: Stale-while-revalidate (24 hours, max 32 entries)
   - **JSON/XML**: Stale-while-revalidate (24 hours)
-  - **Pages**: Network-first with 10s timeout
+  - **Pages**: Network-first with 10s timeout (max 64 entries, 30 days from last use)
 
 #### `public/manifest.json`
 - Created web app manifest with:
@@ -46,7 +47,7 @@ Added PWA meta tags:
 #### `.gitignore`
 Added entries to exclude generated service worker files:
 - `**/public/sw.js`
-- `**/public/workbox-*.js`
+- `**/public/swe-worker-*.js`
 - `**/public/worker-*.js`
 - And their source maps
 
@@ -68,7 +69,7 @@ These icons are used for:
 #### `scripts/generate-pwa-icons.js`
 Utility script that renders the shofar mark (`public/images/logo-mark.svg`) onto a `#faf7f0` background and always regenerates `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` and `public/favicon.ico`.
 Can be run with: `npm run generate-icons`
-It needs `sharp`, which is resolved from the existing `node_modules`; if it is missing the script prints an install hint.
+It needs `sharp`, a declared devDependency (installed by `npm install`); if it is missing the script prints an install hint.
 
 ### 7. Documentation
 
@@ -82,13 +83,13 @@ Created comprehensive documentation:
 When users visit your blog:
 1. Service worker is registered automatically
 2. Pages, images, fonts, and assets are cached as they're accessed
-3. Subsequent visits load from cache (with updates in background)
+3. Pages are fetched from the network first and fall back to cache; static assets load from cache and update in the background
 4. When offline, cached content is served seamlessly
 
 ### Caching Strategy
-- **Network-first**: HTML pages try network first, fall back to cache
+- **Network-first**: HTML pages try network first (10 s timeout), fall back to cache; up to 64 pages are kept for 30 days from last use
 - **Stale-while-revalidate**: Images/CSS/JS serve from cache immediately, update in background
-- **Cache-first**: Fonts load from cache, rarely re-download
+- **Cache-first**: Google Fonts load from cache, rarely re-download (local fonts are stale-while-revalidate)
 
 ### Installation
 Users can install as an app:
@@ -134,9 +135,8 @@ When you deploy this to production:
    - App can be installed
 
 2. **Return Visits**
-   - Instant load from cache
-   - Updates check in background
-   - Fresh content appears on next load
+   - Pages are fetched from the network first and served from cache when offline or after the 10 s timeout
+   - Static assets (images, JS, CSS) load from cache and update in the background
 
 3. **Offline Use**
    - All visited pages available offline
@@ -145,17 +145,20 @@ When you deploy this to production:
 
 ## Files Modified
 
-- `next.config.js` - PWA configuration
-- `package.json` - Added next-pwa dependency and generate-icons script
+- `next.config.js` - Serwist plugin configuration
+- `package.json` - Added `@serwist/next` and `serwist` dependencies, `sharp` devDependency and generate-icons script
 - `.gitignore` - Excluded service worker files
 - `app/components/Head.tsx` - Added PWA meta tags
 - `README.md` - Added PWA documentation
 
 ## Files Created
 
+- `app/sw.ts` - Service worker source (Serwist runtime caching rules)
 - `public/manifest.json` - Web app manifest
+- `public/images/logo-mark.svg` - Shofar mark used as the icon source
 - `public/images/icon-192.png` - PWA icon 192x192
 - `public/images/icon-512.png` - PWA icon 512x512
+- `public/images/apple-touch-icon.png` - Apple touch icon 180x180
 - `scripts/generate-pwa-icons.js` - Icon generator utility
 - `docs/offline-support.md` - Comprehensive PWA guide
 
@@ -163,7 +166,7 @@ When you deploy this to production:
 
 When you run `npm run build`, these files are automatically created:
 - `public/sw.js` - Service worker
-- `public/workbox-*.js` - Workbox runtime files
+- `public/swe-worker-*.js` - Serwist helper worker that caches pages reached through in-app links (`cacheOnNavigation`)
 
 These are excluded from git via `.gitignore`.
 
@@ -185,9 +188,9 @@ These are excluded from git via `.gitignore`.
 ## Resources
 
 - [PWA Documentation](https://web.dev/progressive-web-apps/)
-- [next-pwa GitHub](https://github.com/shadowwalker/next-pwa)
-- [Workbox Documentation](https://developers.google.com/web/tools/workbox)
-- [Offline Support Guide](docs/offline-support.md)
+- [Serwist Documentation](https://serwist.pages.dev/docs/next/getting-started)
+- [Serwist GitHub](https://github.com/serwist/serwist)
+- [Offline Support Guide](offline-support.md)
 
 ---
 

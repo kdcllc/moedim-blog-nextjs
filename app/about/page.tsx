@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: "Perspectives on Faith, History, and Life through the lens of Messianic Judaism",
+};
 
 const AboutPage = () => {
   return (

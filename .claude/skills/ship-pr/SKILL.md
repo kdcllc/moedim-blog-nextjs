@@ -148,7 +148,7 @@ schema/contract changes, anything risky.>
 
 ## Testing
 - <How it was verified. Cycle-end gate is rung 3 of the test-ladder:
-  npm run build.>
+  npm test && npm run build.>
 
 ## Backlog (not fixed here)
 - B<n> (<source>): <finding>

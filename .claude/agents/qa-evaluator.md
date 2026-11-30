@@ -34,15 +34,15 @@ re-run.
 
 Apply the criteria in `.claude/skills/qa-criteria/SKILL.md`.
 
-- Rendered pages: for each affected route under the served `out/` build, an HTML snapshot or screenshot, HTTP status, and browser console log (must be error-free); dark-theme readability and mobile width checked for UI changes
+- Rendered pages: for each affected route under the served `out/` build, an HTML snapshot or screenshot, HTTP status, and browser console log (must be error-free); Light and Dark theme readability and mobile width checked for UI changes
 - Feeds & SEO: `public/feed.xml` and `out/sitemap*.xml` parse as XML and list every post; page `<title>`/meta description present
-- PWA/offline: `public/manifest.json` valid JSON with resolving icons; production build emits the service worker; `/offline` renders
+- PWA/offline: `public/manifest.json` valid JSON with resolving icons; production build emits the Serwist service worker (`public/sw.js`); visited pages load offline
 - Content import CLI: exact `npm run import:xml -- …` invocation, stdout/stderr, exit code, generated Markdown frontmatter and copied images (script currently missing — report it)
-- Rendered static pages (home, /posts/[slug], /tags, /tags/[tag], /about, /photos, /offline) from `npm run build` served via `npm start` — HTML snapshot or screenshot per affected route, no 404s, browser console free of errors; RSS feed `public/feed.xml` and `out/sitemap*.xml` — well-formed XML with every post present; PWA — `public/manifest.json` valid, icons resolve, service worker generated in production build; content import CLI `npm run import:xml` — exact invocation, generated Markdown frontmatter, copied images, exit code
+- Rendered static pages (home, /posts/[slug], /tags, /tags/[tag], /about, /photos) from `npm run build` served via `npm start` — HTML snapshot or screenshot per affected route, no 404s, browser console free of errors; RSS feed `public/feed.xml` and `out/sitemap*.xml` — well-formed XML with every post present; PWA — `public/manifest.json` valid, icons resolve, Serwist service worker generated in production build and cached pages load offline; content import CLI `npm run import:xml` — exact invocation, generated Markdown frontmatter, copied images, exit code
 
 ## Auto-fail triggers
 
-- A defined route (post, tag, about, photos, offline) returning 404 in the served `out/` build
+- A defined route (post, tag, about, photos) returning 404 in the served `out/` build
 - Browser console errors on an affected page
 - A published post missing from `public/feed.xml` or the sitemap, or malformed XML
 - Broken cover images or icon paths (manifest icons 192/512 must resolve)

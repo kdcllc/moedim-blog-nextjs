@@ -19,13 +19,13 @@ test is a failed task.
 - **Assert outcomes.** A test must fail if the behavior regresses. Asserting "no
   exception was raised" or mocking the unit under test itself are auto-fails.
 - **Mock all external services.** No test may hit the network or a live service.
-No test framework is configured yet. If tests are introduced, mock at the filesystem/content boundary (fixture `posts/` directory fed to `PostsService`) and never call live services: Microsoft Clarity analytics, Google Fonts, or Azure Static Web Apps (no `swa deploy`). No fixtures or test tooling exist today — say so in the report instead of inventing commands.
+Tests use Node's built-in runner (`node --test 'scripts/*.test.js'`, `npm test`). Mock at the filesystem/content boundary: tests that need the UI tree copy it to a temp dir and point `UI_THEME_ROOT` at it (fixture `posts/` directory fed to `PostsService`). Never call live services: Microsoft Clarity analytics or Azure Static Web Apps (no `swa deploy`; deploys go through the `deploy.yml` workflow). Fonts are self-hosted (`next/font/local`), so there is no Google Fonts call to mock.
 - **Follow the project's test conventions.** Read existing tests first and match their
-  structure, naming, and fixture usage. Test framework(s): not configured.
+  structure, naming, and fixture usage. Test framework(s): Node built-in test runner (node:test).
 - **Use the file-read tool.** Where your harness has a file-read tool, read files with it rather than `cat`/`head`/`sed` through the shell (running a criterion's or test's command is still fine); at least one harness loads path-scoped rules only on file-read tool reads.
 - **Rules before placement.** Before creating or moving a file, read every path-scoped rule file in "Files to Read" whose globs match it; if no listed rule covers an area where you create files, say so in your report.
 - **Run what you write.** Climb rungs 1–2 of the `test-ladder` skill only
-  (`(not configured)`-style runs); rung 3 (full suites) runs at cycle end,
+  (`node --test scripts/<file>.test.js`-style runs); rung 3 (full suites) runs at cycle end,
   not here. Every test you deliver must be green. For a noisy Bash or PowerShell
   command whose raw output you do not need, spawn `terminal` with the exact
   command and the result you want back (where the harness lets this agent spawn —

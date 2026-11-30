@@ -52,10 +52,10 @@ If you search thru the KJV with Strong’s Numbers Bible that have [G5485](http:
 1. Go to [http://studyBible.info/](http://studybible.info/)
 2. Select Septuagint OT and Westcott-Hort NT version of the Bible.
 3. Type in [G5485](http://studybible.info/strongs/G5485) in the search, then enter:  ![G5485_Grace_Search.png](/images/g5485_grace_search.png)
-4. You will get over 30 results and all of them from the Old Covenant (Testament). The 1st result is what we are looking for:  ![G5485_Hebrew_grace_result.png](//images/g5485_hebrew_grace_result.png)
-5. If you select Genesis 6:8, you won’t be able to read it since it is in Greek. We still don’t know the original word in Hebrew, but don’t worry, we are getting closer. ![G5485_Hebrew_grace_verse.png](//images/g5485_hebrew_grace_verse.png)
-6. Next in the search box, select KVJ with Strong’s Numbers and press search. ![Genesis_6_8_grace_search.png](//images/genesis_6_8_grace_search.png)
-7. The final result should be the Hebrew word for Grace, which is "Hen" with Strong’s Number: [H2580](http://studybible.info/strongs/H2580)  ![Genesis_6_8_grace_result.png](//images/genesis_6_8_grace_result.png)
+4. You will get over 30 results and all of them from the Old Covenant (Testament). The 1st result is what we are looking for:  ![G5485_Hebrew_grace_result.png](/images/g5485_hebrew_grace_result.png)
+5. If you select Genesis 6:8, you won’t be able to read it since it is in Greek. We still don’t know the original word in Hebrew, but don’t worry, we are getting closer. ![G5485_Hebrew_grace_verse.png](/images/g5485_hebrew_grace_verse.png)
+6. Next in the search box, select KVJ with Strong’s Numbers and press search. ![Genesis_6_8_grace_search.png](/images/genesis_6_8_grace_search.png)
+7. The final result should be the Hebrew word for Grace, which is "Hen" with Strong’s Number: [H2580](http://studybible.info/strongs/H2580)  ![Genesis_6_8_grace_result.png](/images/genesis_6_8_grace_result.png)
 
 Our search for the 1st mention of the English word "Grace" brought us all the way back to the story of Noah. In order to better understand Ephesians 2, we need to read the entire account of Noah. The principle of salvation thru faith by grace then is not a New Covenant (Testament) idea. Noah was saved through faith based on God’s favor towards him. Noah also had to be obedient and build a boat all the while telling the local people of the impending danger looming ahead. From the very beginning, God desired that none would perish, and as in Noah’s time, it was every individual’s decision to either believe the message or to reject it. As believers, we are given the same responsibility to share with others the message of God’s love and favor that we find in Yeshua the Messiah. Moving forward, I strongly encourage you to utilize these methods of research if certain words or principles are not clear to you.
 

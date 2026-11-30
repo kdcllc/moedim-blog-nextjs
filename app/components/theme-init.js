@@ -26,5 +26,17 @@
     root.setAttribute('data-theme', resolved);
     root.setAttribute('data-theme-mode', mode);
     root.style.colorScheme = resolved;
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      var m = metas[i];
+      var color;
+      if (mode === 'system') {
+        var media = m.getAttribute('media') || '';
+        color = media.indexOf('dark') !== -1 ? '#1c1917' : '#faf7f0';
+      } else {
+        color = resolved === 'dark' ? '#1c1917' : '#faf7f0';
+      }
+      m.setAttribute('content', color);
+    }
   } catch (e) {}
 })();

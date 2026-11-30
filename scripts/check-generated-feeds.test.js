@@ -1,6 +1,7 @@
 'use strict'
 // End-to-end tests for scripts/check-generated-feeds.js using node:test.
-// Each test builds a throwaway git repo in os.tmpdir(); no network, no real repo files.
+// Checker tests build a throwaway git repo in os.tmpdir(); no network. The gen-rss.js tests
+// run the real scripts/gen-rss.js (reading the real posts/) with cwd = a temp dir, writing only there.
 // Run: node --test scripts/check-generated-feeds.test.js
 const { test, after } = require('node:test')
 const assert = require('node:assert/strict')
@@ -213,4 +214,67 @@ test('(l) unknown flag exits 2 with a single stderr line ending (see --help)', (
   assert.match(r.stderr, /\(see --help\)\n$/)
   const combo = run(dir, ['--help', '--base', 'HEAD'])
   assert.equal(combo.status, 2, combo.stdout + combo.stderr)
+})
+
+// --- scripts/gen-rss.js ---
+const GEN_RSS = path.resolve(__dirname, 'gen-rss.js')
+
+function genFeed(env = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gen-rss-'))
+  tmpDirs.push(dir)
+  fs.mkdirSync(path.join(dir, 'public'))
+  const e = { ...process.env, ...env }
+  if (!('SITE_URL' in env)) delete e.SITE_URL
+  const r = spawnSync(process.execPath, [GEN_RSS], { cwd: dir, encoding: 'utf8', env: e })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+  return fs.readFileSync(path.join(dir, 'public', 'feed.xml'), 'utf8')
+}
+
+function feedItems(xml) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const get = (tag) => new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`).exec(m[1])[1].trim()
+    return { link: get('link'), guid: get('guid'), pubDate: get('pubDate') }
+  })
+}
+
+test('(m) gen-rss: absolute item links/guids from SITE_URL, default moedim.dev', () => {
+  const items = feedItems(genFeed())
+  assert.ok(items.length > 0)
+  for (const it of items) {
+    assert.ok(it.link.startsWith('https://moedim.dev/posts/'), it.link)
+    assert.ok(it.guid.startsWith('https://moedim.dev/posts/'), it.guid)
+  }
+  const xml = genFeed({ SITE_URL: 'https://example.test/' })
+  const custom = feedItems(xml)
+  assert.equal(custom.length, items.length)
+  for (const it of custom) {
+    assert.ok(it.link.startsWith('https://example.test/posts/'), it.link)
+    assert.ok(it.guid.startsWith('https://example.test/posts/'), it.guid)
+    assert.ok(!it.link.includes('//posts') && !it.guid.includes('//posts'))
+  }
+  assert.match(xml, /<link>https:\/\/example\.test<\/link>/)
+  assert.match(xml, /<channel>\s*<title><!\[CDATA\[Moedim\.dev - Appointed Times\]\]><\/title>\s*<description><!\[CDATA\[Messianic Judaism and beyond\]\]><\/description>/)
+  assert.match(xml, /<atom:link href="https:\/\/example\.test\/feed\.xml"/)
+})
+
+test('(n) gen-rss: deterministic, timezone-independent, lastBuildDate = newest post', () => {
+  const a = genFeed({ TZ: 'UTC' })
+  assert.equal(genFeed({ TZ: 'UTC' }), a)
+  assert.equal(genFeed({ TZ: 'America/New_York' }), a)
+  const items = feedItems(a)
+  const build = /<lastBuildDate>([^<]*)<\/lastBuildDate>/.exec(a)[1]
+  assert.equal(build, items[0].pubDate)
+  assert.ok(Date.now() - new Date(build).getTime() > 60 * 1000)
+})
+
+test('(o) gen-rss: items ordered by date desc, then slug descending', () => {
+  const items = feedItems(genFeed())
+  for (let i = 1; i < items.length; i++) {
+    const prev = items[i - 1]
+    const cur = items[i]
+    const pd = new Date(prev.pubDate).getTime()
+    const cd = new Date(cur.pubDate).getTime()
+    assert.ok(pd >= cd, `${prev.link} before ${cur.link}`)
+    if (pd === cd) assert.ok(prev.link > cur.link, `${prev.link} should sort before ${cur.link}`)
+  }
 })

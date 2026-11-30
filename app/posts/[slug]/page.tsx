@@ -26,15 +26,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const post = getPostContent(slug);
     const readingTime = calculateReadingTime(post.content);
 
-    // Parse tags from the post metadata
-    const tagString = post.data.tags || post.data.tag || '';
-    const tags = typeof tagString === 'string'
-        ? tagString.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag.length > 0)
-        : [];
-
     // Posts are sorted newest first: previous = older, next = newer
     const all = getPostMetadata();
     const index = all.findIndex((p) => p.slug === slug);
+    const tags = index >= 0 ? all[index].tags : [];
     const older = index >= 0 ? all[index + 1] : undefined;
     const newer = index > 0 ? all[index - 1] : undefined;
     const prev = older ? { slug: older.slug, title: older.title } : undefined;

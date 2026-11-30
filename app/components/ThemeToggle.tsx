@@ -7,6 +7,8 @@ type Mode = 'light' | 'dark' | 'system';
 const STORAGE_KEY = 'theme';
 const MODES: Mode[] = ['light', 'dark', 'system'];
 const LABELS: Record<Mode, string> = { light: 'Light', dark: 'Dark', system: 'System' };
+const THEME_COLOR_LIGHT = '#faf7f0';
+const THEME_COLOR_DARK = '#1c1917';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 function isMode(value: unknown): value is Mode {
@@ -38,6 +40,18 @@ function applyMode(mode: Mode) {
   root.setAttribute('data-theme', resolved);
   root.setAttribute('data-theme-mode', mode);
   root.style.colorScheme = resolved;
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    const media = meta.getAttribute('media') ?? '';
+    const color =
+      mode === 'system'
+        ? media.includes('dark')
+          ? THEME_COLOR_DARK
+          : THEME_COLOR_LIGHT
+        : resolved === 'dark'
+          ? THEME_COLOR_DARK
+          : THEME_COLOR_LIGHT;
+    meta.setAttribute('content', color);
+  });
 }
 
 function Icon({ mode }: { mode: Mode }) {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../../components/PageHero";
 import PostPreview from "../../components/PostPreview";
@@ -5,6 +6,16 @@ import { getPostsByTag, getTagParams, getTagBySlug } from "../../components/Post
 
 export const generateStaticParams = async () => {
     return getTagParams();
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
+    const { tag } = await params;
+    const raw = getTagBySlug(tag)?.tag || tag;
+    const t = raw.replace(/(^|\s)(\S)/g, (_, sp, c) => sp + c.toUpperCase());
+    return {
+        title: `Posts tagged “${t}”`,
+        description: `Posts on Moedim.dev tagged “${t}”.`,
+    };
 }
 
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {

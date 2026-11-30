@@ -19,19 +19,22 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 
 This blog is a **Progressive Web App** that works offline:
 
-- Once visited, pages are cached and available offline
+- Once visited, pages are cached and available offline (pages reached through in-app links are cached too: up to 64 pages, kept 30 days from last use)
 - Can be installed on mobile and desktop as a standalone app
 - Service worker automatically caches pages, images, fonts, and assets
-- Smart caching strategy ensures fresh content when online
+- Smart caching strategy ensures fresh content when online: pages are fetched from the network first (10 s timeout) and fall back to the cache; images, scripts, styles and data refresh in the background (kept 24 hours)
+- After a deploy the new service worker re-downloads cached pages in the background so they stay styled offline; the page does not reload when the connection returns
+- Pages you have never visited show the browser's error page when offline (there is no offline fallback page)
+- The service worker is generated at build time from `app/sw.ts`; `npm run dev` has no service worker
 
 For more details, see [docs/offline-support.md](docs/offline-support.md).
 
-**Note**: The PWA icons are committed to the repository. To regenerate them, run `npm run generate-icons`: it renders `public/images/logo-mark.svg` onto `#faf7f0` and rewrites `public/images/icon-192.png`, `public/images/icon-512.png`, `public/images/apple-touch-icon.png` and `public/favicon.ico`. The script uses `sharp` from the existing `node_modules` (it is not a declared dependency) and prints an install hint if it is missing.
+**Note**: The PWA icons are committed to the repository. To regenerate them, run `npm run generate-icons`: it renders `public/images/logo-mark.svg` onto `#faf7f0` and rewrites `public/images/icon-192.png`, `public/images/icon-512.png`, `public/images/apple-touch-icon.png` and `public/favicon.ico`. The script needs `sharp`, a declared devDependency (installed by `npm install`); it prints an install hint if it is missing.
 
 ## 🚀 Tech Stack
 
 - **Framework**: Next.js 16.0.7 (React 19.2.1)
-- **PWA**: next-pwa with Workbox for offline support
+- **PWA**: Serwist (`@serwist/next`) for offline support
 - **Styling**: Tailwind CSS 3.4.18 with Typography plugin
 - **Content**: Markdown with gray-matter frontmatter parsing
 - **Analytics**: @microsoft/clarity npm package
@@ -128,9 +131,10 @@ npm run clean
 
 1. `npm ci`
 2. `npx tsc --noEmit`
-3. `npm run build`
-4. `node scripts/check-generated-feeds.js`
-5. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
+3. `npm test`
+4. `npm run build`
+5. `node scripts/check-generated-feeds.js`
+6. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
 
 **Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build, copies `staticwebapp.config.json` into `out/`, and uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1`. The job uses the GitHub environment `production` (<https://moedim.dev>).
 
@@ -148,7 +152,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests run with `node --test scripts/check-generated-feeds.test.js` (they are not run in CI); `node --test 'scripts/*.test.js'` also runs `scripts/ui-theme.test.js`.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -200,7 +204,7 @@ The header has a Light / Dark / System toggle (`ThemeToggle.tsx`). The choice is
 - **Base Font Size**: 18px
 - **Line Height**: 1.7
 - **Sans (`--font-sans`)**: Inter, self-hosted from `public/fonts` via `next/font/local`
-- **Serif (`--font-serif`)**: Source Serif 4 via `next/font/google` (downloaded at build time), used for headings and prose
+- **Serif (`--font-serif`)**: Source Serif 4, self-hosted from `public/fonts` via `next/font/local` (variable roman + italic, includes Greek), used for headings and prose
 - **Colors**: ink tokens for text and `accent` for links, in both themes
 
 ## 📋 Project Structure
@@ -235,6 +239,7 @@ moedim-blog-nextjs/
 │   ├── about/              # About page
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
+│   ├── sw.ts               # Serwist service worker source (runtime caching)
 │   ├── layout.tsx          # Root layout
 │   └── page.tsx            # Homepage
 ├── posts/                  # Markdown blog posts
@@ -249,13 +254,13 @@ moedim-blog-nextjs/
     ├── gen-rss.js                  # RSS feed generation (runs as part of build)
     ├── generate-pwa-icons.js       # PWA icon generation (npm run generate-icons)
     ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
-    ├── check-generated-feeds.test.js # Tests for the feed check
-    └── ui-theme.test.js            # Tests for theme tokens, theme script, logo, icons, manifest
+    ├── check-generated-feeds.test.js # Tests for the feed check and gen-rss.js
+    └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 
 ## 🔧 Configuration Files
 
-- `next.config.js`: Next.js configuration (static export)
+- `next.config.js`: Next.js configuration (static export) and Serwist PWA plugin
 - `tailwind.config.js`: Tailwind with dark mode class strategy; semantic color tokens and font families
 - `tsconfig.json`: TypeScript configuration
 - `next-sitemap.config.js`: Sitemap generation
