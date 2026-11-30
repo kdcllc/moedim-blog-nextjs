@@ -22,7 +22,7 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
   - **Images**: Stale-while-revalidate (24 hours, max 64 entries)
   - **JS/CSS**: Stale-while-revalidate (24 hours, max 32 entries)
   - **JSON/XML**: Stale-while-revalidate (24 hours)
-  - **Pages**: Network-first with 10s timeout (max 64 entries, 30 days from last use)
+  - **Pages**: Network-first with 10s timeout (max 64 entries, 30 days from last use); `/` and `/search` are also warmed at install (best-effort), and every `/search?...` URL shares one `/search` cache key
 
 #### `public/manifest.json`
 - Created web app manifest with:
@@ -87,7 +87,7 @@ When users visit your blog:
 4. When offline, cached content is served seamlessly
 
 ### Caching Strategy
-- **Network-first**: HTML pages try network first (10 s timeout), fall back to cache; up to 64 pages are kept for 30 days from last use
+- **Network-first**: HTML pages try network first (10 s timeout), fall back to cache; up to 64 pages are kept for 30 days from last use; `/` and `/search` are added to the cache when the service worker installs (best-effort), and `/search-index.json` is precached
 - **Stale-while-revalidate**: Images/CSS/JS serve from cache immediately, update in background
 - **Cache-first**: Google Fonts load from cache, rarely re-download (local fonts are stale-while-revalidate)
 
@@ -139,7 +139,7 @@ When you deploy this to production:
    - Static assets (images, JS, CSS) load from cache and update in the background
 
 3. **Offline Use**
-   - All visited pages available offline
+   - All visited pages available offline, plus `/` and `/search` (warmed at install)
    - Images, fonts, styles cached
    - Seamless offline experience
 
@@ -167,6 +167,8 @@ When you deploy this to production:
 When you run `npm run build`, these files are automatically created:
 - `public/sw.js` - Service worker
 - `public/swe-worker-*.js` - Serwist helper worker that caches pages reached through in-app links (`cacheOnNavigation`)
+
+`public/search-index.json` is also generated (by `npm run build`, `npm run dev` and `npm run debug`, via `scripts/gen-search-index.js`; it is not a Serwist output) and is precached by the service worker.
 
 These are excluded from git via `.gitignore`.
 

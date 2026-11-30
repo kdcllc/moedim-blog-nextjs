@@ -5,7 +5,6 @@ export default function Head() {
         <link rel="icon" href="/favicon.ico" />
         <link rel="icon" href="/images/logo-mark.svg" type="image/svg+xml" />
         
-        <meta name="robots" content="follow, index" />
 
         {/* PWA Meta Tags */}
         <meta name="application-name" content="Moedim Blog" />

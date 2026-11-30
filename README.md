@@ -13,6 +13,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
+- **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
@@ -24,7 +25,8 @@ This blog is a **Progressive Web App** that works offline:
 - Service worker automatically caches pages, images, fonts, and assets
 - Smart caching strategy ensures fresh content when online: pages are fetched from the network first (10 s timeout) and fall back to the cache; images, scripts, styles and data refresh in the background (kept 24 hours)
 - After a deploy the new service worker re-downloads cached pages in the background so they stay styled offline; the page does not reload when the connection returns
-- Pages you have never visited show the browser's error page when offline (there is no offline fallback page)
+- The home page and `/search` are cached when the service worker installs (best-effort); any search query (`/search?q=...&tag=...`) is served from one cached `/search` shell, and the search index is precached
+- Other pages you have never visited show the browser's error page when offline (there is no offline fallback page)
 - The service worker is generated at build time from `app/sw.ts`; `npm run dev` has no service worker
 
 For more details, see [docs/offline-support.md](docs/offline-support.md).
@@ -81,11 +83,12 @@ npm install
 
 # Run development server
 npm run dev
+# Generates the search index first
 # Open http://localhost:3000
 
 # Build for production
 npm run build
-# Generates static site in ./out directory
+# Generates the RSS feed and search index, then the static site in ./out directory
 
 # Serve production build locally
 npm start
@@ -152,7 +155,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js` and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -164,7 +167,7 @@ The steps below remain available if you need to deploy without GitHub Actions.
 npm run build
 ```
 
-This generates a static site in the `./out` directory with sitemap and RSS feed.
+This generates a static site in the `./out` directory with sitemap, RSS feed and search index.
 
 **2. Deploy to Azure Static Web Apps:**
 
@@ -220,12 +223,14 @@ moedim-blog-nextjs/
 │   ├── components/         # Reusable components
 │   │   ├── Header.tsx      # Navigation with theme toggle
 │   │   ├── Footer.tsx      # Site footer
-│   │   ├── NavLinks.tsx    # Navigation links with active-page indicator
+│   │   ├── NavLinks.tsx    # Navigation links with active-page indicator and the search trigger
 │   │   ├── ThemeToggle.tsx # Light / Dark / System toggle
 │   │   ├── theme-init.js   # Pre-paint theme script (avoids flash)
 │   │   ├── Logo.tsx        # Shofar mark + "Moedim.dev" wordmark
 │   │   ├── ShofarMark.tsx  # Inline SVG shofar mark
-│   │   ├── TagChip.tsx     # Tag link chip
+│   │   ├── TagChip.tsx     # Tag chip, links to /search?tag=<slug>
+│   │   ├── ClientRedirect.tsx # Client-side redirect used by the /tags stubs
+│   │   ├── search/         # Search UI (header trigger, dialog, results view)
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
 │   │   ├── PostNav.tsx     # Previous / next post links
@@ -237,6 +242,9 @@ moedim-blog-nextjs/
 │   │   └── ClarityAnalytics.tsx # Microsoft Clarity
 │   ├── posts/[slug]/       # Dynamic post pages
 │   ├── about/              # About page
+│   ├── search/             # Search page (/search)
+│   ├── tags/               # Redirect stubs to /search (noindex)
+│   ├── lib/search/         # Search engine core (MiniSearch)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching)
@@ -247,6 +255,7 @@ moedim-blog-nextjs/
 │   ├── images/             # Images for posts, PWA icons, logo-mark.svg
 │   ├── fonts/              # Custom fonts
 │   ├── feed.xml            # RSS feed (generated)
+│   ├── search-index.json   # Search index (generated, gitignored)
 │   └── sitemap.xml         # Sitemap (generated)
 ├── styles/
 │   └── globals.css         # Global styles & theme tokens
@@ -255,6 +264,8 @@ moedim-blog-nextjs/
     ├── generate-pwa-icons.js       # PWA icon generation (npm run generate-icons)
     ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
     ├── check-generated-feeds.test.js # Tests for the feed check and gen-rss.js
+    ├── gen-search-index.js         # Search index generation (runs as part of build, dev and debug)
+    ├── search.test.js              # Tests for the search engine and index
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 

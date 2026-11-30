@@ -68,11 +68,14 @@ The service worker will automatically:
 Page behavior:
 
 - Pages reached through in-app links are cached as you navigate
-- The home page (`/`) is cached when the service worker installs
+- The home page (`/`) and the search page (`/search`) are cached when the service worker installs (best-effort: a slow or failed fetch is skipped)
+- Any `/search?q=...&tag=...` URL, `/search/` and `/search.html` are read and written under one `/search` cache key, so one cached shell serves every query
+- The search index (`/search-index.json`) is precached with the build, so searching works offline once the service worker is installed
 - After a deploy, the new service worker re-downloads the cached pages in the background so they stay styled offline
 - The page does not reload when the connection returns
 - Caches left by the old next-pwa/Workbox service worker are deleted when the new one activates
-- There is no offline fallback page: a page you never visited shows the browser's error page when offline
+- There is no offline fallback page: apart from `/` and `/search` (cached at install), a page you never visited shows the browser's error page when offline
+- On hosts that redirect `/search` to `/search/`, pages cached on navigation (`cacheOnNavigation` in `next.config.js`) may be stored under the redirected URL rather than the single `/search` key set in `app/sw.ts`
 
 ## Testing Offline
 
