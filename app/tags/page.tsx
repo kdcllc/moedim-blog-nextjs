@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
 import { getAllTags } from "../components/PostsService";
 
-export const metadata: Metadata = { title: "Tags" };
+export const metadata: Metadata = { title: "Tags", description: "Browse Moedim.dev posts by tag." };
 
 export default function TagsPage() {
     const tags = getAllTags();
@@ -24,7 +24,7 @@ export default function TagsPage() {
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 6h.008v.008H6V6z" />
                             </svg>
                         </div>
-                        <h2 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors capitalize">
+                        <h2 className="font-serif text-lg font-semibold text-ink group-hover:text-accent transition-colors capitalize">
                             {tag}
                         </h2>
                         <p className="text-sm text-ink-subtle mt-1">

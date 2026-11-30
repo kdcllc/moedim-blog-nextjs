@@ -3,8 +3,8 @@
 A guide to how the feature and research orchestration system works for **Moedim.dev Blog**,
 including subagent delegation, evaluation cycles, and retry mechanisms.
 
-> **Stack note:** Next.js 16 (App Router, React 19, TypeScript 5.9) blog built as a fully static export (`out/`) and deployed manually to Azure Static Web Apps with the SWA CLI. Content is Markdown in `posts/` parsed with gray-matter and rendered with markdown-to-jsx; styling is Tailwind CSS 3 with the Typography plugin. The build also generates the RSS feed (`scripts/gen-rss.js` → `public/feed.xml`), the sitemap (next-sitemap) and a PWA service worker (next-pwa/Workbox). npm is the package manager; there is no test framework.
-Code lanes: content (`posts/`), content services (`app/components/PostsService.ts` and helpers), UI components (`app/components/`), App Router pages (`app/`), and build/deploy scripts (`scripts/`, Next/PWA/sitemap/SWA config). The canonical reference for frontmatter fields, build and deployment is `README.md`; feature notes live in `docs/`.
+> **Stack note:** Next.js 16 (App Router, React 19, TypeScript 5.9) blog built as a fully static export (`out/`) and deployed to Azure Static Web Apps by the GitHub Actions `deploy.yml` workflow on push to `master` (a manual `swa` CLI deploy remains possible). Content is Markdown in `posts/` parsed with gray-matter and rendered with markdown-to-jsx; styling is Tailwind CSS 3 with the Typography plugin. The build also generates the RSS feed (`scripts/gen-rss.js` → `public/feed.xml`), the sitemap (next-sitemap) and a PWA service worker (Serwist: `@serwist/next`, `app/sw.ts` → `public/sw.js`). npm is the package manager; fonts are self-hosted via `next/font/local` (Inter + Source Serif 4); the theme is Light/Dark/System; tests run with Node's built-in runner (`node --test 'scripts/*.test.js'`, `npm test`) and CI (`ci.yml`) runs typecheck, tests, build and feed checks.
+Code lanes: content (`posts/`), content services (`app/components/PostsService.ts` and helpers), UI components (`app/components/`), App Router pages (`app/`), and build/deploy scripts (`scripts/`, Next/PWA/sitemap/SWA config). The canonical reference for frontmatter fields, build and deployment is `README.md`; feature notes live in `docs/`. Tests are `scripts/*.test.js` (Node built-in runner); CI is `.github/workflows/ci.yml`, deploy is `.github/workflows/deploy.yml`; the PWA is built by Serwist (`app/sw.ts`); fonts are self-hosted.
 
 
 ---
@@ -572,7 +572,7 @@ browser tool exists, the collector records `visual QA not run (no browser tool)`
 `qa-evaluator` accepts or flags that line with a stated reason — never a silent pass. It covers
 **all user-facing surfaces**:
 
-- Rendered static pages (home, /posts/[slug], /tags, /tags/[tag], /about, /photos, /offline) from `npm run build` served via `npm start` — HTML snapshot or screenshot per affected route, no 404s, browser console free of errors; RSS feed `public/feed.xml` and `out/sitemap*.xml` — well-formed XML with every post present; PWA — `public/manifest.json` valid, icons resolve, service worker generated in production build; content import CLI `npm run import:xml` — exact invocation, generated Markdown frontmatter, copied images, exit code
+- Rendered static pages (home, /posts/[slug], /tags, /tags/[tag], /about, /photos) from `npm run build` served via `npm start` — HTML snapshot or screenshot per affected route, no 404s, browser console free of errors; RSS feed `public/feed.xml` and `out/sitemap*.xml` — well-formed XML with every post present; PWA — `public/manifest.json` valid, icons resolve, Serwist service worker generated in production build and cached pages load offline; content import CLI `npm run import:xml` — exact invocation, generated Markdown frontmatter, copied images, exit code
 - Evidence comes from `npm run build` then `npm start` (serves `out/` locally) or `npx @azure/static-web-apps-cli@latest start` (local emulation only — never `deploy`).
 - Note: `npm run import:xml` points at `scripts/import-xml.js`, which is not in the repo today — QA for that surface must report it missing rather than pass.
 
@@ -1036,18 +1036,18 @@ Scoped-rule delivery to subagents varies by harness; in a Claude Code field obse
 | File | Purpose | When to Include |
 |------|---------|-----------------|
 | `README.md` | Ground truth: frontmatter fields, build, deploy, design system | Every task touching posts, frontmatter, build or deploy |
-| `docs/pwa-implementation.md`, `docs/offline-support.md` | PWA / service worker design | Tasks touching next.config.js PWA settings, manifest or offline page |
+| `docs/pwa-implementation.md`, `docs/offline-support.md` | PWA / service worker design | Tasks touching next.config.js PWA settings, manifest or service worker caching |
 | `docs/markdown.md`, `docs/pages.md` | Markdown rendering and page conventions | Tasks touching post rendering or app routes |
 | `docs/build-fix.md` | Known build pitfalls | Tasks touching build scripts or Next config |
 | `.claude/skills/<name>/SKILL.md` (per layer map) | Supporting skill guidance | When the task's layer maps to that skill |
 
 ### Quality Checks
 
-Rung 3 here is the production build: `npm run build` runs `scripts/gen-rss.js`, `next build --webpack` (static export to `out/`) and `next-sitemap` (postbuild). It rewrites tracked `public/feed.xml` and `public/sitemap*.xml` — commit those regenerated files only when the change adds/edits posts; otherwise restore them with `git checkout -- public/feed.xml public/sitemap*.xml`. No lint is configured.
+Rung 3 here is the production build: `npm run build` runs `scripts/gen-rss.js`, `next build --webpack` (static export to `out/`) and `next-sitemap` (postbuild). It rewrites tracked `public/feed.xml` and `public/sitemap*.xml` — commit those regenerated files only when the change adds/edits posts; otherwise restore them with `git checkout -- public/feed.xml public/sitemap*.xml`. CI (`.github/workflows/ci.yml`) runs install, typecheck, `npm test`, build, the generated-feed check and an advisory audit; `.github/workflows/deploy.yml` deploys to Azure Static Web Apps on push to `master`. No lint is configured.
 
 | Step | Command |
 |------|---------|
-| Tests (rung 3 — full suites, cycle end only) | npm run build |
+| Tests (rung 3 — full suites, cycle end only) | npm test && npm run build |
 | Type check | npx tsc --noEmit |
 
 Don't invent commands for tools that aren't configured. Tests must mock all external
@@ -1080,8 +1080,8 @@ npm install
 
 **Tests** (staged ladder — see `test-ladder`):
 ```bash
-(not configured)     # rungs 1–2, during Phase 4 / TDD loops
-npm run build         # rung 3 — cycle end only
+node --test scripts/<file>.test.js     # rungs 1–2, during Phase 4 / TDD loops
+npm test && npm run build         # rung 3 — cycle end only
 ```
 
 **Orchestration log** (orchestrator runs these inline; Windows outside Git Bash: `_kit\log-spawn.cmd` — Git for Windows required):

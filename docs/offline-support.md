@@ -31,7 +31,8 @@ Users can install the blog as an app:
 
 PWA configuration is in:
 
-- `next.config.js` - Service worker and caching rules
+- `next.config.js` - Serwist plugin options (service worker source/destination, registration, dev disable)
+- `app/sw.ts` - Service worker and runtime caching rules
 - `public/manifest.json` - App metadata and icons
 
 ## Icons
@@ -59,8 +60,19 @@ The service worker will automatically:
 
 - Cache up to 64 images
 - Cache up to 32 JS/CSS/data files
-- Keep cached items for 24 hours (except fonts, which are cached for 7 days)
+- Keep cached images, JS, CSS and data files for 24 hours (fonts 7 days)
 - Google Fonts are cached for 1 year
+- Keep up to 64 visited pages for 30 days from their last use (network-first, 10 s timeout)
+- Other same-origin requests, prefetch (`_rsc`) requests and cross-origin requests are network-first and cached for 24 hours
+
+Page behavior:
+
+- Pages reached through in-app links are cached as you navigate
+- The home page (`/`) is cached when the service worker installs
+- After a deploy, the new service worker re-downloads the cached pages in the background so they stay styled offline
+- The page does not reload when the connection returns
+- Caches left by the old next-pwa/Workbox service worker are deleted when the new one activates
+- There is no offline fallback page: a page you never visited shows the browser's error page when offline
 
 ## Testing Offline
 

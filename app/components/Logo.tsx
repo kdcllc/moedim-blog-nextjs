@@ -19,7 +19,7 @@ export default function Logo({ href = '/', className = '' }: LogoProps) {
           <span className="text-ink">Moedim</span>
           <span className="text-accent">.dev</span>
         </span>
-        <span className="hidden text-[0.65rem] uppercase tracking-[0.25em] text-ink-subtle sm:block">
+        <span className="hidden text-xs uppercase tracking-[0.15em] text-ink-subtle sm:block">
           Appointed Times
         </span>
       </span>

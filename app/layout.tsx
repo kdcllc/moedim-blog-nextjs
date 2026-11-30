@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 import Footer from "./components/Footer";
 import Head from "./components/Head";
@@ -15,7 +15,17 @@ export const metadata: Metadata = {
     template: "%s — Moedim.dev",
   },
   description: "Messianic Judaism and beyond",
+  metadataBase: new URL(process.env.SITE_URL || "https://moedim.dev"),
+  openGraph: {
+    siteName: "Moedim.dev",
+    type: "website",
+    locale: "en_US",
+    images: [{ url: "/images/icon-512.png", width: 512, height: 512, alt: "Moedim.dev shofar logo" }],
+  },
+  twitter: { card: "summary" },
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 const themeInit = fs.readFileSync(
   path.join(process.cwd(), "app/components/theme-init.js"),

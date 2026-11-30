@@ -26,7 +26,7 @@ export default function PostLicense() {
                             rel="license noopener noreferrer"
                             href="http://creativecommons.org/licenses/by-nc-nd/4.0/"
                             target="_blank"
-                            className="text-accent hover:underline underline transition-colors"
+                            className="text-accent underline underline-offset-2 hover:decoration-2 transition-colors"
                         >
                             Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License
                         </a>.

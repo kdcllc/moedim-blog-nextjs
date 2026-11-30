@@ -1,5 +1,7 @@
 # Build Fix Summary
 
+> **Update (2026-11-30):** `next-pwa` has since been replaced by Serwist (`@serwist/next` and `serwist`; service worker source in `app/sw.ts`, configured in `next.config.js`). `--webpack` is still required because Serwist's integration is a webpack plugin, so `npm run build` remains `node ./scripts/gen-rss.js && next build --webpack` (followed by the `postbuild` sitemap step). The rest of this document is the historical record of the original fix; where it mentions `next-pwa` or Workbox, it describes the original setup.
+
 ## Issue
 The initial build failed with Next.js 16 because `next-pwa` uses webpack configuration, but Next.js 16 defaults to Turbopack.
 
@@ -19,8 +21,8 @@ Removed invalid `experimental.turbo` configuration and added clarifying comment.
 
 ## Build Status
 ✅ **Build now succeeds** with webpack mode
-✅ **Service worker generated**: `/public/sw.js` (8.9 KB)
-✅ **Workbox runtime generated**: `/public/workbox-00a24876.js` (22 KB)
+✅ **Service worker generated**: `/public/sw.js` (8.9 KB at the time of the original fix)
+✅ **Workbox runtime generated** (original `next-pwa` build): `/public/workbox-00a24876.js` (22 KB). With Serwist the build generates `/public/sw.js` and `/public/swe-worker-<hash>.js` instead (both gitignored)
 ✅ **PWA icons present**: `icon-192.png` and `icon-512.png`
 ✅ **Manifest served**: `/manifest.json` accessible
 
@@ -39,7 +41,7 @@ Next.js 16 introduced Turbopack as the default bundler, but:
 - Turbopack doesn't yet support webpack plugins
 - Using `--webpack` flag maintains compatibility
 
-This is a temporary solution until either:
+This was a temporary solution until either (as of the 2026-11-30 note, Serwist's webpack plugin keeps `--webpack` in place):
 1. `next-pwa` adds Turbopack support, or
 2. An alternative PWA solution for Turbopack becomes available
 

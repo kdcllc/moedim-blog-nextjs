@@ -17,7 +17,7 @@ Rung 1  New tests          →  only tests created or rewritten in this change
 Rung 2  Impacted tests     →  existing tests that exercise the files you changed
             │ pass
             ▼
-Rung 3  Full suites        →  npm run build
+Rung 3  Full suites        →  npm test && npm run build
             ONLY after every planned change in the cycle is applied
 ```
 
@@ -48,7 +48,7 @@ orchestrator's Phase 5 Quality Checks.
 Run only the test files or test ids you just added or substantially rewrote:
 
 ```bash
-(not configured)
+node --test scripts/<file>.test.js
 ```
 
 If you wrote no new tests (implementation-only change), skip rung 1 and say so, then
@@ -85,10 +85,13 @@ this to the whole suite.
 
 ### Convention map
 
-No automated tests exist. Rungs 1–2 fall back to the cheapest relevant check:
+Automated tests run with `node --test 'scripts/*.test.js'` (`npm test`). Rungs 1–2 use the cheapest relevant check:
 | Changed path | First impacted check |
 |--------------|----------------------|
 | app/**/*.ts(x), app/components/** | `npx tsc --noEmit` |
+| scripts/ui-theme.test.js (theme/UI files: styles/**, app/layout.tsx, app/components/theme-init.js) | `node --test scripts/ui-theme.test.js` (reads the real repo by default; accepts `UI_THEME_ROOT`, mutation checks use temp copies) |
+| scripts/check-generated-feeds.js | `node --test scripts/check-generated-feeds.test.js` (uses its own temp dirs) |
+| scripts/generate-pwa-icons.js | `node --test scripts/ui-theme.test.js` (generate-pwa-icons.js guards and icon size checks) |
 | posts/*.md | frontmatter matches README.md spec (title, date YYYY/M/D, description) |
 | scripts/gen-rss.js | `node ./scripts/gen-rss.js` then inspect `public/feed.xml` (restore if unintended) |
 | next.config.js, next-sitemap.config.js, PWA/manifest | rung 3 `npm run build` |
@@ -103,10 +106,11 @@ rung 2 is empty (brand-new module), treat it as a no-op and say so.
 ## Rung 3 — Full suites (cycle end only)
 
 ```bash
-npm run build
+npm test && npm run build
 ```
 
 - Type check: `npx tsc --noEmit`
+- Tests: `npm test` (`node --test 'scripts/*.test.js'`)
 - Full build (rung 3): `npm run build` (RSS + static export + sitemap)
 - No lint configured.
 

@@ -24,11 +24,11 @@ clean every surface is.
 
 ### Web UI surfaces
 - Every affected static route renders from `out/` with no 404 and an error-free console.
-- Dark Jerusalem-stone theme stays readable (contrast, prose styling); layouts hold at mobile width.
+- Light and Dark (Light/Dark/System) Jerusalem-stone themes stay readable (contrast, prose styling); layouts hold at mobile width.
 - Cover images, reading time, tags and dates render for affected posts.
 
 ### Feed / SEO / PWA surfaces
-- RSS and sitemap are well-formed and complete; manifest and icons resolve; offline page works in a production build.
+- RSS and sitemap are well-formed and complete; manifest and icons resolve; service worker registers and cached pages load offline in a production build.
 
 ## Cross-cutting checks
 

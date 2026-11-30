@@ -1,275 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
-        <title><![CDATA[Your Name]]></title>
-        <description><![CDATA[Your Name]]></description>
+        <title><![CDATA[Moedim.dev - Appointed Times]]></title>
+        <description><![CDATA[Messianic Judaism and beyond]]></description>
         <link>https://moedim.dev</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Fri, 05 Dec 2025 23:54:22 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 05 Dec 2024 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://moedim.dev/feed.xml" rel="self" type="application/rss+xml"/>
-        <item>
-            <title><![CDATA[Discovering Moses: Burning Bush]]></title>
-            <description><![CDATA[What do we pursue in our lives? Men, what catches our fancy? Motivates our hearts? Is it earning that little bit more that keeps us from quality time with our spouse? Our kids? Are we hoping to find our security in what we do rather than in who we are in the Lord? Are we like Moses, choosing to refuse to indulge in the fleeting pleasures of this world and suffer instead for Messiah’s sake? Moses’ choice to abandon the wealth and the pleasures in front of him for the sake of God’s calling is a stark contrast to the “name it- claim it” theology of today!]]></description>
-            <link>/posts/discovering-moses-burning-bush</link>
-            <guid isPermaLink="true">/posts/discovering-moses-burning-bush</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Fri, 03 Jun 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Fifth Excuse Of Moses]]></title>
-            <description><![CDATA[5th Excuse: Moses’ Unwillingness. This is the 5th and the final objection that Moses provided to God. In a nutshell, this summarizes all of his other excuses up-to-date. Oh Lord, can you send some else because I am not willing to face my past at this time or any other time? Though Moses had a supernatural encounter with God and was given several divine miracles as proof that God is all powerful, the bottom line was he was afraid. Regardless of the miracles, he had experienced and the fact that he had been in the very presence of God, Moses’ feelings of fear overpowered him. Remember, God hadn’t yet assured Moses about his past and about how the last time he left Egypt he was considered to be a fugitive on the run and that now he would be returning to that very place.]]></description>
-            <link>/posts/discovering-moses-fifth-excuse-moses</link>
-            <guid isPermaLink="true">/posts/discovering-moses-fifth-excuse-moses</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Fri, 02 Sep 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Preparation of Moses thru the Failure]]></title>
-            <description><![CDATA[As men of God, do we have the same kind of faith that rejects the fleeting pleasures of this world?]]></description>
-            <link>/posts/discovering-moses-fail-attempt-rescue-children-israel</link>
-            <guid isPermaLink="true">/posts/discovering-moses-fail-attempt-rescue-children-israel</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 09 May 2016 04:00:00 GMT</pubDate>
-        </item>
         <item>
             <title><![CDATA[A Jewish Kingdom]]></title>
             <description><![CDATA[Understanding God's covenant with Israel and the Jewish people as the foundation of biblical faith]]></description>
-            <link>/posts/a-jewish-kingdom</link>
-            <guid isPermaLink="true">/posts/a-jewish-kingdom</guid>
+            <link>https://moedim.dev/posts/a-jewish-kingdom</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/a-jewish-kingdom</guid>
             <category><![CDATA[Israel]]></category>
             <category><![CDATA[Jewish people]]></category>
             <category><![CDATA[Kingdom]]></category>
             <category><![CDATA[Covenant]]></category>
             <category><![CDATA[Bible]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Thu, 05 Dec 2024 05:00:00 GMT</pubDate>
+            <pubDate>Thu, 05 Dec 2024 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Discovering Moses: Fourth Excuse Of Moses]]></title>
-            <description><![CDATA[Discovering Moses Fourth Excuse Of Moses – Session 14]]></description>
-            <link>/posts/discovering-moses-fourth-excuse-moses</link>
-            <guid isPermaLink="true">/posts/discovering-moses-fourth-excuse-moses</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
+            <title><![CDATA[What is Messianic Judaism?]]></title>
+            <description><![CDATA[What make Messianic Judaism the part of the Jewish History]]></description>
+            <link>https://moedim.dev/posts/what-is-judaism</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/what-is-judaism</guid>
+            <category><![CDATA[israel]]></category>
+            <category><![CDATA[judaism messianic]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Fri, 26 Aug 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: First Excuse of Moses]]></title>
-            <description><![CDATA[The context for today’s study is the burning bush experience - when Moses turned aside to see the burning bush and the unusual sight not being burned up. He showed intentionality in his actions when God engaged him in training him in reverence of Him. God commanded that Moses remove the sandals from his feet because where God is the place therein is holy, set apart. The holiness of the place is always attributed to God and His presence - not man’s actions. Moses also hid his face for he was afraid to look at God. Since God has Moses’ full attention, He is going to share with him the game plan for his life and for the life of the children of Israel. This demonstrates to us that God’s calling is always personal. From all of the men of Moses’ generation, God had Moses in mind to be His deliverer. In a like manner, each one of us can fulfill our personal calling that God has in mind for us.]]></description>
-            <link>/posts/discovering-moses-first-excuse-of-moses</link>
-            <guid isPermaLink="true">/posts/discovering-moses-first-excuse-of-moses</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 20 Jun 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Rescue of the Deliverer Session 7]]></title>
-            <description><![CDATA[The timing of Moses' birth seemed to be an unlikely time for the birth of Israel's deliverer and yet it was the absolute perfect timing for God. God is never late! He is always on His game! We are usually overwhelmed and concerned, much of the time, with that which is right in front of us and therefore we can perceive any seemingly delay on God's part as a lack of concern for us. Our concerns are limited by our understanding and by the pressure points we might be experiencing in any given time. But, God's plan is far-reaching and accomplishes that which it was set out to accomplish since the foundation of the world. Let us not lose courage, as men, in doing good and daily trusting Him with our lives. We have a calling that can only be accomplished in Godly wisdom and in His strength - never apart from Him or His word. Our courage comes from knowing His word and applying it in our lives daily. What a joy it is to be a part of a group of men that desires to know God more! Be blessed in Him!]]></description>
-            <link>/posts/discovering-moses-rescue-of-the-deliverer</link>
-            <guid isPermaLink="true">/posts/discovering-moses-rescue-of-the-deliverer</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 12 Apr 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: From Wealth to Wastland]]></title>
-            <description><![CDATA[Moses' action was deserving of death. He took it upon himself to represent God to the Egyptians and to the children of Israel, but in light of how he thought that representation should be. While the Egyptians didn't treat the Hebrews well, the particular Egyptian's action the day before didn't deserve capital punishment. It was actually Moses' actions now that had to be punished and this is why we find Pharaoh seeking Moses in order to kill him. At this, Moses flees for his life and goes to the land of Midian.]]></description>
-            <link>/posts/discovering-moses-from-wealth-to-wastland</link>
-            <guid isPermaLink="true">/posts/discovering-moses-from-wealth-to-wastland</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 17 May 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 2]]></title>
-            <description><![CDATA[Discovering Moses Or God’s Leadership Manual – Session 2 Men's Bible Study]]></description>
-            <link>/posts/discovering-moses-session-2</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-2</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 02 Feb 2016 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 3]]></title>
-            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 3]]></description>
-            <link>/posts/discovering-moses-session-3</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-3</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 16 Feb 2016 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 1]]></title>
-            <description><![CDATA[Discovering Moses - Men's Bible Study learning how to be leaders the way the LORD taught Moshe.]]></description>
-            <link>/posts/discovering-moses-session-1</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-1</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 19 Jan 2016 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 4]]></title>
-            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 4]]></description>
-            <link>/posts/discovering-moses-session-4</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-4</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 01 Mar 2016 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 6]]></title>
-            <description><![CDATA[Discovering Moses: God's Leadership Manual – Session 6]]></description>
-            <link>/posts/discovering-moses-session-6</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-6</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Sun, 03 Apr 2016 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Discovering Moses: Session 5]]></title>
-            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 5]]></description>
-            <link>/posts/discovering-moses-session-5</link>
-            <guid isPermaLink="true">/posts/discovering-moses-session-5</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 15 Mar 2016 04:00:00 GMT</pubDate>
+            <pubDate>Mon, 19 Jun 2023 00:00:00 GMT</pubDate>
         </item>
         <item>
             <title><![CDATA[Land of Israel]]></title>
             <description><![CDATA[Jewish people and the Land of Israel]]></description>
-            <link>/posts/land-of-israel</link>
-            <guid isPermaLink="true">/posts/land-of-israel</guid>
+            <link>https://moedim.dev/posts/land-of-israel</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/land-of-israel</guid>
             <category><![CDATA[israel]]></category>
             <category><![CDATA[land]]></category>
             <category><![CDATA[people of israel]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 19 Jun 2023 04:00:00 GMT</pubDate>
+            <pubDate>Mon, 19 Jun 2023 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Discovering Moses: Third Excuse Of Moses]]></title>
-            <description><![CDATA["Moses 3rd Excuse of Unbelief.Then Moses answered, "But behold, they will not believe me or listen to my voice, for they will say, 'The LORD did not appear to you.'"  (Exodus 4:1)" This statement demonstrates Moses’ heart of unbelief. Moses was focused on self by stating they will not believe him. Was it about Moses? One can understand why Moses would be concerned about the elders not believing him. Forty years earlier when he wanted to be Israel’s deliverer he was rejected. At that time, he was told: “Who made you ruler and judge over us (2:14)?” Therefore, Moses was not only concerned whether Pharaoh would recognize his authority, but whether Israel would.]]></description>
-            <link>/posts/discovering-moses-third-excuse-moses</link>
-            <guid isPermaLink="true">/posts/discovering-moses-third-excuse-moses</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Wed, 20 Jul 2016 04:00:00 GMT</pubDate>
+            <title><![CDATA[Violins of Hope In Charlotte NC]]></title>
+            <description><![CDATA[For 20+ years, Amnon Weinstein has been on the journey to find and restore violins linked to Concentration Camps and Ghettos, painstaking piecing them back together, preserving their stories and allowing them to once again be a voice of Hope on the concert stages. Their voices and spirits live on through Amnon’s violins. This April 4-5 2020 is the 75th Anniversary of the Auschwitz Liberation and the Violins of Hope World Premiere is taking place in Charlotte, NC.]]></description>
+            <link>https://moedim.dev/posts/violins-of-hope</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/violins-of-hope</guid>
+            <category><![CDATA[violins of hope]]></category>
+            <category><![CDATA[amnon weinstein]]></category>
+            <category><![CDATA[holocaust]]></category>
+            <category><![CDATA[auschwitz gas chambers]]></category>
+            <dc:creator><![CDATA[Imported]]></dc:creator>
+            <pubDate>Tue, 04 Feb 2020 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Messianic Perspectives: The Lord's Appointed Times]]></title>
-            <description><![CDATA[Appointed times and 'Christians' If you identify yourself as a follower of Christ (Messiah) then are you commanded to celebrate His appointed times? The answer is found in the encouragement of the Apostle Paul:]]></description>
-            <link>/posts/messianic-perspectives-the-lords-appointed-times</link>
-            <guid isPermaLink="true">/posts/messianic-perspectives-the-lords-appointed-times</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
+            <title><![CDATA[Unless you are circumcised, you cannot be saved.]]></title>
+            <description><![CDATA[This title quickly catches our attention because it threatens the Christian understanding of circumcision in connection with the word “salvation”. Here we will attempt to study the 1st verse of Acts 15 not from the perspective of systematic theology but rather from the perspective solely based on its context and text itself.]]></description>
+            <link>https://moedim.dev/posts/unless-you-are-circumcised-you-cannot-be-saved</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/unless-you-are-circumcised-you-cannot-be-saved</guid>
+            <category><![CDATA[acts15]]></category>
+            <category><![CDATA[messianic perspective]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 01 Sep 2015 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Messianic Perspectives: Passover 2017]]></title>
-            <description><![CDATA[As believers in the G-d of Israel, it is exciting to see and understand G-d’s redemptive program(calendar) at work for Israel and for ALL who believe in Him. Festival of Passover is one such appointed time to meet with G-d Of Israel.]]></description>
-            <link>/posts/messianic-perspectives-passover-2017</link>
-            <guid isPermaLink="true">/posts/messianic-perspectives-passover-2017</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[israel]]></category>
-            <category><![CDATA[passover]]></category>
-            <category><![CDATA[festival of the lord]]></category>
-            <category><![CDATA[messianic perspectives]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 20 Mar 2017 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[2016 Monroe Men’s Bible Study]]></title>
-            <description><![CDATA[2016 Monroe Men's Bible Study. Last year a small group of men began a spiritual journey together in a small neighborhood in Monroe, NC. 2015 took us on our faith journey covering the study of the first book of the Bible: Genesis. We took our time learning about the deeds of Abraham as a result of his deep rooted faith and]]></description>
-            <link>/posts/monroe-mens-bible-study</link>
-            <guid isPermaLink="true">/posts/monroe-mens-bible-study</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[daniel gruber]]></category>
-            <category><![CDATA[elijah publishing]]></category>
-            <category><![CDATA[lion of judah]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 18 Jan 2016 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Principles for the Study Of the Bible: Word Study]]></title>
-            <description><![CDATA[Principles for the Study Of the Bible: Word Study the Messianic way.]]></description>
-            <link>/posts/principles-for-the-study-of-the-bible-word-study</link>
-            <guid isPermaLink="true">/posts/principles-for-the-study-of-the-bible-word-study</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Tue, 16 Feb 2016 05:00:00 GMT</pubDate>
+            <pubDate>Thu, 07 Mar 2019 00:00:00 GMT</pubDate>
         </item>
         <item>
             <title><![CDATA[The Story of Hanukkah – As Told In the Scriptures]]></title>
             <description><![CDATA[There are many ideas and narratives surrounding the question “What is Hanukkah?” For example, some people might think that Hanukkah is a Jewish replacement for the Christian’s Christmas - after all, they’re usually celebrated around the same time with gifts and merriment. There are many traditions around this 8-day celebration.]]></description>
-            <link>/posts/story_of_hanukkah</link>
-            <guid isPermaLink="true">/posts/story_of_hanukkah</guid>
+            <link>https://moedim.dev/posts/story_of_hanukkah</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/story_of_hanukkah</guid>
             <category><![CDATA[hanukkah]]></category>
             <category><![CDATA[messiah]]></category>
             <category><![CDATA[festival]]></category>
@@ -277,26 +74,13 @@
             <category><![CDATA[bible study]]></category>
             <category><![CDATA[maccabees]]></category>
             <dc:creator><![CDATA[Imported]]></dc:creator>
-            <pubDate>Tue, 11 Dec 2018 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Principles for the Study Of the Bible]]></title>
-            <description><![CDATA[It is important to set up the foundation for the study of G-d's word. We are going to lay the foundation for historical-literal interpretation of the Word.]]></description>
-            <link>/posts/principles-for-the-study-of-the-bible</link>
-            <guid isPermaLink="true">/posts/principles-for-the-study-of-the-bible</guid>
-            <category><![CDATA[bible study]]></category>
-            <category><![CDATA[men's bible study]]></category>
-            <category><![CDATA[moses]]></category>
-            <category><![CDATA[messianic judaism]]></category>
-            <category><![CDATA[discovering moses]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Sun, 24 Jan 2016 05:00:00 GMT</pubDate>
+            <pubDate>Tue, 11 Dec 2018 00:00:00 GMT</pubDate>
         </item>
         <item>
             <title><![CDATA[Chag Sukkot – The Final Destination]]></title>
             <description><![CDATA[The climax of the Fall Festivities according to G-d’s redemptive calendar is Chag Sukkot/Festival of Booths. It was known throughout the centuries as the Zeman Simchateinu/Season of our Rejoicing.]]></description>
-            <link>/posts/sukkot</link>
-            <guid isPermaLink="true">/posts/sukkot</guid>
+            <link>https://moedim.dev/posts/sukkot</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/sukkot</guid>
             <category><![CDATA[chag]]></category>
             <category><![CDATA[sukkot]]></category>
             <category><![CDATA[messiah]]></category>
@@ -307,35 +91,13 @@
             <category><![CDATA[messianic perspectives]]></category>
             <category><![CDATA[bible study]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Thu, 27 Sep 2018 04:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Violins of Hope In Charlotte NC]]></title>
-            <description><![CDATA[For 20+ years, Amnon Weinstein has been on the journey to find and restore violins linked to Concentration Camps and Ghettos, painstaking piecing them back together, preserving their stories and allowing them to once again be a voice of Hope on the concert stages. Their voices and spirits live on through Amnon’s violins. This April 4-5 2020 is the 75th Anniversary of the Auschwitz Liberation and the Violins of Hope World Premiere is taking place in Charlotte, NC.]]></description>
-            <link>/posts/violins-of-hope</link>
-            <guid isPermaLink="true">/posts/violins-of-hope</guid>
-            <category><![CDATA[violins of hope]]></category>
-            <category><![CDATA[amnon weinstein]]></category>
-            <category><![CDATA[holocaust]]></category>
-            <category><![CDATA[auschwitz gas chambers]]></category>
-            <dc:creator><![CDATA[Imported]]></dc:creator>
-            <pubDate>Tue, 04 Feb 2020 05:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Unless you are circumcised, you cannot be saved.]]></title>
-            <description><![CDATA[This title quickly catches our attention because it threatens the Christian understanding of circumcision in connection with the word “salvation”. Here we will attempt to study the 1st verse of Acts 15 not from the perspective of systematic theology but rather from the perspective solely based on its context and text itself.]]></description>
-            <link>/posts/unless-you-are-circumcised-you-cannot-be-saved</link>
-            <guid isPermaLink="true">/posts/unless-you-are-circumcised-you-cannot-be-saved</guid>
-            <category><![CDATA[acts15]]></category>
-            <category><![CDATA[messianic perspective]]></category>
-            <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Thu, 07 Mar 2019 05:00:00 GMT</pubDate>
+            <pubDate>Thu, 27 Sep 2018 00:00:00 GMT</pubDate>
         </item>
         <item>
             <title><![CDATA[YOM KIPPUR (DAY OF ATONEMENT)]]></title>
             <description><![CDATA[What: Yom Kippur is the holiest day of the year when we are closest to G‑d and to the essence of our souls. The biblical name for the Day of Atonement is Yom Hakippurim meaning "the day of covering or concealing."]]></description>
-            <link>/posts/yom_kippur_and_messiah_of_israel</link>
-            <guid isPermaLink="true">/posts/yom_kippur_and_messiah_of_israel</guid>
+            <link>https://moedim.dev/posts/yom_kippur_and_messiah_of_israel</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/yom_kippur_and_messiah_of_israel</guid>
             <category><![CDATA[yom kippur]]></category>
             <category><![CDATA[messiah of israel]]></category>
             <category><![CDATA[what is yom kippur]]></category>
@@ -344,17 +106,255 @@
             <category><![CDATA[messianic perspectives]]></category>
             <category><![CDATA[bible study]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Wed, 19 Sep 2018 04:00:00 GMT</pubDate>
+            <pubDate>Wed, 19 Sep 2018 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[What is Messianic Judaism?]]></title>
-            <description><![CDATA[What make Messianic Judaism the part of the Jewish History]]></description>
-            <link>/posts/what-is-judaism</link>
-            <guid isPermaLink="true">/posts/what-is-judaism</guid>
+            <title><![CDATA[Messianic Perspectives: Passover 2017]]></title>
+            <description><![CDATA[As believers in the G-d of Israel, it is exciting to see and understand G-d’s redemptive program(calendar) at work for Israel and for ALL who believe in Him. Festival of Passover is one such appointed time to meet with G-d Of Israel.]]></description>
+            <link>https://moedim.dev/posts/messianic-perspectives-passover-2017</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/messianic-perspectives-passover-2017</guid>
+            <category><![CDATA[bible study]]></category>
             <category><![CDATA[israel]]></category>
-            <category><![CDATA[judaism messianic]]></category>
+            <category><![CDATA[passover]]></category>
+            <category><![CDATA[festival of the lord]]></category>
+            <category><![CDATA[messianic perspectives]]></category>
             <dc:creator><![CDATA[You]]></dc:creator>
-            <pubDate>Mon, 19 Jun 2023 04:00:00 GMT</pubDate>
+            <pubDate>Mon, 20 Mar 2017 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Fifth Excuse Of Moses]]></title>
+            <description><![CDATA[5th Excuse: Moses’ Unwillingness. This is the 5th and the final objection that Moses provided to God. In a nutshell, this summarizes all of his other excuses up-to-date. Oh Lord, can you send some else because I am not willing to face my past at this time or any other time? Though Moses had a supernatural encounter with God and was given several divine miracles as proof that God is all powerful, the bottom line was he was afraid. Regardless of the miracles, he had experienced and the fact that he had been in the very presence of God, Moses’ feelings of fear overpowered him. Remember, God hadn’t yet assured Moses about his past and about how the last time he left Egypt he was considered to be a fugitive on the run and that now he would be returning to that very place.]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-fifth-excuse-moses</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-fifth-excuse-moses</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Fri, 02 Sep 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Fourth Excuse Of Moses]]></title>
+            <description><![CDATA[Discovering Moses Fourth Excuse Of Moses – Session 14]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-fourth-excuse-moses</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-fourth-excuse-moses</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Fri, 26 Aug 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Third Excuse Of Moses]]></title>
+            <description><![CDATA["Moses 3rd Excuse of Unbelief.Then Moses answered, "But behold, they will not believe me or listen to my voice, for they will say, 'The LORD did not appear to you.'"  (Exodus 4:1)" This statement demonstrates Moses’ heart of unbelief. Moses was focused on self by stating they will not believe him. Was it about Moses? One can understand why Moses would be concerned about the elders not believing him. Forty years earlier when he wanted to be Israel’s deliverer he was rejected. At that time, he was told: “Who made you ruler and judge over us (2:14)?” Therefore, Moses was not only concerned whether Pharaoh would recognize his authority, but whether Israel would.]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-third-excuse-moses</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-third-excuse-moses</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Wed, 20 Jul 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: First Excuse of Moses]]></title>
+            <description><![CDATA[The context for today’s study is the burning bush experience - when Moses turned aside to see the burning bush and the unusual sight not being burned up. He showed intentionality in his actions when God engaged him in training him in reverence of Him. God commanded that Moses remove the sandals from his feet because where God is the place therein is holy, set apart. The holiness of the place is always attributed to God and His presence - not man’s actions. Moses also hid his face for he was afraid to look at God. Since God has Moses’ full attention, He is going to share with him the game plan for his life and for the life of the children of Israel. This demonstrates to us that God’s calling is always personal. From all of the men of Moses’ generation, God had Moses in mind to be His deliverer. In a like manner, each one of us can fulfill our personal calling that God has in mind for us.]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-first-excuse-of-moses</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-first-excuse-of-moses</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Mon, 20 Jun 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Burning Bush]]></title>
+            <description><![CDATA[What do we pursue in our lives? Men, what catches our fancy? Motivates our hearts? Is it earning that little bit more that keeps us from quality time with our spouse? Our kids? Are we hoping to find our security in what we do rather than in who we are in the Lord? Are we like Moses, choosing to refuse to indulge in the fleeting pleasures of this world and suffer instead for Messiah’s sake? Moses’ choice to abandon the wealth and the pleasures in front of him for the sake of God’s calling is a stark contrast to the “name it- claim it” theology of today!]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-burning-bush</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-burning-bush</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Fri, 03 Jun 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: From Wealth to Wastland]]></title>
+            <description><![CDATA[Moses' action was deserving of death. He took it upon himself to represent God to the Egyptians and to the children of Israel, but in light of how he thought that representation should be. While the Egyptians didn't treat the Hebrews well, the particular Egyptian's action the day before didn't deserve capital punishment. It was actually Moses' actions now that had to be punished and this is why we find Pharaoh seeking Moses in order to kill him. At this, Moses flees for his life and goes to the land of Midian.]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-from-wealth-to-wastland</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-from-wealth-to-wastland</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 17 May 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Preparation of Moses thru the Failure]]></title>
+            <description><![CDATA[As men of God, do we have the same kind of faith that rejects the fleeting pleasures of this world?]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-fail-attempt-rescue-children-israel</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-fail-attempt-rescue-children-israel</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Mon, 09 May 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Rescue of the Deliverer Session 7]]></title>
+            <description><![CDATA[The timing of Moses' birth seemed to be an unlikely time for the birth of Israel's deliverer and yet it was the absolute perfect timing for God. God is never late! He is always on His game! We are usually overwhelmed and concerned, much of the time, with that which is right in front of us and therefore we can perceive any seemingly delay on God's part as a lack of concern for us. Our concerns are limited by our understanding and by the pressure points we might be experiencing in any given time. But, God's plan is far-reaching and accomplishes that which it was set out to accomplish since the foundation of the world. Let us not lose courage, as men, in doing good and daily trusting Him with our lives. We have a calling that can only be accomplished in Godly wisdom and in His strength - never apart from Him or His word. Our courage comes from knowing His word and applying it in our lives daily. What a joy it is to be a part of a group of men that desires to know God more! Be blessed in Him!]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-rescue-of-the-deliverer</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-rescue-of-the-deliverer</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 12 Apr 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 6]]></title>
+            <description><![CDATA[Discovering Moses: God's Leadership Manual – Session 6]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-6</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-6</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Sun, 03 Apr 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 5]]></title>
+            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 5]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-5</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-5</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 15 Mar 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 4]]></title>
+            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 4]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-4</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-4</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 01 Mar 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Principles for the Study Of the Bible: Word Study]]></title>
+            <description><![CDATA[Principles for the Study Of the Bible: Word Study the Messianic way.]]></description>
+            <link>https://moedim.dev/posts/principles-for-the-study-of-the-bible-word-study</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/principles-for-the-study-of-the-bible-word-study</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 16 Feb 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 3]]></title>
+            <description><![CDATA[Discovering Moses: God’s Leadership Manual – Session 3]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-3</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-3</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 16 Feb 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 2]]></title>
+            <description><![CDATA[Discovering Moses Or God’s Leadership Manual – Session 2 Men's Bible Study]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-2</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-2</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 02 Feb 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Principles for the Study Of the Bible]]></title>
+            <description><![CDATA[It is important to set up the foundation for the study of G-d's word. We are going to lay the foundation for historical-literal interpretation of the Word.]]></description>
+            <link>https://moedim.dev/posts/principles-for-the-study-of-the-bible</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/principles-for-the-study-of-the-bible</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Sun, 24 Jan 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Discovering Moses: Session 1]]></title>
+            <description><![CDATA[Discovering Moses - Men's Bible Study learning how to be leaders the way the LORD taught Moshe.]]></description>
+            <link>https://moedim.dev/posts/discovering-moses-session-1</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/discovering-moses-session-1</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 19 Jan 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[2016 Monroe Men’s Bible Study]]></title>
+            <description><![CDATA[2016 Monroe Men's Bible Study. Last year a small group of men began a spiritual journey together in a small neighborhood in Monroe, NC. 2015 took us on our faith journey covering the study of the first book of the Bible: Genesis. We took our time learning about the deeds of Abraham as a result of his deep rooted faith and]]></description>
+            <link>https://moedim.dev/posts/monroe-mens-bible-study</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/monroe-mens-bible-study</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[daniel gruber]]></category>
+            <category><![CDATA[elijah publishing]]></category>
+            <category><![CDATA[lion of judah]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Mon, 18 Jan 2016 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Messianic Perspectives: The Lord's Appointed Times]]></title>
+            <description><![CDATA[Appointed times and 'Christians' If you identify yourself as a follower of Christ (Messiah) then are you commanded to celebrate His appointed times? The answer is found in the encouragement of the Apostle Paul:]]></description>
+            <link>https://moedim.dev/posts/messianic-perspectives-the-lords-appointed-times</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/messianic-perspectives-the-lords-appointed-times</guid>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[men's bible study]]></category>
+            <category><![CDATA[moses]]></category>
+            <category><![CDATA[messianic judaism]]></category>
+            <category><![CDATA[discovering moses]]></category>
+            <dc:creator><![CDATA[You]]></dc:creator>
+            <pubDate>Tue, 01 Sep 2015 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

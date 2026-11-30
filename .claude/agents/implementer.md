@@ -24,7 +24,7 @@ guessing.
 - **Reuse shared infrastructure.** Moedim.dev Blog has shared content services in `app/components/` — `PostsService.ts` (post loading, frontmatter, tags, tag slugs), `PostMetadata.ts` (types), `readingTime.ts`, `formatDate.ts`, plus layout components `Header`, `Footer`, `Head`, `PostPreview` — build on them.
   Never re-implement what the shared core provides.
 - **Verify as you go.** Climb rungs 1–2 of the `test-ladder` skill: new tests
-  first, then impacted tests (`(not configured)`-style runs). Never run
+  first, then impacted tests (`node --test scripts/<file>.test.js`-style runs). Never run
   rung 3 (the full suites) — that runs once at cycle
   end, after the final audit. For a noisy Bash or PowerShell command whose raw
   output you do not need, spawn `terminal` with the exact command and the result

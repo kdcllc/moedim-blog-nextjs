@@ -99,7 +99,7 @@ On **task evaluation**, re-run at least one recorded regression proof per task w
 - Running `npx @azure/static-web-apps-cli … deploy` or any live Azure call from an agent, script or check
 - Secrets, Azure subscription/tenant IDs or analytics keys added to tracked code (use env vars)
 - `npx tsc --noEmit` or `npm run build` failing at cycle end
-- Hand-edits to generated files (`public/sw.js`, `public/workbox-*.js`) instead of their source config
+- Hand-edits to generated files (`public/sw.js` built from `app/sw.ts` by Serwist, and `public/swe-worker-*.js` if `cacheOnNavigation` is ever enabled) instead of their source config
 - Frontmatter fields that deviate from the README.md spec (`title`, `date` YYYY/M/D, `description` required)
 - Post data read outside PostsService (ad-hoc fs/gray-matter parsing in pages or components)
 - Any change to a kit-owned file (`_kit/kit-guard.sh check` exits 4) — NEEDS FIXES:

@@ -19,6 +19,7 @@
 }
 
 .dark {
+	color-scheme: dark;
 	--canvas: 28 25 23;
 	--surface: 41 37 36;
 	--surface-muted: 57 50 46;
@@ -42,8 +43,16 @@
 		scroll-padding-top: 6rem;
 	}
 
-	html.dark {
-		color-scheme: dark;
+	:where(code, kbd, pre):not(.prose *) {
+		@apply rounded bg-surface-muted px-1 py-0.5 font-mono text-ink;
+	}
+
+	:where(pre):not(.prose *) {
+		@apply overflow-x-auto rounded-lg border border-line p-4;
+	}
+
+	pre:not(.prose *) > code {
+		@apply rounded-none bg-transparent p-0;
 	}
 
 	html,
@@ -82,7 +91,7 @@
 	}
 
 	.btn {
-		@apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg bg-accent-solid px-5 py-2 font-medium text-on-accent shadow-sm transition-colors hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
+		@apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg bg-accent-solid px-5 py-2 font-medium text-on-accent shadow-sm transition-[color,background-color,border-color,filter] motion-reduce:transition-none hover:brightness-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
 	}
 
 	.btn-outline {
@@ -91,6 +100,10 @@
 
 	.card {
 		@apply block rounded-xl border border-line bg-surface p-6 shadow-sm transition-colors hover:border-accent has-[h2_a:focus-visible]:outline has-[h2_a:focus-visible]:outline-2 has-[h2_a:focus-visible]:outline-offset-2 has-[h2_a:focus-visible]:outline-ring;
+	}
+
+	a.card:focus-visible {
+		@apply outline outline-2 outline-offset-2 outline-ring;
 	}
 
 	.chip {
@@ -118,6 +131,8 @@
 		--tw-prose-quotes: rgb(var(--ink));
 		--tw-prose-quote-borders: rgb(var(--accent-solid));
 		--tw-prose-captions: rgb(var(--ink-subtle));
+		--tw-prose-kbd: rgb(var(--ink));
+		--tw-prose-kbd-shadows: rgb(var(--ink) / 10%);
 		--tw-prose-code: rgb(var(--accent));
 		--tw-prose-pre-code: rgb(var(--ink));
 		--tw-prose-pre-bg: rgb(var(--surface-muted));

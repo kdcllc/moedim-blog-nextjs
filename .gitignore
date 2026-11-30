@@ -38,10 +38,10 @@ next-env.d.ts
 
 # PWA files
 **/public/sw.js
-**/public/workbox-*.js
+**/public/swe-worker-*.js
 **/public/worker-*.js
 **/public/sw.js.map
-**/public/workbox-*.js.map
+**/public/swe-worker-*.js.map
 **/public/worker-*.js.map
 
 _kit/
@@ -51,3 +51,4 @@ _memory/work/
 _memory/loop/breaker-state.json
 _memory/loop/ledger.jsonl
 _memory/loop/attempts/
+/AGENTS.md

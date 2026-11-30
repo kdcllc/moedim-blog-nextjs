@@ -35,7 +35,7 @@ under `docs/`, per-directory instruction files, and `.claude/`
 skill/agent files.
 
 - Post frontmatter, posts service, build/deploy commands, scripts → `README.md` (Writing Articles, Development, Deployment)
-- PWA / service worker / manifest / offline page → `docs/pwa-implementation.md`, `docs/offline-support.md`, README Offline Support
+- PWA / service worker (Serwist) / manifest / cached-page offline behavior → `docs/pwa-implementation.md`, `docs/offline-support.md`, README Offline Support
 - Markdown rendering → `docs/markdown.md`
 - Routes and pages → `docs/pages.md`
 - Build issues and fixes → `docs/build-fix.md`

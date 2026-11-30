@@ -14,41 +14,59 @@ const LINKS = [
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas';
 
-function isActive(pathname: string | null, href: string) {
+export function isActive(pathname: string | null, href: string) {
   if (!pathname) return false;
-  return pathname === href || pathname.startsWith(href + '/');
+  const p = pathname.replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
+  return p === href || p.startsWith(href + '/');
 }
 
 export default function NavLinks() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const close = useCallback(() => setOpen(false), []);
-
-  // Close on route change.
-  useEffect(() => {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => {
+    if (panelRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
     setOpen(false);
-  }, [pathname]);
+  }, []);
 
-  // Close on Escape and return focus to the menu button.
+  // Close on route change (adjust state while rendering, no effect).
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
+
+  // While open: move focus to the first panel link, close on Escape (returning
+  // focus to the button) and close on a pointer press outside panel and button.
   useEffect(() => {
     if (!open) return;
+    panelRef.current?.querySelector<HTMLElement>('a')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false);
         buttonRef.current?.focus();
       }
     };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (target && (panelRef.current?.contains(target) || buttonRef.current?.contains(target))) return;
+      setOpen(false);
+    };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [open]);
 
   return (
     <>
       {/* Desktop */}
-      <div className="hidden items-center gap-6 md:flex">
+      <div className="hidden items-center gap-4 md:flex">
         <nav aria-label="Main">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-2">
             {LINKS.map(({ href, label }) => {
               const active = isActive(pathname, href);
               return (
@@ -56,14 +74,15 @@ export default function NavLinks() {
                   <Link
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative inline-flex h-11 items-center rounded-md text-base transition-colors ${FOCUS} ${
+                    className={`relative inline-flex h-11 items-center rounded-md px-2 text-base transition-colors ${FOCUS} ${
                       active ? 'font-semibold text-ink' : 'font-medium text-ink-muted hover:text-accent'
                     }`}
                   >
                     {label}
-                    {active && (
-                      <span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-0.5 rounded-full bg-accent-solid" />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-2 bottom-1 h-0.5 rounded-full ${active ? 'bg-accent-solid' : 'bg-transparent'}`}
+                    />
                   </Link>
                 </li>
               );
@@ -74,7 +93,16 @@ export default function NavLinks() {
       </div>
 
       {/* Mobile */}
-      <div className="md:hidden">
+      <div id="mobile-nav" className="md:hidden">
+        {/* No-JS fallback: show the links statically, hide the inert controls. */}
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                '@media (max-width:767px){#mobile-menu[hidden]{display:block!important}button[aria-controls="mobile-menu"],#mobile-menu [role="radiogroup"]{display:none!important}#site-header{position:static}#site-header-row{flex-wrap:wrap;height:auto;padding-block:.5rem}#mobile-nav{width:100%}#mobile-menu{position:static;box-shadow:none;border-bottom:0}#mobile-menu .site-container{padding-inline:0}}',
+            }}
+          />
+        </noscript>
         <button
           ref={buttonRef}
           type="button"
@@ -100,6 +128,7 @@ export default function NavLinks() {
         </button>
         <div
           id="mobile-menu"
+          ref={panelRef}
           hidden={!open}
           className="absolute inset-x-0 top-full border-b border-line bg-surface shadow-lg"
         >

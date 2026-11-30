@@ -1,3 +1,4 @@
+import { cache } from "react";
 import fs from "fs";
 import matter from "gray-matter";
 import { PostMetadata, TagData } from "./PostMetadata";
@@ -16,7 +17,7 @@ export const tagToSlug = (tag: string): string => {
         .replace(/^-+|-+$/g, '');
 };
 
-export const getPostMetadata = (sortOrder: SortOrder = 'desc'): PostMetadata[] => {
+export const getPostMetadata = cache((sortOrder: SortOrder = 'desc'): PostMetadata[] => {
     const files = fs.readdirSync(folder);
     const mdPosts = files.filter((file) => file.endsWith(".md"));
 
@@ -45,24 +46,24 @@ export const getPostMetadata = (sortOrder: SortOrder = 'desc'): PostMetadata[] =
         };
     });
 
-    // Sort posts by date
-    const sortedPosts = posts.sort((a, b) => {
-        const dateA = new Date(a.date).getTime();
-        const dateB = new Date(b.date).getTime();
-        
-        return sortOrder === 'desc' ? dateB - dateA : dateA - dateB;
-    });
+    // Sort posts by date; ties broken by slug (asc), and desc is the exact reverse of asc
+    const compareAsc = (a: { date: string; slug: string }, b: { date: string; slug: string }) => {
+        const dateDiff = new Date(a.date).getTime() - new Date(b.date).getTime();
+        if (dateDiff) return dateDiff;
+        return a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0;
+    };
+    const sortedPosts = posts.sort((a, b) => sortOrder === 'desc' ? compareAsc(b, a) : compareAsc(a, b));
 
     return sortedPosts;
-}
+});
 
-export const getPostContent = (slug: string) => {
+export const getPostContent = cache((slug: string) => {
     const fileName = `${folder}${slug}.md`;
 
     const fileContent = fs.readFileSync(fileName,"utf-8");
     const content = matter(fileContent);
-    return content;    
-}
+    return content;
+});
 
 export const getSlugParams = () => {
     const posts = getPostMetadata();

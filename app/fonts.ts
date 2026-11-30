@@ -1,5 +1,4 @@
 import localFont from 'next/font/local';
-import { Source_Serif_4 } from 'next/font/google';
 
 export const sans = localFont({
   src: [
@@ -16,9 +15,20 @@ export const sans = localFont({
   display: 'swap',
 });
 
-export const serif = Source_Serif_4({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
+export const serif = localFont({
+  src: [
+    {
+      path: '../public/fonts/SourceSerif4-roman.var.woff2',
+      style: 'normal',
+      weight: '200 900',
+    },
+    {
+      path: '../public/fonts/SourceSerif4-italic.var.woff2',
+      style: 'italic',
+      weight: '200 900',
+    },
+  ],
+  adjustFontFallback: 'Times New Roman',
   variable: '--font-serif',
   display: 'swap',
 });
