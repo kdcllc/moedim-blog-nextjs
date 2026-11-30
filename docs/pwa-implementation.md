@@ -22,7 +22,10 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
   - **Images**: Stale-while-revalidate (24 hours, max 64 entries)
   - **JS/CSS**: Stale-while-revalidate (24 hours, max 32 entries)
   - **JSON/XML**: Stale-while-revalidate (24 hours)
-  - **Pages**: Network-first with 10s timeout (max 64 entries, 30 days from last use); `/` and `/search` are also warmed at install (best-effort), and every `/search?...` URL shares one `/search` cache key
+  - **Pages**: Network-first with 10s timeout (max 128 entries, 30 days from last use); `/`, `/search` and `/offline` are also warmed at install (best-effort), and every `/search?...` URL shares one `/search` cache key
+  - **Offline fallback**: a same-origin navigation that is neither online nor cached is answered with the cached `/offline` page when it has been cached (it is warmed at install, best-effort; otherwise no fallback is served); the page is noindex and excluded from the sitemap
+  - **Background post saving**: after a page load (idle) the page asks the service worker to save every post listed in the search index into the `pages` cache (missing ones only, at most 4 downloads at a time, 15 s timeout each). Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection returns. Posts removed from the site are deleted from the cache when saving runs and when the service worker activates after a deploy. Posts saved this way are written directly and are not tracked for expiry until visited
+  - **Deploy refresh**: on activation, cached pages are re-downloaded at most 4 at a time; under Data Saver only non-post pages are refreshed (saved posts may keep the old styling until revisited online) and the search index is never downloaded from the network
 
 #### `public/manifest.json`
 - Created web app manifest with:
@@ -87,7 +90,7 @@ When users visit your blog:
 4. When offline, cached content is served seamlessly
 
 ### Caching Strategy
-- **Network-first**: HTML pages try network first (10 s timeout), fall back to cache; up to 64 pages are kept for 30 days from last use; `/` and `/search` are added to the cache when the service worker installs (best-effort), and `/search-index.json` is precached
+- **Network-first**: HTML pages try network first (10 s timeout), fall back to cache; up to 128 pages are kept for 30 days from last use; `/`, `/search` and `/offline` are added to the cache when the service worker installs (best-effort, 10 s race), and `/search-index.json` is precached
 - **Stale-while-revalidate**: Images/CSS/JS serve from cache immediately, update in background
 - **Cache-first**: Google Fonts load from cache, rarely re-download (local fonts are stale-while-revalidate)
 
@@ -139,8 +142,9 @@ When you deploy this to production:
    - Static assets (images, JS, CSS) load from cache and update in the background
 
 3. **Offline Use**
-   - All visited pages available offline, plus `/` and `/search` (warmed at install)
-   - Images, fonts, styles cached
+   - Every post is saved in the background, plus visited pages, `/`, `/search` and `/offline` (warmed at install)
+   - A page that is neither online nor cached shows the `/offline` page ("You're offline") if `/offline` was cached at install (best-effort), keeping the requested URL; it has "Try again", Home and Search links (search works offline) and lists the posts saved on this device
+   - Images already viewed, fonts and styles are cached; images are not pre-saved
    - Seamless offline experience
 
 ## Files Modified
@@ -149,11 +153,18 @@ When you deploy this to production:
 - `package.json` - Added `@serwist/next` and `serwist` dependencies, `sharp` devDependency and generate-icons script
 - `.gitignore` - Excluded service worker files
 - `app/components/Head.tsx` - Added PWA meta tags
+- `app/layout.tsx` - Mounts `OfflineSaver`
+- `app/components/PostLicense.tsx` - Licence badge is a text badge ("CC BY-NC-ND 4.0"), not an external image, so it renders offline
+- `next-sitemap.config.js` - Excludes `/offline` from the sitemap
 - `README.md` - Added PWA documentation
 
 ## Files Created
 
-- `app/sw.ts` - Service worker source (Serwist runtime caching rules)
+- `app/sw.ts` - Service worker source (Serwist runtime caching rules, background post saving, offline fallback)
+- `app/offline/page.tsx` - `/offline` fallback page (replaces the removed `app/offline.mdx`)
+- `app/components/offline/` - `OfflineSaver`, `SavedPosts` and `TryAgainButton` components
+- `app/lib/offline/core.mjs` - Shared helpers for offline saving
+- `scripts/offline.test.js` - Offline-reading tests
 - `public/manifest.json` - Web app manifest
 - `public/images/logo-mark.svg` - Shofar mark used as the icon source
 - `public/images/icon-192.png` - PWA icon 192x192

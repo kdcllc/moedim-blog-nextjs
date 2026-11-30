@@ -2,6 +2,18 @@
 /// <reference lib="webworker" />
 import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist, StaleWhileRevalidate } from "serwist";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
+import {
+    OFFLINE_URL,
+    PAGES_CACHE,
+    SAVE_CONCURRENCY,
+    SEARCH_INDEX_URL,
+    isSavePostsMessage,
+    missingPostUrls,
+    postsFromIndex,
+    postPathFromCacheKey,
+    shouldSavePosts,
+    stalePostKeys,
+} from "./lib/offline/core.mjs";
 
 declare global {
     interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -12,6 +24,14 @@ declare global {
 declare const self: ServiceWorkerGlobalScope;
 
 const DAY = 24 * 60 * 60;
+
+// navigator.connection is not in the TS libs; read it through a narrow type (absent in some browsers).
+const saveDataRequested = (): boolean | undefined =>
+    (self.navigator as WorkerNavigator & { connection?: { saveData?: boolean } } | undefined)?.connection?.saveData;
+
+// onLine is read through a narrow type: absent in some workers.
+const reportsOffline = (): boolean =>
+    (self.navigator as (WorkerNavigator & { onLine?: boolean }) | undefined)?.onLine === false;
 
 const expiration = (maxEntries: number, maxAgeSeconds: number) =>
     new ExpirationPlugin({ maxEntries, maxAgeSeconds });
@@ -55,7 +75,7 @@ const serwist = new Serwist({
             handler: new NetworkFirst({
                 cacheName: "pages",
                 plugins: [
-                    new ExpirationPlugin({ maxEntries: 64, maxAgeSeconds: 30 * DAY, maxAgeFrom: "last-used" }),
+                    new ExpirationPlugin({ maxEntries: 128, maxAgeSeconds: 30 * DAY, maxAgeFrom: "last-used" }),
                     {
                         // /search?q=...&tag=... is one client-rendered shell: read and write it under the bare "/search" key.
                         cacheKeyWillBeUsed: async ({ request }) => {
@@ -76,6 +96,22 @@ const serwist = new Serwist({
                                       headers: cachedResponse.headers,
                                   })
                                 : cachedResponse,
+                    },
+                    {
+                        // No network and no cached copy: answer a navigation with the cached /offline page (cache only, so it cannot loop).
+                        handlerDidError: async ({ request }) => {
+                            if (request.mode !== "navigate") return undefined;
+                            const cache = await caches.open(PAGES_CACHE);
+                            const cached = await cache.match(OFFLINE_URL);
+                            if (!cached) return undefined;
+                            return cached.redirected
+                                ? new Response(await cached.blob(), {
+                                      status: cached.status,
+                                      statusText: cached.statusText,
+                                      headers: cached.headers,
+                                  })
+                                : cached;
+                        },
                     },
                 ],
                 networkTimeoutSeconds: 10,
@@ -123,30 +159,104 @@ self.addEventListener("activate", (event) => {
 // A new deploy renames hashed CSS/JS; refresh cached pages on activation so they link the new assets offline.
 // Fire-and-forget (no waitUntil): holding activation would stall navigations.
 self.addEventListener("activate", () => { // pages-refresh
+    const skipPosts = !shouldSavePosts({ saveData: saveDataRequested() });
     const refresh = caches.open("pages").then(async (cache) => {
-        const requests = await cache.keys();
-        await Promise.all(
-            requests.map(async (req) => {
+        let all = await cache.keys();
+        const index = await readIndex(!skipPosts);
+        if (index !== null) {
+            const stale = new Set(stalePostKeys(all.map((r) => r.url), index, self.location.origin));
+            await Promise.all(all.filter((r) => stale.has(r.url)).map((r) => cache.delete(r).catch(() => false)));
+            all = all.filter((r) => !stale.has(r.url));
+        }
+        const queue = skipPosts ? all.filter((req) => postPathFromCacheKey(req.url, self.location.origin) === null) : all;
+        let next = 0;
+        const worker = async () => {
+            while (next < queue.length) {
+                const req = queue[next++];
                 try {
                     const res = await fetch(req.url, { cache: "no-store", signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined });
                     if (res.ok) await cache.put(req, res);
                 } catch {
                     // keep the old entry
                 }
-            })
-        );
+            }
+        };
+        await Promise.all(Array.from({ length: Math.min(SAVE_CONCURRENCY, queue.length) }, worker));
     });
     void refresh.catch(() => {});
 });
 
-// Warm the "pages" cache with "/" and "/search" so the home page and the search shell work offline even if never visited under SW control.
+// Warm the "pages" cache with "/", "/search" and "/offline" so the home page, the search shell and the offline fallback work offline even if never visited under SW control.
 self.addEventListener("install", (event) => {
     event.waitUntil(
         Promise.race([
-            caches.open("pages").then((c) => Promise.allSettled([c.add("/"), c.add("/search")])),
+            caches.open("pages").then((c) => Promise.allSettled([c.add("/"), c.add("/search"), c.add(OFFLINE_URL)])),
             new Promise<void>((r) => setTimeout(r, 10000)),
         ]).catch(() => {})
     );
+});
+
+let saving: Promise<void> | null = null;
+
+// Reads the search index: precache first, then the network (only when allowNetwork); null when unreadable.
+async function readIndex(allowNetwork = true): Promise<unknown | null> {
+    try {
+        const res = await serwist.matchPrecache(SEARCH_INDEX_URL);
+        if (res && res.ok) return await res.json();
+    } catch {
+        // fall back to the network
+    }
+    if (!allowNetwork) return null;
+    try {
+        const res = await fetch(SEARCH_INDEX_URL, { signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined });
+        if (res.ok) return await res.json();
+    } catch {
+        // unreadable
+    }
+    return null;
+}
+
+// Save every post into the "pages" cache (missing ones only) and drop saved posts that left the site. Never throws.
+async function savePosts(): Promise<void> {
+    try {
+        if (reportsOffline()) return;
+        if (!shouldSavePosts({ saveData: saveDataRequested() })) return;
+        const origin = self.location.origin;
+        const index = await readIndex();
+        if (index === null) return;
+        const cache = await caches.open(PAGES_CACHE);
+        const keys = (await cache.keys()).map((r) => r.url);
+        for (const stale of stalePostKeys(keys, index, origin)) {
+            await cache.delete(stale).catch(() => false);
+        }
+        const missing = missingPostUrls(postsFromIndex(index).map((p) => p.url), (await cache.keys()).map((r) => r.url), origin);
+        let next = 0;
+        const worker = async () => {
+            while (next < missing.length) {
+                const path = missing[next++];
+                try {
+                    const res = await fetch(origin + path, {
+                        signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined,
+                    });
+                    if (!res.ok) continue;
+                    const body = res.redirected
+                        ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
+                        : res;
+                    await cache.put(new Request(origin + path), body);
+                } catch {
+                    // skip this post
+                }
+            }
+        };
+        await Promise.all(Array.from({ length: Math.min(SAVE_CONCURRENCY, missing.length) }, worker));
+    } catch {
+        // never throw
+    }
+}
+
+self.addEventListener("message", (event) => {
+    if (!isSavePostsMessage(event.data)) return;
+    event.waitUntil((saving ??= savePosts().finally(() => { saving = null; })));
 });
 
 serwist.addEventListeners();
