@@ -131,11 +131,14 @@ describe('WORDS curated data', () => {
       assert.doesNotMatch(e.lemma, /[A-Za-z0-9]/, `${e.strongs} lemma has no markup or digits`)
     }
   })
-  test('only H2429 carries a note, and it names the standard number', () => {
-    const noted = W.WORDS.filter((e) => e.note !== undefined)
-    assert.deepEqual(noted.map((e) => e.strongs), ['H2429'])
-    assert.match(noted[0].note, /H2429/)
-    assert.match(noted[0].note, /H2449/)
+  test('no curated entry has a note key', () => {
+    assert.deepEqual(W.WORDS.filter((e) => 'note' in e).map((e) => e.strongs), [])
+  })
+  test('H2449 and H559 are curated with the standard lemmas, and the old wrong numbers are not', () => {
+    assert.equal(W.getWord('H2449').lemma, 'חָכַם')
+    assert.equal(W.getWord('H559').lemma, 'אָמַר')
+    assert.equal(W.getWord('H2429'), undefined)
+    assert.equal(W.getWord('H599'), undefined)
   })
   test('every curated number is cited by at least one real post', () => {
     const cited = new Set(realPosts().flatMap((p) => strongsOf(p.content)))
@@ -227,13 +230,10 @@ describe('buildWordIndex (synthetic posts)', () => {
     const idx = W.buildWordIndex([{ slug: 'x', title: 'X' }, { slug: 'y', title: 'Y', content: 7 }, post('a', 'H1')])
     assert.deepEqual(idx.map((e) => e.strongs), ['H1'])
   })
-  test('note is copied only from the curated entry that has one', () => {
-    const [e2429, e430] = W.buildWordIndex([post('a', 'H430 H2429')]).sort((a, b) => b.strongs.length - a.strongs.length)
-    assert.equal(e2429.strongs, 'H2429')
-    assert.equal(e2429.note, W.getWord('H2429').note)
-    assert.ok(!('note' in e430))
-    const [u] = W.buildWordIndex([post('a', 'H2430')])
-    assert.ok(!('note' in u))
+  test('index entries never carry a note key', () => {
+    const idx = W.buildWordIndex([post('a', 'H430 H2449 H2430')])
+    assert.equal(idx.length, 3)
+    assert.ok(idx.every((e) => !('note' in e)))
   })
   test('out-of-range numbers never reach the index', () => {
     assert.deepEqual(W.buildWordIndex([post('a', 'H9999 G9999 H0')]), [])
@@ -272,10 +272,7 @@ describe('buildWordIndex (real posts)', () => {
     }
     assert.equal(index.filter((e) => e.curated).length, W.WORDS.length)
   })
-  test('the H2429 index entry carries the curated note', () => {
-    const e = index.find((x) => x.strongs === 'H2429')
-    assert.ok(e, 'H2429 is cited by a post')
-    assert.equal(e.note, W.getWord('H2429').note)
-    assert.deepEqual(index.filter((x) => x.note !== undefined).map((x) => x.strongs), ['H2429'])
+  test('no index entry has a note key', () => {
+    assert.deepEqual(index.filter((x) => 'note' in x).map((x) => x.strongs), [])
   })
 })

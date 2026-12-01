@@ -8,8 +8,6 @@ export interface WordEntry {
   readonly translit: string;
   /** Short English meaning, at most 80 characters. */
   readonly gloss: string;
-  /** Set only where a post's citation conflicts with standard Strong's data. */
-  readonly note?: string;
 }
 
 /** A Strong's number found in a text: `text.slice(start, end)` is the matched characters, zeros included. */
@@ -35,8 +33,6 @@ export interface WordIndexEntry {
   translit?: string;
   gloss?: string;
   curated: boolean;
-  /** Copied from the curated entry when it has one. */
-  note?: string;
   posts: WordPostRef[];
 }
 

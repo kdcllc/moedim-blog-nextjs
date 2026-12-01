@@ -1,31 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { pageMetadata } from "../../lib/seo/seo.mjs";
 import { getPostContent, getPostMetadata } from "../../components/PostsService";
 import { formatDate } from "../../components/formatDate";
 import { buildWordIndex, lexiconUrl } from "../../lib/words/words.mjs";
-
-const SCRIPT_RUNS = /([\u0590-\u05FF\uFB1D-\uFB4F]+)|([\u0370-\u03FF\u1F00-\u1FFF]+)/g;
-
-/** Wraps runs of Hebrew and Greek in language-tagged spans; other text is left as is. */
-function markScripts(text: string) {
-    const out: ReactNode[] = [];
-    let last = 0;
-    const re = new RegExp(SCRIPT_RUNS.source, "g");
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(text)) !== null) {
-        const at = m.index;
-        if (at > last) out.push(text.slice(last, at));
-        out.push(m[1]
-            ? <span key={at} lang="he" dir="rtl">{m[0]}</span>
-            : <span key={at} lang="grc">{m[0]}</span>);
-        last = at + m[0].length;
-    }
-    if (last < text.length) out.push(text.slice(last));
-    return out;
-}
 
 export const dynamicParams = false;
 
@@ -77,7 +56,6 @@ export default async function WordPage({ params }: { params: Promise<{ id: strin
                 {" · "}
                 {entry.gloss ?? "No definition yet"}
             </p>
-            {entry.note && <p className="mt-2 text-sm text-ink-muted">{markScripts(entry.note)}</p>}
             <p className="mt-6">
                 <a
                     href={lexiconUrl(entry.strongs)}

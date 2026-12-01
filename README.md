@@ -89,7 +89,7 @@ Your article content in markdown...
 
 ### Adding word studies
 
-Strong's numbers cited in posts get word pages automatically on the next build, with no code change. When a post cites a new Strong's number, commit the regenerated `public/sitemap-0.xml` (the new `/words/<id>` URLs are added to it), because the CI feeds check compares every sitemap URL. To add a curated definition for a newly cited number, add an entry to the `raw` list in `app/lib/words/words.mjs` (the source of `WORDS`): `strongs`, `lang` (`hebrew` or `greek`), `lemma`, `translit` and `gloss`, with an optional `note` for a citation that conflicts with Strong's.
+Strong's numbers cited in posts get word pages automatically on the next build, with no code change. When a post cites a new Strong's number, commit the regenerated `public/sitemap-0.xml` (the new `/words/<id>` URLs are added to it), because the CI feeds check compares every sitemap URL. To add a curated definition for a newly cited number, add an entry to the `raw` list in `app/lib/words/words.mjs` (the source of `WORDS`): `strongs`, `lang` (`hebrew` or `greek`), `lemma`, `translit` and `gloss`.
 
 ### Adding Images
 

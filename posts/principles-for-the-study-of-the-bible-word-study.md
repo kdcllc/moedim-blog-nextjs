@@ -41,7 +41,7 @@ As you can see we have three times the original Greek word being mentioned. But 
 1. We found our original Greek Number
 2. Then we searched that Number in Septuagint Greek
 
-Once we found the Hebrew letters we can now go back to the Bibles --> Search --> Select KJV+ and type **H599**. This search will produce the 1st mentioned of that word in Hebrew.
+Once we found the Hebrew letters we can now go back to the Bibles --> Search --> Select KJV+ and type **H559**. This search will produce the 1st mentioned of that word in Hebrew.
 
 ![Study-Gods-Word-Step-2.jpg](/images/study-gods-word-step-2.jpg)
 

@@ -330,7 +330,7 @@ describe('Footer', () => {
 
 describe('Word pages (stubbed posts)', () => {
   const POSTS = [
-    { slug: 'alpha', title: 'Alpha Post', date: '2020-03-04', content: 'H6944 קֹדֶשׁ and H1 אָב and G9 λόγος and H2429.' },
+    { slug: 'alpha', title: 'Alpha Post', date: '2020-03-04', content: 'H6944 קֹדֶשׁ and H1 אָב and G9 λόγος and H2449.' },
     { slug: 'beta', title: 'Beta Post', date: '2021-05-06', content: 'H6944 again, G1456 and H5 plain.' },
   ]
   const service = (posts) => ({
@@ -356,7 +356,7 @@ describe('Word pages (stubbed posts)', () => {
       const out = html()
       assert.ok(out.indexOf('id="hebrew"') > 0 && out.indexOf('id="hebrew"') < out.indexOf('id="greek"'))
       const ids = [...out.matchAll(/href="\/words\/([a-z0-9]+)"/g)].map((m) => m[1])
-      assert.deepEqual(ids, ['h1', 'h5', 'h2429', 'h6944', 'g9', 'g1456'])
+      assert.deepEqual(ids, ['h1', 'h5', 'h2449', 'h6944', 'g9', 'g1456'])
     })
     test('curated rows show lemma (lang he, rtl), transliteration and gloss', () => {
       const w = words.getWord('H6944')
@@ -410,7 +410,7 @@ describe('Word pages (stubbed posts)', () => {
 
     test('dynamicParams is off and generateStaticParams lists every cited number id', () => {
       assert.equal(mod.dynamicParams, false)
-      assert.deepEqual(mod.generateStaticParams(), ['h1', 'h5', 'h2429', 'h6944', 'g9', 'g1456'].map((id) => ({ id })))
+      assert.deepEqual(mod.generateStaticParams(), ['h1', 'h5', 'h2449', 'h6944', 'g9', 'g1456'].map((id) => ({ id })))
     })
     test('curated Hebrew page: lemma with lang/dir, transliteration, number, gloss', async () => {
       const w = words.getWord('H6944')
@@ -450,12 +450,10 @@ describe('Word pages (stubbed posts)', () => {
       assert.match(out, /<h1 [^>]*>H5<\/h1>/)
       assert.match(out, /No definition yet/)
     })
-    test('H2429 shows its note with the Hebrew word in a lang/dir span', async () => {
-      const out = await page('h2429')
-      assert.match(out, /<p class="mt-2 text-sm text-ink-muted">The post cites H2429; the standard Strong&#x27;s number for <span lang="he" dir="rtl">חָכַם<\/span> \(to be wise\) is H2449\.<\/p>/)
-    })
-    test('pages without a note have no note paragraph', async () => {
-      assert.doesNotMatch(await page('h6944'), /mt-2 text-sm text-ink-muted/)
+    test('no word page renders a note paragraph', async () => {
+      for (const id of ['h2449', 'h6944', 'h1', 'h5', 'g9', 'g1456']) {
+        assert.doesNotMatch(await page(id), /mt-2 text-sm text-ink-muted/, id)
+      }
     })
     test('an unknown id is not found', async () => {
       await assert.rejects(() => page('h4'), (e) => e.notFound === true)

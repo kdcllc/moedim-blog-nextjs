@@ -8,14 +8,14 @@ const MAX_GREEK = 5624;
 const raw = [
   { strongs: "H430", lang: "hebrew", lemma: "אֱלֹהִים", translit: "ʼĕlôhîym", gloss: "God, gods, judges; the plural name of God" },
   { strongs: "H539", lang: "hebrew", lemma: "אָמַן", translit: "ʼâman", gloss: "to support, be faithful, believe" },
-  { strongs: "H599", lang: "hebrew", lemma: "אָנַף", translit: "ʼânaph", gloss: "to be angry" },
+  { strongs: "H559", lang: "hebrew", lemma: "אָמַר", translit: "ʼâmar", gloss: "to say, to speak" },
   { strongs: "H784", lang: "hebrew", lemma: "אֵשׁ", translit: "ʼêsh", gloss: "fire" },
   { strongs: "H1285", lang: "hebrew", lemma: "בְּרִית", translit: "bᵉrîyth", gloss: "covenant, alliance, pledge" },
   { strongs: "H1431", lang: "hebrew", lemma: "גָּדַל", translit: "gâdal", gloss: "to grow up, become great or important" },
   { strongs: "H1696", lang: "hebrew", lemma: "דָּבַר", translit: "dâbar", gloss: "to speak, declare" },
   { strongs: "H2009", lang: "hebrew", lemma: "הִנֵּה", translit: "hinnêh", gloss: "behold, lo, see" },
   { strongs: "H2142", lang: "hebrew", lemma: "זָכַר", translit: "zâkar", gloss: "to remember, recall, call to mind" },
-  { strongs: "H2429", lang: "hebrew", lemma: "חָכַם", translit: "châkam", gloss: "to be wise, to be made wise", note: "The post cites H2429; the standard Strong's number for חָכַם (to be wise) is H2449." },
+  { strongs: "H2449", lang: "hebrew", lemma: "חָכַם", translit: "châkam", gloss: "to be wise, to be made wise" },
   { strongs: "H2550", lang: "hebrew", lemma: "חָמַל", translit: "châmal", gloss: "to have compassion, to spare" },
   { strongs: "H2580", lang: "hebrew", lemma: "חֵן", translit: "chên", gloss: "grace, favor" },
   { strongs: "H2598", lang: "hebrew", lemma: "חֲנֻכָּה", translit: "chănukkâh", gloss: "dedication" },
@@ -67,11 +67,7 @@ export function wordId(strongs) {
   return String(strongs).toLowerCase();
 }
 
-const entries = raw.map((e) => {
-  const entry = { strongs: e.strongs, id: wordId(e.strongs), lang: e.lang, lemma: e.lemma, translit: e.translit, gloss: e.gloss };
-  if (e.note !== undefined) entry.note = e.note;
-  return entry;
-});
+const entries = raw.map((e) => ({ strongs: e.strongs, id: wordId(e.strongs), lang: e.lang, lemma: e.lemma, translit: e.translit, gloss: e.gloss }));
 entries.sort(byOrder);
 for (const entry of entries) Object.freeze(entry);
 
@@ -153,9 +149,7 @@ export function buildWordIndex(posts) {
     const word = BY_STRONGS.get(item.strongs);
     const base = { strongs: item.strongs, id: wordId(item.strongs), lang: item.strongs[0] === "H" ? "hebrew" : "greek" };
     if (word) {
-      const curated = { ...base, lemma: word.lemma, translit: word.translit, gloss: word.gloss, curated: true, posts: item.posts };
-      if (word.note !== undefined) curated.note = word.note;
-      return curated;
+      return { ...base, lemma: word.lemma, translit: word.translit, gloss: word.gloss, curated: true, posts: item.posts };
     }
     const entry = { ...base, curated: false, posts: item.posts };
     if (item.lemma !== undefined) entry.lemma = item.lemma;
