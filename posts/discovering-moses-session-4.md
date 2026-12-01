@@ -12,6 +12,8 @@ coverImage: /images/joshua_tree_park_tree.jpg
 
 ## God’s Leadership Manual – Session 4
 
+### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/)
+
 During our gathering we covered the 2nd half of Acts 7:17(b) and Exodus 1:1-7. It was yet another wonderful opportunity to dive deeper into God’s word and to learn together as men of God.
 
 As part of our study we are using Stephen’s speech in Acts 7 as a guide for us to understand the context of the summary he gave at the council. As believers in Messiah Yeshua (Jesus) of Israel, we believe that all Scriptures is God inspired and the New Covenant (Testament) writings are an expanded commentary of the rest of the Scriptures.

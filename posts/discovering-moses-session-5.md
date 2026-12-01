@@ -12,6 +12,8 @@ coverImage: /images/middle-east_nasa-egypt.jpg
 
 ## God’s Leadership Manual – Session 5
 
+### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/)
+
 During our gathering we covered Acts 7:18:19 and Exodus 1:8-12.
 
 We tried to follow the following outline:

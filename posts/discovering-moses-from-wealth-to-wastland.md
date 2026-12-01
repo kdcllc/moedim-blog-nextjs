@@ -11,6 +11,9 @@ coverImage: /images/moses-in-sinai-camels.jpg
 
 ### Session 9
 
+### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/), [Session 5](/posts/discovering-moses-session-6/), [Session 6](/posts/discovering-moses-session-6/), [Session 7](/posts/discovering-moses-rescue-of-the-deliverer/), [Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/)
+
+
 Thus far in our study, we've observed in the narrative book of Exodus how God raised up Moses' parents to live by faith in regard to their son. And we've also seen how God intervened to deliver Moses from death. So at this point in our study, we are entering into the part of the story where God is shaping Moses to be the man of God that He intended Moses to be. We all have a calling and giftings specific for our lives, but they must always be shaped by God and used for His _purposes_ and in His _perfect timing_.
 
 In past sessions, we've discussed the principle of progressive revelations of the Scripture and how God reveals Himself and His unchanging character to mankind from Adam to New Covenant believers. In a like manner, we are going to discover progressively how God matured Moses into His leader. This will serve as an encouragement to us since we, too, must be developed by God into the benei elohim, or the men of God He called us to be. We are commanded to grow into God's truths and into His son's, Yeshua's, character.

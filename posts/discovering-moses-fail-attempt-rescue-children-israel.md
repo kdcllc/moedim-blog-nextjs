@@ -13,6 +13,8 @@ coverImage: /images/moses-nile-river.jpg
 
 ### Session 8
 
+### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/), [Session 5](/posts/discovering-moses-session-6/), [Session 6](/posts/discovering-moses-session-6/), [Session 7](/posts/discovering-moses-rescue-of-the-deliverer/)
+
 Monday evening was a great time of encouragement and challenge from God’s Word and Yeshua in each of us. Jim Hughes, from Peregrine Ministries [www.peregrineministries.org](http://www.peregrineministries.org) , facilitated our gathering and we are grateful for the leadership and encouragement he brought to the group.
 
 We began with some catching up and then with a word of prayer. Since we are covering the Exodus account thru the eyes of Stephen we zoomed out from the Exodus text to be reminded of the full narrative and context of our study. We mainly focused on the Exodus passage.

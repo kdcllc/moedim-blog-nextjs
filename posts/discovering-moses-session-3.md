@@ -12,6 +12,8 @@ coverImage: /images/jerusalem-1.jpg
 
 ## God’s Leadership Manual – Session 3
 
+### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/)
+
 We covered Acts 7:17(a) and Genesis 15 As the icy rain covered everything outside, the men gathered comfortably together for our Bible study in the warm atmosphere of our neighbor’s home. What a joy it was to fellowship together once again -to study God’s Word and to pray for each other. As a reminder, our next meeting will be February 29th.  For the next two weeks we will continue to study the second part of the Acts 7:17:
 
 > "But as the time of the promise drew near, which God had granted to Abraham (a), the people increased and multiplied in Egypt (b)"
