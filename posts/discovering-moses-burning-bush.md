@@ -12,8 +12,6 @@ coverImage: /images/burning-bush-lessons.jpg
 
 ## Session 10
 
-### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/), [Session 5](/posts/discovering-moses-session-6/), [Session 6](/posts/discovering-moses-session-6/), [Session 7](/posts/discovering-moses-rescue-of-the-deliverer/), [Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/), [Session 9](/posts/discovering-moses-beginning-of-his-training/)
-
 During our last session, we discovered how Moses first met his future wife at the well, and then shortly after that he met his future father-in-law.  Jethro, his father-in-law, saw in Moses something special and different even though his daughters initially identified him as an Egyptian. We saw that God’s training ground for Moses would be the wastelands and not the magnificent palaces of Egypt. The wilderness truly represented his failure. Our discussion this session was centered around God’s calling and training Moses in reverence.
 
 > "Now when forty years had passed, an angel appeared to him in the wilderness of Mount Sinai, in a flame of fire in a bush. When Moses saw it, he was amazed at the sight, and as he drew near to look, there came the voice of the Lord: 'I am the God of your fathers, the God of Abraham and of Isaac and of Jacob.' And Moses trembled and did not dare to look. Then the Lord said to him, 'Take off the sandals from your feet, for the place where you are standing is holy ground. (Acts 7:30-33)
