@@ -11,8 +11,6 @@ coverImage: /images/reeds_and_nile_river.jpg
 
 ### Session 7
 
-### Read [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/), [Session 5](/posts/discovering-moses-session-6/), [Session 6](/posts/discovering-moses-session-6/)
-
 Last Friday, we celebrated the Biblical New Year or Rosh Chodashim in Hebrew (for more information see [here](http://www.hebrew4christians.com/Holidays/Spring_Holidays/Rosh_Chodashim/rosh_chodashim.html)):
 
 > "This month shall be for you the beginning of months. It shall be the first month of the year for you.“ (Exodus 12:2)

@@ -12,8 +12,6 @@ coverImage: /images/joshua_tree_national_park_rocks.jpg
 
 ## God’s Leadership Manual – Session 2
 
-### Read [Session 1](/posts/discovering-moses-session-1/)
-
 It is such an encouragement to my heart to see a great group of men that lay aside the business of everyday life in order to stop to spend time in prayer and in the study of God’s word together. As men, we have God’s giving responsibilities to be men after God’s own heart, to be loving husbands and to be tender fathers who nurture our children in the word of God. But how can we know for sure what is our calling and how can we become the men that God calls us to be unless we study His very manual on life. This is exactly what is taking place every other Monday. We have men of all ages and we have fathers joining with their sons. It was warming to see that the next generation is desiring to know our Lord Yeshua (Jesus) the Messiah. That being said, I will try to recap our latest discussions and our homework notes.
 
 ## Why is the 2nd book of the bible called Exodus?

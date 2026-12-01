@@ -25,6 +25,17 @@ describe('post content rules', () => {
   test('there are posts to check', () => {
     assert.ok(posts.length >= 28, `found ${posts.length} posts`)
   })
+  test('no post hand-writes a "Read [Session ...]" link line (series navigation is automatic)', () => {
+    const bad = []
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+      fs.readFileSync(path.join(dir, f), 'utf8')
+        .split(/\r?\n/)
+        .forEach((line, i) => {
+          if (/^#{1,6}\s*Read\s+\[Session/.test(line)) bad.push(`${f}:${i + 1}`)
+        })
+    }
+    assert.deepEqual(bad, [], `hand-written series link lines (the series box does this): ${bad.join(', ')}`)
+  })
   for (const { file, data } of posts) {
     test(`${file}: description is 50-160 characters`, () => {
       assert.equal(typeof data.description, 'string', `${file}: description must be a string`)
