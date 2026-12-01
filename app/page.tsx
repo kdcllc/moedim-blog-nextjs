@@ -2,6 +2,10 @@ import Link from "next/link";
 import PostPreview from "./components/PostPreview";
 import PageHero from "./components/PageHero";
 import {getPostMetadata} from "./components/PostsService";
+import JsonLd from "./components/JsonLd";
+import { pageMetadata, websiteJsonLd } from "./lib/seo/seo.mjs";
+
+export const metadata = pageMetadata({ path: "/" });
 
 const HomePage = () => {
 
@@ -13,6 +17,7 @@ const HomePage = () => {
 
     return (
       <>
+        <JsonLd data={websiteJsonLd()} />
         <PageHero
           eyebrow="Appointed Times"
           title="Perspectives on Faith, History, and Life"

@@ -21,8 +21,10 @@ const { renderToStaticMarkup } = real('react-dom/server')
 const imp = (rel) => import(pathToFileURL(path.join(ROOT, rel)).href)
 
 let lib
+let seo
 before(async () => {
   lib = await imp('app/lib/scripture/scripture-index.mjs')
+  seo = await imp('app/lib/seo/seo.mjs')
 })
 
 const post = (slug, date, content, title = slug) => ({ slug, title, date, content })
@@ -189,6 +191,7 @@ describe('/scripture page', () => {
       if (id === '../components/PageHero') return { __esModule: true, default: PageHero }
       if (id === '../components/PostsService') return service
       if (id.endsWith('lib/scripture/scripture-index.mjs')) return lib
+      if (id.endsWith('lib/seo/seo.mjs')) return seo
       throw new Error(`unexpected import ${id}`)
     }
     const m = { exports: {} }

@@ -23,10 +23,12 @@ let GLOSSARY
 let findGlossaryTerms
 let scripture
 let cal
+let seo
 before(async () => {
   ;({ GLOSSARY, findGlossaryTerms } = await imp('app/lib/glossary/glossary.mjs'))
   scripture = await imp('app/lib/scripture/scripture.mjs')
   cal = await imp('app/lib/feasts/calendar.mjs')
+  seo = await imp('app/lib/seo/seo.mjs')
 })
 
 const Link = ({ href, children, className, title }) => React.createElement('a', { href, className, title }, children)
@@ -42,6 +44,7 @@ function load(rel, glossary, extra = {}) {
     if (id.endsWith('lib/scripture/scripture.mjs')) return scripture
     if (id.endsWith('lib/glossary/glossary.mjs')) return glossary
     if (id.endsWith('lib/feasts/calendar.mjs')) return cal
+    if (id.endsWith('lib/seo/seo.mjs')) return seo
     if (extra[id]) return extra[id]
     throw new Error(`unexpected import ${id}`)
   }

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '../lib/seo/seo.mjs';
 import Image from 'next/image';
 import PageHero from '../components/PageHero';
 
 export const metadata: Metadata = {
+  ...pageMetadata({ path: '/photos' }),
   title: 'Photos',
   description: 'Photos from Israel: Jerusalem and the Red Sea.',
 };

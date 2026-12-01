@@ -11,6 +11,8 @@ import { relatedPosts } from "../../lib/related/related.mjs";
 import SeriesBox from "../../components/SeriesBox";
 import TagChip from "../../components/TagChip";
 import { seriesContext } from "../../lib/series/series.mjs";
+import JsonLd from "../../components/JsonLd";
+import { articleJsonLd, breadcrumbJsonLd, isoDate, pageMetadata } from "../../lib/seo/seo.mjs";
 
 export const generateStaticParams = () => {
     return getSlugParams();
@@ -19,9 +21,19 @@ export const generateStaticParams = () => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = getPostContent(slug);
+    const cover = typeof post.data.coverImage === "string" && post.data.coverImage ? post.data.coverImage : undefined;
     return {
         title: post.data.title,
         description: post.data.description,
+        ...pageMetadata({
+            path: `/posts/${slug}`,
+            title: post.data.title,
+            description: post.data.description,
+            image: cover,
+            type: "article",
+            publishedTime: isoDate(post.data.date),
+            tags: getPostMetadata().find((p) => p.slug === slug)?.tags ?? [],
+        }),
     };
 }
 
@@ -48,8 +60,27 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
     const related = relatedPosts(all, slug, { exclude: [navPrev?.slug, navNext?.slug].filter((s): s is string => !!s) });
 
+    const crumbs = [
+        { name: "Home", path: "/" },
+        ...(series ? [{ name: series.name, path: `/series/${series.slug}` }] : []),
+        { name: post.data.title, path: `/posts/${slug}` },
+    ];
+
     return (
         <article>
+            <JsonLd
+                data={[
+                    articleJsonLd({
+                        slug,
+                        title: post.data.title,
+                        description: post.data.description,
+                        date: post.data.date,
+                        image: typeof post.data.coverImage === "string" && post.data.coverImage ? post.data.coverImage : undefined,
+                        tags,
+                    }),
+                    breadcrumbJsonLd(crumbs),
+                ]}
+            />
             <header className="mx-auto mb-10 max-w-[43rem]">
                 <h1 className="font-serif text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight">{post.data.title}</h1>
                 {post.data.subtitle && (

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 import { GLOSSARY } from "../lib/glossary/glossary.mjs";
 
 export const metadata: Metadata = {
+    ...pageMetadata({ path: "/glossary" }),
     title: "Glossary",
     description: "Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.",
 };

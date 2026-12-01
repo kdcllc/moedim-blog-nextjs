@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 import SearchView from "../components/search/SearchView";
 
 export const metadata: Metadata = {
+    ...pageMetadata({ path: "/search" }),
     title: "Search",
     description: "Search every Moedim.dev post, tag and page — works offline.",
 };

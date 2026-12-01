@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 import { getPostContent, getPostMetadata } from "../components/PostsService";
 import { buildScriptureIndex } from "../lib/scripture/scripture-index.mjs";
 
 export const metadata: Metadata = {
+    ...pageMetadata({ path: "/scripture" }),
     title: "Scripture index",
     description: "Every Bible passage cited in the posts, by book and chapter, with links to the posts that cite it.",
 };

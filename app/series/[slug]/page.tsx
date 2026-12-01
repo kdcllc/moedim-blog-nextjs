@@ -4,6 +4,8 @@ import PageHero from "../../components/PageHero";
 import PostMeta from "../../components/PostMeta";
 import { getPostMetadata } from "../../components/PostsService";
 import { getSeries } from "../../lib/series/series.mjs";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "../../lib/seo/seo.mjs";
 
 export const dynamicParams = false;
 
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
         title: series.name,
         description: `A ${series.posts.length}-part series, in reading order.`,
+        ...pageMetadata({ path: `/series/${slug}` }),
     };
 }
 
@@ -30,6 +33,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
 
     return (
         <>
+            <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: series.name, path: `/series/${slug}` }])} />
             <PageHero title={series.name} description={`A ${series.posts.length}-part series, in reading order.`} />
             <ol className="grid grid-cols-1 gap-4">
                 {series.posts.map((post) => (
