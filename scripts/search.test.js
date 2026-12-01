@@ -108,7 +108,7 @@ describe('Generator: buildIndex', () => {
     fs.mkdirSync(path.join(dir, 'scripts'))
     fs.copyFileSync(path.join(ROOT, 'scripts/gen-search-index.js'), path.join(dir, 'scripts/gen-search-index.js'))
     fs.cpSync(path.join(ROOT, 'posts'), path.join(dir, 'posts'), { recursive: true })
-    for (const rel of ['app/about/page.tsx', 'app/photos/page.tsx']) {
+    for (const rel of ['app/about/about.md', 'app/photos/page.tsx']) {
       fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true })
       fs.copyFileSync(path.join(ROOT, rel), path.join(dir, rel))
     }
