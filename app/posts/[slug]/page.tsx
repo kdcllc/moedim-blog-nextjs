@@ -6,6 +6,8 @@ import { calculateReadingTime } from "../../components/readingTime";
 import PostLicense from "../../components/PostLicense";
 import PostMeta from "../../components/PostMeta";
 import PostNav from "../../components/PostNav";
+import RelatedPosts from "../../components/RelatedPosts";
+import { relatedPosts } from "../../lib/related/related.mjs";
 import TagChip from "../../components/TagChip";
 
 export const generateStaticParams = () => {
@@ -34,6 +36,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const newer = index > 0 ? all[index - 1] : undefined;
     const prev = older ? { slug: older.slug, title: older.title } : undefined;
     const next = newer ? { slug: newer.slug, title: newer.title } : undefined;
+
+    const related = relatedPosts(all, slug, { exclude: [prev?.slug, next?.slug].filter((s): s is string => !!s) });
 
     return (
         <article>
@@ -68,6 +72,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
             <div className="mx-auto max-w-[43rem]">
                 <PostLicense />
+                <RelatedPosts posts={related} />
                 <PostNav prev={prev} next={next} />
             </div>
         </article>

@@ -14,6 +14,8 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
 - **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
+- **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap
+- **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and its previous/next links are excluded
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
@@ -157,7 +159,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js` and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js` and `scripts/related.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -234,6 +236,8 @@ moedim-blog-nextjs/
 │   │   ├── ClientRedirect.tsx # Client-side redirect used by the /tags stubs
 │   │   ├── search/         # Search UI (header trigger, dialog, results view)
 │   │   ├── offline/        # Offline saving UI (OfflineSaver, SavedPosts, TryAgainButton)
+│   │   ├── feasts/         # Feast Calendar list (UpcomingFeasts.tsx)
+│   │   ├── RelatedPosts.tsx # "Read next" list above the previous/next links
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
 │   │   ├── PostNav.tsx     # Previous / next post links
@@ -247,9 +251,12 @@ moedim-blog-nextjs/
 │   ├── about/              # About page
 │   ├── search/             # Search page (/search)
 │   ├── offline/            # Offline fallback page (/offline, noindex)
+│   ├── feasts/             # Feast Calendar page (/feasts)
 │   ├── tags/               # Redirect stubs to /search (noindex)
 │   ├── lib/search/         # Search engine core (MiniSearch)
 │   ├── lib/offline/        # Shared offline-saving helpers (core.mjs)
+│   ├── lib/feasts/         # Dependency-free Hebrew-calendar module and feast list (calendar.mjs)
+│   ├── lib/related/        # Related-posts ranking (related.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
@@ -272,6 +279,8 @@ moedim-blog-nextjs/
     ├── gen-search-index.js         # Search index generation (runs as part of build, dev and debug)
     ├── search.test.js              # Tests for the search engine and index
     ├── offline.test.js             # Tests for offline saving, the service worker and the /offline page
+    ├── feasts.test.js              # Tests for the Hebrew-calendar module and the feast list
+    ├── related.test.js             # Tests for the related-posts ranking
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 
