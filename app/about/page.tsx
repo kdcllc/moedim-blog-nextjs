@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 
 export const metadata: Metadata = {
+  ...pageMetadata({ path: "/about" }),
   title: "About",
   description: "Perspectives on Faith, History, and Life through the lens of Messianic Judaism",
 };

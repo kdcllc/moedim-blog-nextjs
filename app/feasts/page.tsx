@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 import UpcomingFeasts from "../components/feasts/UpcomingFeasts";
 import type { FeastPost } from "../components/feasts/UpcomingFeasts";
@@ -7,6 +8,7 @@ import { getPostMetadata } from "../components/PostsService";
 import { APPOINTED_TIMES_POST, FEASTS, upcomingFeasts } from "../lib/feasts/calendar.mjs";
 
 export const metadata: Metadata = {
+    ...pageMetadata({ path: "/feasts" }),
     title: "Feast Calendar",
     description: "The upcoming biblical feasts and festivals with their dates, each linked to the posts about it.",
 };

@@ -13,6 +13,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
+- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages and the home page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`). A post's `coverImage` is its share image (large card) and its `description` the share text; posts without a cover use the site icon (`/images/icon-512.png`). The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
 - **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
 - **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
@@ -74,12 +75,12 @@ Your article content in markdown...
 ### Frontmatter Fields
 
 - `title` (required): Article title
-- `date` (required): Publication date (format: YYYY/M/D)
-- `description` (required): Brief description shown on post cards
+- `date` (required): Publication date (format: YYYY/M/D; keep this form, because an unquoted ISO date such as `2023-06-19` is parsed as a date object and the published date is then missing from the share metadata)
+- `description` (required): Brief description shown on post cards; also the text used when the post is shared
 - `subtitle` (optional): Subtitle displayed below title
 - `tag` (optional): Comma-separated tags
 - `author` (optional): Author name
-- `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`)
+- `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`); also the image used when the post is shared (Open Graph / Twitter card)
 - `series` (optional): Series name; posts with the same name form a series, ordered by post date
 
 ### Adding Images
@@ -166,7 +167,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js` and `scripts/glossary.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js` and `scripts/seo.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -250,6 +251,7 @@ moedim-blog-nextjs/
 │   │   ├── SeriesBox.tsx   # Series box under a series post's header
 │   │   ├── AnnotatedMarkdown.tsx # Post body with Scripture and glossary links
 │   │   ├── UpdateNotice.tsx # "New version available" notice
+│   │   ├── JsonLd.tsx      # JSON-LD script tag
 │   │   ├── PostNav.tsx     # Previous / next post links
 │   │   ├── PostPreview.tsx # Post card component
 │   │   ├── PostsService.ts # Post data fetching
@@ -276,6 +278,7 @@ moedim-blog-nextjs/
 │   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
 │   ├── lib/scripture/scripture-index.mjs # Scripture index grouping by book and chapter
 │   ├── lib/glossary/       # Glossary terms and linking (glossary.mjs)
+│   ├── lib/seo/            # Page metadata and JSON-LD builders (seo.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
@@ -306,6 +309,7 @@ moedim-blog-nextjs/
     ├── scripture.test.js           # Tests for Scripture reference linking
     ├── scripture-index.test.js     # Tests for the Scripture index
     ├── glossary.test.js            # Tests for the glossary
+    ├── seo.test.js                 # Tests for page metadata and JSON-LD
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 
