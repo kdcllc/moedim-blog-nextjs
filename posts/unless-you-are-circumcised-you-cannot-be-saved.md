@@ -1,12 +1,9 @@
 ---
 title: Unless you are circumcised, you cannot be saved.
 date: 2019/3/7
-description: This title quickly catches our attention because it threatens the Christian understanding
-    of circumcision in connection with the word “salvation”. Here we will attempt to study the 1st
-    verse of Acts 15 not from the perspective of systematic theology but rather from the perspective
-    solely based on its context and text itself.
+description: "Acts 15:1 read in its own context: what the men from Judea meant by \"Unless you are circumcised, you cannot be saved\"."
 tag: acts15, messianic perspective
-author: You
+author: Moedim.dev
 ---
 
 This title quickly catches our attention because it threatens the Christian understanding of circumcision in connection with the word "salvation".  Here we will attempt to study the 1st verse of Acts 15 not from the perspective of systematic theology but rather from the perspective solely based on its context and text itself. Part of this study is to seek out the main idea based upon the words and sentence structures. A single verse cannot be understood without the context, so let us read the following as a complete unit of thought:

@@ -4,7 +4,7 @@ title: "Principles for the Study Of the Bible: Word Study"
 date: 2016/2/16
 description: "Principles for the Study Of the Bible: Word Study the Messianic way."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
-author: You
+author: Moedim.dev
 coverImage: /images/bible-study-word-study.jpg
 
 ---

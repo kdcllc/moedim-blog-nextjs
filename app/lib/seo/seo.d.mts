@@ -23,6 +23,12 @@ export interface PageMetadataInput {
   image?: string;
   /** Alt text for `image`; defaults to `title`. */
   imageAlt?: string;
+  /** Pixel width of `image`; omitted from the Open Graph image when absent. */
+  imageWidth?: number;
+  /** Pixel height of `image`; omitted from the Open Graph image when absent. */
+  imageHeight?: number;
+  /** MIME type of `image` (for example "image/png"); omitted when absent. */
+  imageType?: string;
   /** Open Graph type; defaults to "website". */
   type?: "website" | "article";
   /** ISO date; used only for type "article". */
@@ -39,7 +45,8 @@ export interface ArticleJsonLdInput {
   title: string;
   description: string;
   date: string;
-  image?: string;
+  /** One image URL or several (absolute or site-relative); the first is the primary image. */
+  image?: string | readonly string[];
   tags?: readonly string[];
 }
 

@@ -2,9 +2,9 @@
 
 title: "Messianic Perspectives: Passover 2017"
 date: 2017/3/20
-description: "As believers in the G-d of Israel, it is exciting to see and understand G-d’s redemptive program(calendar) at work for Israel and for ALL who believe in Him. Festival of Passover is one such appointed time to meet with G-d Of Israel."
+description: "Passover is one of G-d's appointed times, His redemptive calendar at work for Israel and for all who believe, seen through the Exodus story."
 tag: "bible study, israel, passover, festival of the lord, messianic perspectives"
-author: You
+author: Moedim.dev
 coverImage: /images/messianic-passover-2017-haggadah.jpg
 
 ---

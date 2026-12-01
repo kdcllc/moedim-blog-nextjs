@@ -1,12 +1,9 @@
 ---
 title: The Story of Hanukkah – As Told In the Scriptures
 date: 2018/12/11
-description: There are many ideas and narratives surrounding the question “What is Hanukkah?” For
-    example, some people might think that Hanukkah is a Jewish replacement for the Christian’s
-    Christmas - after all, they’re usually celebrated around the same time with gifts and merriment.
-    There are many traditions around this 8-day celebration.
+description: "What is Hanukkah? Beyond dreidels and latkes, a Scriptural look at the word's meaning, its first mention, and the story told in Daniel."
 tag: hanukkah, messiah, festival, messianic perspectives, bible study, maccabees
-author: Imported
+author: Moedim.dev
 coverImage: /images/a_menorah_defies_the_nazi_flag_1931.jpg
 ---
 

@@ -22,6 +22,7 @@ export default function Footer() {
                     <Link className={linkClass} href="/about">About</Link>
                     <Link className={linkClass} href="/search">Search</Link>
                     <Link className={linkClass} href="/glossary">Glossary</Link>
+                    <Link className={linkClass} href="/words">Word studies</Link>
                     <Link className={linkClass} href="/scripture">Scripture index</Link>
                     <a className={linkClass} href="https://kingdavidconsulting.com" target="_blank" rel="noopener noreferrer">
                         King David Consulting LLC

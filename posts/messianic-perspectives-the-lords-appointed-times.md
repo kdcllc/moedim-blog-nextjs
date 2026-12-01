@@ -2,10 +2,9 @@
 
 title: "Messianic Perspectives: The Lord's Appointed Times"
 date: 2015/9/1
-description: "Appointed times and 'Christians' If you identify yourself as a follower of Christ (Messiah) then are you commanded to celebrate His appointed times? The answer is found in the encouragement of the Apostle Paul:"
-
+description: "Are the biblical feasts only Jewish? A conversation with a Christian friend and Scripture's answer on G-d's appointed times, from Creation on."
 tag: "bible study, festival of the lord, messianic perspectives, appointed times, leviticus 23"
-author: You
+author: Moedim.dev
 coverImage: /images/biblical-feasts.jpg
 
 ---

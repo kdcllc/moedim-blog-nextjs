@@ -2,10 +2,10 @@
 
 title: "Discovering Moses: From Wealth to Wastland"
 date: 2016/5/17
-description: "Moses' action was deserving of death. He took it upon himself to represent God to the Egyptians and to the children of Israel, but in light of how he thought that representation should be. While the Egyptians didn't treat the Hebrews well, the particular Egyptian's action the day before didn't deserve capital punishment. It was actually Moses' actions now that had to be punished and this is why we find Pharaoh seeking Moses in order to kill him. At this, Moses flees for his life and goes to the land of Midian."
+description: "Moses took it on himself to represent God to Egypt and Israel, and fled to Midian, where God's shaping of him began."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/moses-in-sinai-camels.jpg
 ---
 

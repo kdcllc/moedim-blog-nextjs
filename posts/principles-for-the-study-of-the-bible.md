@@ -4,7 +4,7 @@ title: Principles for the Study Of the Bible
 date: 2016/1/24
 description: "It is important to set up the foundation for the study of G-d's word. We are going to lay the foundation for historical-literal interpretation of the Word."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
-author: You
+author: Moedim.dev
 coverImage: /images/joshua_tree_national_park_cross_road.jpg
 ---
 

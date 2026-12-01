@@ -24,11 +24,15 @@ let findGlossaryTerms
 let scripture
 let cal
 let seo
+let words
+let toc
 before(async () => {
   ;({ GLOSSARY, findGlossaryTerms } = await imp('app/lib/glossary/glossary.mjs'))
   scripture = await imp('app/lib/scripture/scripture.mjs')
   cal = await imp('app/lib/feasts/calendar.mjs')
   seo = await imp('app/lib/seo/seo.mjs')
+  words = await imp('app/lib/words/words.mjs')
+  toc = await imp('app/lib/toc/toc.mjs')
 })
 
 const Link = ({ href, children, className, title }) => React.createElement('a', { href, className, title }, children)
@@ -45,6 +49,8 @@ function load(rel, glossary, extra = {}) {
     if (id.endsWith('lib/glossary/glossary.mjs')) return glossary
     if (id.endsWith('lib/feasts/calendar.mjs')) return cal
     if (id.endsWith('lib/seo/seo.mjs')) return seo
+    if (id.endsWith('lib/words/words.mjs')) return words
+    if (id.endsWith('lib/toc/toc.mjs')) return toc
     if (extra[id]) return extra[id]
     throw new Error(`unexpected import ${id}`)
   }
@@ -218,7 +224,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
     assert.equal(count(html, /\/glossary#/g), 0)
     assert.match(html, /<code>Lev 23:5<\/code>/)
     assert.match(html, /<a href="https:\/\/x">Acts 15 Torah<\/a>/)
-    assert.match(html, /<h2[^>]*>Torah Lev 23:5<\/h2>/)
+    assert.match(html, /<h2[^>]*>Torah Lev 23:5<a [^>]*>#<\/a><\/h2>/)
   })
   test('no annotation inside fenced code blocks', () => {
     const html = render('```\nTorah Lev 23:5\n```\n')
@@ -267,7 +273,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
   })
   test('other markdown output is the same as plain markdown-to-jsx', () => {
     const Markdown = real('markdown-to-jsx').default
-    const md = '# Title\n\n- one\n- two\n\n**bold** and *em* with no refs\n'
+    const md = 'Title\n\n- one\n- two\n\n**bold** and *em* with no refs\n'
     assert.equal(render(md), renderToStaticMarkup(React.createElement(Markdown, null, md)))
   })
 })

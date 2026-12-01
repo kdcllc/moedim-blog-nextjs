@@ -12,7 +12,10 @@ import SeriesBox from "../../components/SeriesBox";
 import TagChip from "../../components/TagChip";
 import { seriesContext } from "../../lib/series/series.mjs";
 import JsonLd from "../../components/JsonLd";
-import { articleJsonLd, breadcrumbJsonLd, isoDate, pageMetadata } from "../../lib/seo/seo.mjs";
+import TableOfContents from "../../components/TableOfContents";
+import PrintButton from "../../components/PrintButton";
+import { TOC_MIN, tocEntries } from "../../lib/toc/toc.mjs";
+import { articleJsonLd, SITE_URL, absoluteUrl, breadcrumbJsonLd, isoDate, pageMetadata } from "../../lib/seo/seo.mjs";
 
 export const generateStaticParams = () => {
     return getSlugParams();
@@ -21,7 +24,6 @@ export const generateStaticParams = () => {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = getPostContent(slug);
-    const cover = typeof post.data.coverImage === "string" && post.data.coverImage ? post.data.coverImage : undefined;
     return {
         title: post.data.title,
         description: post.data.description,
@@ -29,7 +31,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             path: `/posts/${slug}`,
             title: post.data.title,
             description: post.data.description,
-            image: cover,
+            image: `/posts/${slug}/og.png`,
+            imageWidth: 1200,
+            imageHeight: 630,
+            imageType: "image/png",
+            imageAlt: post.data.title,
             type: "article",
             publishedTime: isoDate(post.data.date),
             tags: getPostMetadata().find((p) => p.slug === slug)?.tags ?? [],
@@ -41,6 +47,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const post = getPostContent(slug);
     const readingTime = calculateReadingTime(post.content);
+    const toc = tocEntries(post.content);
+    const cover = typeof post.data.coverImage === "string" && post.data.coverImage ? post.data.coverImage : undefined;
+    const printUrl = `${SITE_URL.replace(/^https?:\/\//i, "")}/posts/${slug}`;
 
     // Posts are sorted newest first: previous = older, next = newer
     const all = getPostMetadata();
@@ -69,24 +78,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     return (
         <article>
             <JsonLd
-                data={[
-                    articleJsonLd({
-                        slug,
-                        title: post.data.title,
-                        description: post.data.description,
-                        date: post.data.date,
-                        image: typeof post.data.coverImage === "string" && post.data.coverImage ? post.data.coverImage : undefined,
-                        tags,
-                    }),
-                    breadcrumbJsonLd(crumbs),
-                ]}
+                data={articleJsonLd({
+                    slug,
+                    title: post.data.title,
+                    description: post.data.description,
+                    date: post.data.date,
+                    image: [absoluteUrl(`/posts/${slug}/og.png`), ...(cover ? [cover] : [])],
+                    tags,
+                })}
             />
+            <JsonLd data={breadcrumbJsonLd(crumbs)} />
             <header className="mx-auto mb-10 max-w-[43rem]">
                 <h1 className="font-serif text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight">{post.data.title}</h1>
                 {post.data.subtitle && (
                     <p className="text-xl text-ink-muted mb-4 leading-relaxed">{post.data.subtitle}</p>
                 )}
                 <PostMeta date={post.data.date} readingTime={readingTime} />
+                <div className="mt-4">
+                    <PrintButton />
+                </div>
+                <p className="hidden print:block mt-2 text-sm">{printUrl}</p>
                 {tags.length > 0 && (
                     <div className="mt-6 flex flex-wrap gap-2">
                         {tags.map((tag: string) => (
@@ -108,8 +119,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     />
                 </div>
             )}
-            <div className="prose prose-lg mx-auto max-w-[43rem]">
-                <AnnotatedMarkdown>{post.content}</AnnotatedMarkdown>
+            <TableOfContents entries={toc} variant="inline" />
+            <div className="relative">
+                {toc.length >= TOC_MIN && (
+                    <div className="hidden xl:block absolute bottom-0 left-[calc(50%+21.5rem+1.5rem)] top-0 w-44 max-w-[14rem] 2xl:w-56">
+                        <TableOfContents entries={toc} variant="sidebar" />
+                    </div>
+                )}
+                <div className="prose prose-lg mx-auto max-w-[43rem]">
+                    <AnnotatedMarkdown>{post.content}</AnnotatedMarkdown>
+                </div>
             </div>
             <div className="mx-auto max-w-[43rem]">
                 <PostLicense />

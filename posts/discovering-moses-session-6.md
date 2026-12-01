@@ -5,7 +5,7 @@ date: 2016/4/3
 description: "Discovering Moses: God's Leadership Manual – Session 6"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/discovering-moses-slavery.jpg
 
 ---
