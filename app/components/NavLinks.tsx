@@ -8,6 +8,7 @@ import SearchTrigger from './search/SearchTrigger';
 
 const LINKS = [
   { href: '/about', label: 'About' },
+  { href: '/feasts', label: 'Feasts' },
   { href: '/search', label: 'Search' },
   { href: '/photos', label: 'Photos' },
 ];
