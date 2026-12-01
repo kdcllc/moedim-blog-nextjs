@@ -71,7 +71,7 @@ The service worker will automatically:
 Page behavior:
 
 - Pages reached through in-app links are cached as you navigate
-- Every same-origin page navigation uses the same rule, so `/glossary` and `/series/*` pages are cached when visited (`/feasts.ics` is not precached)
+- Every same-origin page navigation uses the same rule, so `/glossary`, `/scripture` and `/series/*` pages are cached when visited (`/feasts.ics` is not precached)
 - The home page (`/`), the search page (`/search`) and the offline page (`/offline`) are cached when the service worker installs (best-effort: a slow or failed fetch is skipped, 10 s limit)
 - All posts are saved in the background: after a page load (idle) the page asks the service worker to save every post listed in the search index into the `pages` cache (missing ones only, at most 4 downloads at a time, 15 s timeout each)
 - Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection comes back

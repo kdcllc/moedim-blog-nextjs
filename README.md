@@ -19,6 +19,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Series**: posts that set `series` in their frontmatter show a series box under the header ("Part N of M", a link to the series page, an "All parts" list and previous/next part). `/series/<slug>` lists a series' parts in reading order, and the bottom previous/next links on a series post follow the series ("Previous part" / "Next part"), falling back to the chronological neighbour at the first and last part. Parts are ordered by post date
 - **Scripture links**: Bible references in post text (e.g. "Leviticus 23:5", "Jer. 31:31", "1 Cor 5:7–8") link to Bible Gateway in the Tree of Life Version (TLV) and open in a new tab; abbreviations are linked only when a verse follows, and nothing inside headings, links or code is linked. The Scripture references on `/feasts` are linked too
 - **Glossary**: `/glossary` lists 20 Hebrew and Messianic terms A–Z, each with a definition (and its Hebrew where it has one); the first use of each term in a post links to its entry (dotted underline, the definition as a tooltip). It is linked as "Glossary" in the footer
+- **Scripture index**: `/scripture` lists every Bible passage cited in the posts, by book and chapter, with a link to the chapter on Bible Gateway and to each post that cites it; it is generated at build time from the Scripture references in the post text. It is linked as "Scripture index" in the footer
 - **Update notice**: when a new deploy's service worker takes control of a page that is already open, a notice "A new version of this site is available." with Reload and Dismiss buttons appears at the bottom left; it does not appear on a first visit
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
@@ -165,7 +166,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js` and `scripts/glossary.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js` and `scripts/glossary.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -263,6 +264,7 @@ moedim-blog-nextjs/
 │   ├── feasts/             # Feast Calendar page (/feasts)
 │   ├── feasts.ics/         # Feast calendar iCalendar route (/feasts.ics)
 │   ├── glossary/           # Glossary page (/glossary)
+│   ├── scripture/          # Scripture index page (/scripture)
 │   ├── series/[slug]/      # Series page (/series/<slug>)
 │   ├── tags/               # Redirect stubs to /search (noindex)
 │   ├── lib/search/         # Search engine core (MiniSearch)
@@ -272,6 +274,7 @@ moedim-blog-nextjs/
 │   ├── lib/related/        # Related-posts ranking (related.mjs)
 │   ├── lib/series/         # Series grouping and navigation (series.mjs)
 │   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
+│   ├── lib/scripture/scripture-index.mjs # Scripture index grouping by book and chapter
 │   ├── lib/glossary/       # Glossary terms and linking (glossary.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
@@ -301,6 +304,7 @@ moedim-blog-nextjs/
     ├── feasts-ics.test.js          # Tests for the feast iCalendar file
     ├── update-notice.test.js       # Tests for the update notice
     ├── scripture.test.js           # Tests for Scripture reference linking
+    ├── scripture-index.test.js     # Tests for the Scripture index
     ├── glossary.test.js            # Tests for the glossary
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
