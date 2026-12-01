@@ -1,110 +1,54 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
+import AnnotatedMarkdown from "../components/AnnotatedMarkdown";
+
+const ABOUT_FILE = "app/about/about.md";
+const REQUIRED_FIELDS = ["title", "description", "summaryTitle", "summary"] as const;
+
+// The page text lives in about.md; a missing or empty field fails the build instead of rendering a blank section.
+function loadAbout() {
+  const { data, content } = matter(fs.readFileSync(path.join(process.cwd(), ABOUT_FILE), "utf8"));
+  for (const field of REQUIRED_FIELDS) {
+    if (typeof data[field] !== "string" || !data[field].trim()) {
+      throw new Error(`${ABOUT_FILE}: missing or empty frontmatter field "${field}"`);
+    }
+  }
+  return {
+    title: data.title as string,
+    description: data.description as string,
+    summaryTitle: data.summaryTitle as string,
+    summary: data.summary as string,
+    body: content,
+  };
+}
+
+// Metadata must stay a const export (ui-theme.test.js checks for it), so its description is read at module load;
+// the page content below is read on every render so `next dev` picks up edits to about.md.
+const { description } = loadAbout();
 
 export const metadata: Metadata = {
   ...pageMetadata({ path: "/about" }),
   title: "About",
-  description: "Perspectives on Faith, History, and Life through the lens of Messianic Judaism",
+  description,
 };
 
 const AboutPage = () => {
+  const about = loadAbout();
   return (
     <>
-      <PageHero
-        title="About Moedim.dev"
-        description="Perspectives on Faith, History, and Life through the lens of Messianic Judaism"
-      />
+      <PageHero title={about.title} description={about.description} />
 
       <article className="prose prose-lg mx-auto max-w-[43rem]">
-        
-        <h2>Definition and Core Beliefs of Messianic Judaism</h2>
-        
-        <p>
-          Messianic Judaism is a movement that centers on Jewish teachings and practices while recognizing 
-          Yeshua (Jesus) as the prophesied Messiah of Israel. It presents itself as deeply rooted in Hebrew 
-          Biblical concepts, drawing from the Tanakh (Torah, Prophets, and Writings) as the foundational 
-          revelation from the God of Israel. Messianic Judaism views all subsequent revelations, including 
-          those about Yeshua, as being judged by the standards of the Tanakh.
-        </p>
-
-        <p>
-          The movement emphasizes that Yeshua fulfills the messianic prophecies and teaches his disciples 
-          how to live according to these Hebrew principles, as well as how this age will end.
-        </p>
-
-        <h2>Practices and Observances</h2>
-        
-        <p>
-          Messianic Judaism often incorporates traditional Jewish customs, such as observing the appointed 
-          times and festivals, and places significant importance on the land of Israel, recognizing its 
-          biblical and historical significance as part of God's covenant with Abraham and the Jewish people. 
-          Many adherents actively support the well-being of Israel and maintain a deep love for the land.
-        </p>
-
-        <p>
-          The movement also stresses the importance of living in accordance with God's law and the new 
-          covenant, as interpreted through the lens of Yeshua's teachings.
-        </p>
-
-        <h2>Historical Context and Writings</h2>
-        
-        <p>
-          The Messianic Writings, which include letters attributed to Sha'ul/Paulos (Paul), Titus, Philemon, 
-          and others, are Jewish-Greek texts that reflect Hebrew concepts and definitions. These writings were 
-          composed in a form of Greek influenced by the Hebrew Biblical world, and their meanings are best 
-          understood within that context.
-        </p>
-
-        <p>
-          The Septuagint, a Greek translation of the Hebrew Scriptures, was commonly used for quotations in 
-          these texts, as most Jews at the time lived in the Greek world and relied on this version.
-        </p>
-
-        <h2>Distinctions from Other Forms of Judaism and Christianity</h2>
-
-        <h3>From Rabbinic Judaism</h3>
-        <p>
-          Messianic Judaism differs by its belief in Yeshua as the Messiah, which is not accepted in 
-          mainstream Judaism. While it retains many Jewish customs and traditions, its theological foundation 
-          is distinct due to the centrality of Yeshua.
-        </p>
-
-        <h3>From Christianity</h3>
-        <p>
-          Messianic Judaism maintains a Jewish identity and practice, whereas most Christian denominations 
-          do not observe Jewish law or festivals. Messianic Jews see themselves as part of the commonwealth 
-          of Israel, brought in through recognition of the sovereignty of the King of the Jews (Yeshua), and 
-          emphasize the continuity of God's covenant with Israel.
-        </p>
-
-        <h3>Unique Features</h3>
-        <p>
-          Messianic Judaism is characterized by its attempt to faithfully render first-century Jewish-Greek 
-          writings in their original context, preserving Hebrew concepts even when expressed in Greek. It 
-          also highlights the importance of grace, the role of the Messiah, and the integration of Gentiles 
-          into the community of Israel through faith in Yeshua.
-        </p>
-
-        <h2>Summary</h2>
-        
-        <p>
-          Messianic Judaism is a movement that blends Jewish tradition and identity with the belief in 
-          Yeshua as Messiah, interpreting both the Hebrew Scriptures and the Messianic Writings through a 
-          distinctly Jewish lens. It stands apart from both mainstream Judaism and Christianity by maintaining 
-          Jewish practices while affirming the messianic role of Yeshua, and by emphasizing the ongoing 
-          significance of Israel and the Hebrew Bible in its theology and community life.
-        </p>
+        <AnnotatedMarkdown>{about.body}</AnnotatedMarkdown>
 
         <div className="card mt-12 p-6 bg-surface-muted">
-          <h3 className="text-accent mt-0 mb-3">About This Blog</h3>
-          <p className="mb-0">
-            Moedim.dev is dedicated to sharing essays, photos, and reflections on Judaism, Israel, and the 
-            intersection of faith and history. Through these writings, we explore the rich heritage of the 
-            Jewish people and the fulfillment of God's promises through Yeshua the Messiah.
-          </p>
+          <h3 className="text-accent mt-0 mb-3">{about.summaryTitle}</h3>
+          <p className="mb-0">{about.summary}</p>
         </div>
-
       </article>
     </>
   );

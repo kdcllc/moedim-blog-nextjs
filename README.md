@@ -272,7 +272,7 @@ moedim-blog-nextjs/
 │   ├── posts/[slug]/       # Dynamic post pages
 │   │   └── og.png/route.tsx # Generated share card (/posts/<slug>/og.png)
 │   ├── words/              # Word studies index (/words) and word pages (/words/<id>)
-│   ├── about/              # About page
+│   ├── about/              # About page (text in about/about.md)
 │   ├── search/             # Search page (/search)
 │   ├── offline/            # Offline fallback page (/offline, noindex)
 │   ├── feasts/             # Feast Calendar page (/feasts)

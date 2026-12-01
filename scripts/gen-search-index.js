@@ -5,7 +5,6 @@ const fs = require('fs')
 const path = require('path')
 const matter = require('gray-matter')
 
-const ABOUT_DESCRIPTION = 'Perspectives on Faith, History, and Life through the lens of Messianic Judaism'
 const PHOTOS_DESCRIPTION = 'Photos from Israel: Jerusalem and the Red Sea.'
 
 // Local mirror of `tagToSlug` in app/components/PostsService.ts, which is the source of truth for the slug
@@ -100,18 +99,6 @@ function markdownToText(md) {
   return collapse(text)
 }
 
-function extractAboutText(tsxSource) {
-  const m = /<article\b[^>]*>([\s\S]*?)<\/article>/.exec(String(tsxSource))
-  if (!m) throw new Error('no <article element found')
-  let inner = m[1].replace(/<\/?[A-Za-z][^>]*>/g, ' ') // JSX tags
-  let prev
-  do {
-    prev = inner
-    inner = inner.replace(/\{[^{}]*\}/g, ' ') // JSX expressions (innermost first)
-  } while (inner !== prev)
-  return collapse(decodeEntities(inner))
-}
-
 function extractPhotoCaptions(tsxSource) {
   const re = /caption:\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g
   const captions = []
@@ -175,16 +162,16 @@ function buildIndex(rootDir) {
   // Stable order: date descending, then slug descending (same as the RSS order).
   posts.sort((a, b) => b.time - a.time || (a.slug > b.slug ? -1 : a.slug < b.slug ? 1 : 0))
 
-  const aboutRel = 'app/about/page.tsx'
+  const aboutRel = 'app/about/about.md'
   const photosRel = 'app/photos/page.tsx'
-  const aboutSource = readRequired(rootDir, aboutRel)
-  const photosSource = readRequired(rootDir, photosRel)
-  let aboutBody
-  try {
-    aboutBody = extractAboutText(aboutSource)
-  } catch (err) {
-    throw new Error(aboutRel + ': ' + err.message)
+  const about = matter(readRequired(rootDir, aboutRel))
+  for (const field of ['description', 'summaryTitle', 'summary']) {
+    if (typeof about.data[field] !== 'string' || !about.data[field].trim()) {
+      throw new Error(aboutRel + ': missing or empty frontmatter field ' + field)
+    }
   }
+  const aboutBody = collapse([about.content, about.data.summaryTitle, about.data.summary].map((t) => markdownToText(String(t || ''))).join(' '))
+  const photosSource = readRequired(rootDir, photosRel)
 
   const docs = posts.map((p) => p.doc)
   docs.push({
@@ -192,7 +179,7 @@ function buildIndex(rootDir) {
     kind: 'page',
     url: '/about',
     title: 'About',
-    description: ABOUT_DESCRIPTION,
+    description: about.data.description,
     date: null,
     tags: [],
     body: aboutBody,
@@ -226,6 +213,6 @@ function main() {
   console.log(`gen-search-index: wrote public/search-index.json (${index.docs.length} docs, ${Buffer.byteLength(json)} bytes)`)
 }
 
-module.exports = { markdownToText, extractAboutText, extractPhotoCaptions, tagSlug, buildIndex }
+module.exports = { markdownToText, extractPhotoCaptions, tagSlug, buildIndex }
 
 if (require.main === module) main()
