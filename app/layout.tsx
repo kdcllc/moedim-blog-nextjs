@@ -7,6 +7,7 @@ import Head from "./components/Head";
 import Header from "./components/Header";
 import ClarityAnalytics from "./components/ClarityAnalytics";
 import ScrollToTop from "./components/ScrollToTop";
+import OfflineSaver from "./components/offline/OfflineSaver";
 import { sans, serif } from "./fonts";
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default function RootLayout({
           </main>
           <Footer/>
           <ScrollToTop />
+          <OfflineSaver />
         </body>
     </html>
   );

@@ -9,16 +9,9 @@ export default function PostLicense() {
                         target="_blank"
                         className="flex-shrink-0"
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            alt="Creative Commons License"
-                            width={88}
-                            height={31}
-                            loading="lazy"
-                            style={{ borderWidth: 0 }}
-                            src="https://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png"
-                            className="w-[88px] h-[31px]"
-                        />
+                        <span className="inline-block rounded border border-line px-2 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-ink">
+                            CC BY-NC-ND 4.0
+                        </span>
                     </a>
                     <p className="leading-relaxed">
                         This work is licensed under a{" "}

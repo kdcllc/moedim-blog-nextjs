@@ -20,13 +20,15 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 
 This blog is a **Progressive Web App** that works offline:
 
-- Once visited, pages are cached and available offline (pages reached through in-app links are cached too: up to 64 pages, kept 30 days from last use)
+- Once visited, pages are cached and available offline (pages reached through in-app links are cached too: up to 128 pages, kept 30 days from last use; posts saved in the background are not tracked for expiry until visited)
 - Can be installed on mobile and desktop as a standalone app
 - Service worker automatically caches pages, images, fonts, and assets
 - Smart caching strategy ensures fresh content when online: pages are fetched from the network first (10 s timeout) and fall back to the cache; images, scripts, styles and data refresh in the background (kept 24 hours)
-- After a deploy the new service worker re-downloads cached pages in the background so they stay styled offline; the page does not reload when the connection returns
-- The home page and `/search` are cached when the service worker installs (best-effort); any search query (`/search?q=...&tag=...`) is served from one cached `/search` shell, and the search index is precached
-- Other pages you have never visited show the browser's error page when offline (there is no offline fallback page)
+- After a deploy the new service worker re-downloads cached pages in the background (at most 4 at a time) so they stay styled offline; under Data Saver it refreshes only non-post pages, so saved posts may keep the old styling until revisited online; the page does not reload when the connection returns
+- The home page, `/search` and `/offline` are cached when the service worker installs (best-effort); any search query (`/search?q=...&tag=...`) is served from one cached `/search` shell, and the search index is precached
+- All posts are saved in the background: after a page load (when idle) the page asks the service worker to save every post in the search index (missing ones only, at most 4 downloads at a time, 15 s timeout each). Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection comes back. Saved posts that are no longer on the site are removed when saving runs and when the service worker activates after a deploy
+- Once `/offline` has been cached (it is cached when the service worker installs, best-effort), a page that is neither online nor cached shows the `/offline` page ("You're offline") at the requested URL, with "Try again", Home and Search links and a list of the posts saved on this device; it is `noindex` and excluded from the sitemap
+- Images are not pre-saved: only images you have already viewed are cached. The post licence badge is a text badge ("CC BY-NC-ND 4.0"), so it renders offline
 - The service worker is generated at build time from `app/sw.ts`; `npm run dev` has no service worker
 
 For more details, see [docs/offline-support.md](docs/offline-support.md).
@@ -155,7 +157,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js` and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js` and `scripts/ui-theme.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -231,6 +233,7 @@ moedim-blog-nextjs/
 │   │   ├── TagChip.tsx     # Tag chip, links to /search?tag=<slug>
 │   │   ├── ClientRedirect.tsx # Client-side redirect used by the /tags stubs
 │   │   ├── search/         # Search UI (header trigger, dialog, results view)
+│   │   ├── offline/        # Offline saving UI (OfflineSaver, SavedPosts, TryAgainButton)
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
 │   │   ├── PostNav.tsx     # Previous / next post links
@@ -243,11 +246,13 @@ moedim-blog-nextjs/
 │   ├── posts/[slug]/       # Dynamic post pages
 │   ├── about/              # About page
 │   ├── search/             # Search page (/search)
+│   ├── offline/            # Offline fallback page (/offline, noindex)
 │   ├── tags/               # Redirect stubs to /search (noindex)
 │   ├── lib/search/         # Search engine core (MiniSearch)
+│   ├── lib/offline/        # Shared offline-saving helpers (core.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
-│   ├── sw.ts               # Serwist service worker source (runtime caching)
+│   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
 │   ├── layout.tsx          # Root layout
 │   └── page.tsx            # Homepage
 ├── posts/                  # Markdown blog posts
@@ -266,6 +271,7 @@ moedim-blog-nextjs/
     ├── check-generated-feeds.test.js # Tests for the feed check and gen-rss.js
     ├── gen-search-index.js         # Search index generation (runs as part of build, dev and debug)
     ├── search.test.js              # Tests for the search engine and index
+    ├── offline.test.js             # Tests for offline saving, the service worker and the /offline page
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 
