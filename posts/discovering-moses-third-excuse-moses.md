@@ -12,8 +12,6 @@ coverImage: /images/third_excuse_of_moses.jpg
 
 ## Session 13
 
-### Read  [Session 1](/posts/discovering-moses-session-1/), [Session 2](/posts/discovering-moses-session-2/), [Session 3](/posts/discovering-moses-session-3/), [Session 4](/posts/discovering-moses-session-4/), [Session 5](/posts/discovering-moses-session-6/), [Session 6](/posts/discovering-moses-session-6/), [Session 7](/posts/discovering-moses-rescue-of-the-deliverer/), [Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/), [Session 9](/posts/discovering-moses-beginning-of-his-training/), [Session 10](/posts/discovering-moses-burning-bush/) [Session 11](/posts/discovering-moses-first-excuse-of-moses/)
-
 ## Moses 3rd Excuse of Unbelief
 
 > Then Moses answered, "But behold, they will not believe me or listen to my voice, for they will say, 'The LORD did not appear to you.'"  (Exodus 4:1)
