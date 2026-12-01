@@ -26,9 +26,11 @@ const gitStatus = () => {
 }
 let gitBefore
 let cal
+let scripture
 before(async () => {
   gitBefore = gitStatus()
   cal = await import(pathToFileURL(path.join(ROOT, 'app/lib/feasts/calendar.mjs')).href)
+  scripture = await import(pathToFileURL(path.join(ROOT, 'app/lib/scripture/scripture.mjs')).href)
 })
 after(() => {
   assert.equal(gitStatus(), gitBefore, 'the run must not change git status')
@@ -270,7 +272,7 @@ describe('FEASTS', () => {
       passover: ['messianic-perspectives-passover-2017'],
       'yom-kippur': ['yom_kippur_and_messiah_of_israel'],
       sukkot: ['sukkot'],
-      hanukkah: ['story_of_hanukkah'],
+      hanukkah: ['hanukkah-feast-of-dedication', 'story_of_hanukkah'],
     })
   })
 })
@@ -438,6 +440,7 @@ describe('UpcomingFeasts component (server-rendered, stubbed next/link)', () => 
       if (id === 'react' || id === 'react/jsx-runtime') return real(id)
       if (id === 'next/link') return { __esModule: true, default: Link }
       if (id.endsWith('lib/feasts/calendar.mjs')) return cal
+      if (id.endsWith('lib/scripture/scripture.mjs')) return scripture
       throw new Error(`unexpected import ${id}`)
     }
     const module_ = { exports: {} }

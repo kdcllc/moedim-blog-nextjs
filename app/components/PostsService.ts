@@ -43,6 +43,7 @@ export const getPostMetadata = cache((sortOrder: SortOrder = 'desc'): PostMetada
             slug: fileName.replace(".md", ""),
             coverImage: metadata.data.coverImage,
             readingTime: calculateReadingTime(metadata.content),
+            series: typeof metadata.data.series === 'string' && metadata.data.series.trim() ? metadata.data.series.trim() : undefined,
         };
     });
 

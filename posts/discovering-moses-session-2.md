@@ -4,6 +4,7 @@ title: "Discovering Moses: Session 2"
 date: 2016/2/2
 description: "Discovering Moses Or God’s Leadership Manual – Session 2 Men's Bible Study"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/joshua_tree_national_park_rocks.jpg
 

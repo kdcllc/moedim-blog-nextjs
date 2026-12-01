@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Markdown from "markdown-to-jsx";
+import AnnotatedMarkdown from "../../components/AnnotatedMarkdown";
 import Image from "next/image";
 import { getPostContent, getPostMetadata, getSlugParams } from "../../components/PostsService";
 import { calculateReadingTime } from "../../components/readingTime";
@@ -8,7 +8,9 @@ import PostMeta from "../../components/PostMeta";
 import PostNav from "../../components/PostNav";
 import RelatedPosts from "../../components/RelatedPosts";
 import { relatedPosts } from "../../lib/related/related.mjs";
+import SeriesBox from "../../components/SeriesBox";
 import TagChip from "../../components/TagChip";
+import { seriesContext } from "../../lib/series/series.mjs";
 
 export const generateStaticParams = () => {
     return getSlugParams();
@@ -37,7 +39,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const prev = older ? { slug: older.slug, title: older.title } : undefined;
     const next = newer ? { slug: newer.slug, title: newer.title } : undefined;
 
-    const related = relatedPosts(all, slug, { exclude: [prev?.slug, next?.slug].filter((s): s is string => !!s) });
+    const series = seriesContext(all, slug);
+    // In a series the bottom links follow the parts; at either end the missing side falls back to the chronological neighbour.
+    const navPrev = series?.prev ? { slug: series.prev.slug, title: series.prev.title } : prev;
+    const navNext = series?.next ? { slug: series.next.slug, title: series.next.title } : next;
+    const prevLabel = series?.prev ? "Previous part" : "Previous";
+    const nextLabel = series?.next ? "Next part" : "Next";
+
+    const related = relatedPosts(all, slug, { exclude: [navPrev?.slug, navNext?.slug].filter((s): s is string => !!s) });
 
     return (
         <article>
@@ -55,6 +64,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     </div>
                 )}
             </header>
+            {series && <SeriesBox series={series} />}
             {post.data.coverImage && (
                 <div className="mx-auto mb-10 max-w-[43rem] overflow-hidden rounded-xl">
                     <Image
@@ -68,12 +78,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </div>
             )}
             <div className="prose prose-lg mx-auto max-w-[43rem]">
-                <Markdown>{post.content}</Markdown>
+                <AnnotatedMarkdown>{post.content}</AnnotatedMarkdown>
             </div>
             <div className="mx-auto max-w-[43rem]">
                 <PostLicense />
                 <RelatedPosts posts={related} />
-                <PostNav prev={prev} next={next} />
+                <PostNav prev={navPrev} next={navNext} prevLabel={prevLabel} nextLabel={nextLabel} />
             </div>
         </article>
     )

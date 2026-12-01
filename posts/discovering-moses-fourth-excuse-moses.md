@@ -4,6 +4,7 @@ title: "Discovering Moses: Fourth Excuse Of Moses"
 date: 2016/8/26
 description: Discovering Moses Fourth Excuse Of Moses – Session 14
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/4th-excuse-of-moses.jpg
 

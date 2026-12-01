@@ -40,7 +40,7 @@ export const FEASTS = Object.freeze([
     "A solemn assembly on the eighth day, closing the feast season."),
   feast("hanukkah", "Hanukkah (Feast of Dedication)", "חנוכה", "John 10:22", 9, 25, 8, "other",
     "Eight days remembering the rededication of the Temple, marked by lighting the lights.",
-    ["story_of_hanukkah"]),
+    ["hanukkah-feast-of-dedication", "story_of_hanukkah"]),
   feast("purim", "Purim", "פורים", "Esther 9:20–22", ADAR, 14, 1, "other",
     "The day Esther and Mordecai's people were delivered, kept on 14 Adar (Adar II in a leap year)."),
 ]);

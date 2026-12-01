@@ -4,6 +4,7 @@ title: "Discovering Moses: Fifth Excuse Of Moses"
 date: 2016/9/2
 description: "5th Excuse: Moses’ Unwillingness. This is the 5th and the final objection that Moses provided to God. In a nutshell, this summarizes all of his other excuses up-to-date. Oh Lord, can you send some else because I am not willing to face my past at this time or any other time? Though Moses had a supernatural encounter with God and was given several divine miracles as proof that God is all powerful, the bottom line was he was afraid. Regardless of the miracles, he had experienced and the fact that he had been in the very presence of God, Moses’ feelings of fear overpowered him. Remember, God hadn’t yet assured Moses about his past and about how the last time he left Egypt he was considered to be a fugitive on the run and that now he would be returning to that very place."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/moses-fifth-excuse.jpg
 

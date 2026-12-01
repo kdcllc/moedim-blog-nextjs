@@ -21,6 +21,7 @@ export default function Footer() {
                     <a className={linkClass} href="/feed.xml">RSS</a>
                     <Link className={linkClass} href="/about">About</Link>
                     <Link className={linkClass} href="/search">Search</Link>
+                    <Link className={linkClass} href="/glossary">Glossary</Link>
                     <a className={linkClass} href="https://kingdavidconsulting.com" target="_blank" rel="noopener noreferrer">
                         King David Consulting LLC
                     </a>

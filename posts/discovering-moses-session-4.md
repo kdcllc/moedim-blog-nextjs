@@ -4,6 +4,7 @@ title: "Discovering Moses: Session 4"
 date: 2016/3/1
 description: "Discovering Moses: God’s Leadership Manual – Session 4"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/joshua_tree_park_tree.jpg
 

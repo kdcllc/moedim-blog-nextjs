@@ -366,10 +366,10 @@ describe('Wiring: RelatedPosts and the post page', () => {
 
   test('page passes the PostNav prev/next slugs as exclude to relatedPosts(all, slug, ...)', () => {
     const src = compact(page())
-    assert.match(src, /relatedPosts\(all, slug, \{ exclude: \[prev\?\.slug, next\?\.slug\]/)
+    assert.match(src, /relatedPosts\(all, slug, \{ exclude: \[navPrev\?\.slug, navNext\?\.slug\]/)
     assert.match(src, /<RelatedPosts posts=\{related\}/)
     assert.match(src, /import \{ relatedPosts \} from "\.\.\/\.\.\/lib\/related\/related\.mjs"/)
-    assert.match(src, /<PostNav prev=\{prev\} next=\{next\}/)
+    assert.match(src, /<PostNav prev=\{navPrev\} next=\{navNext\}/)
   })
 
   test('PostsService.ts does not import the related module', () => {

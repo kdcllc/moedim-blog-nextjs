@@ -10,6 +10,7 @@ export interface PostMetadata {
   slug: string;
   coverImage?: string;
   readingTime?: string;
+  series?: string;
 }
 
 export interface TagData {

@@ -35,8 +35,14 @@ export default function FeastsPage() {
                     </>
                 }
             />
-            <p className="mb-10 text-base text-ink-muted">
+            <p className="mb-4 text-base text-ink-muted">
                 Dates follow the Hebrew calendar as kept in Israel. Each feast begins at sundown the evening before the first date shown; the Passover Seder is held at sundown on the evening of Passover&apos;s date.
+            </p>
+            <p className="mb-10 text-base text-ink-muted">
+                <a href="/feasts.ics" className="rounded-md text-accent underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
+                    Add the feasts to your calendar (.ics)
+                </a>
+                <span className="mt-1 block text-sm">Calendar apps can import the file or subscribe to its address.</span>
             </p>
             <UpcomingFeasts initial={upcomingFeasts(new Date(), 12)} posts={posts} />
         </>

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { FEASTS, startEvening, upcomingFeasts } from "../../lib/feasts/calendar.mjs";
 import type { UpcomingFeast } from "../../lib/feasts/calendar.mjs";
+import { findScriptureRefs } from "../../lib/scripture/scripture.mjs";
 
 export interface FeastPost {
     slug: string;
@@ -27,6 +29,22 @@ export function relativeLabel(item: UpcomingFeast, evening: "of" | "before"): st
     if (e === 0) return evening === "of" ? "Seder tonight at sundown" : "Begins tonight at sundown";
     if (e === 1) return "Begins tomorrow evening";
     return `Begins in ${e} days`;
+}
+
+function ReferenceLine({ reference }: { reference: string }) {
+    const parts: ReactNode[] = [];
+    let pos = 0;
+    for (const ref of findScriptureRefs(reference)) {
+        if (ref.start > pos) parts.push(reference.slice(pos, ref.start));
+        parts.push(
+            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} (TLV) on Bible Gateway`} className="text-accent underline underline-offset-2 hover:text-ink">
+                {ref.text}
+            </a>
+        );
+        pos = ref.end;
+    }
+    if (pos < reference.length) parts.push(reference.slice(pos));
+    return <p className="text-sm font-medium text-ink-muted">{parts}</p>;
 }
 
 function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNext: boolean; mounted: boolean; posts: Record<string, FeastPost> }) {
@@ -61,7 +79,7 @@ function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNe
             <p className="text-sm text-ink-subtle">
                 {eveningLabel} <time dateTime={isoDay(evening)}>{fullDate.format(evening)}</time>
             </p>
-            <p className="text-sm font-medium text-ink-muted">{feast.reference}</p>
+            <ReferenceLine reference={feast.reference} />
             <p className="text-base text-ink-muted">{feast.summary}</p>
             {linked.length > 0 && (
                 <ul className="flex flex-col gap-1">

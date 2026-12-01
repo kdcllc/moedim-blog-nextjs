@@ -4,6 +4,7 @@ title: "Discovering Moses: Third Excuse Of Moses"
 date: 2016/7/20
 description: "\"Moses 3rd Excuse of Unbelief.Then Moses answered, \"But behold, they will not believe me or listen to my voice, for they will say, 'The LORD did not appear to you.'\"  (Exodus 4:1)\" This statement demonstrates Moses’ heart of unbelief. Moses was focused on self by stating they will not believe him. Was it about Moses? One can understand why Moses would be concerned about the elders not believing him. Forty years earlier when he wanted to be Israel’s deliverer he was rejected. At that time, he was told: “Who made you ruler and judge over us (2:14)?” Therefore, Moses was not only concerned whether Pharaoh would recognize his authority, but whether Israel would."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/third_excuse_of_moses.jpg
 
