@@ -6,7 +6,7 @@ description: "As men of God, do we have the same kind of faith that rejects the 
 
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/moses-nile-river.jpg
 
 ---

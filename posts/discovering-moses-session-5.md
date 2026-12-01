@@ -5,7 +5,7 @@ date: 2016/3/15
 description: "Discovering Moses: God’s Leadership Manual – Session 5"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/middle-east_nasa-egypt.jpg
 
 ---
@@ -64,7 +64,7 @@ As we can see, the English has many various translations of the original word. L
 
 > _"Come, let us_ _deal shrewdly_ _with them, lest they multiply, and, if war breaks out, they join our enemies and fight against us and escape from the land."_  
 
-H2429 חכם châkam to be wise, to be made wise.
+H2449 חכם châkam to be wise, to be made wise.
 
 So as we can see, knowledge and wisdom are connected in this verse. Pharaoh is afraid of losing the workforce that he found in the Israelites and it seems from this verse that he knew of the prophecies of Israel eventually leaving the land of Egypt. Do you know of any nation having issues with their slaves revolting to leave the country? I can’t think of any. The power struggles within countries usually have to do with an overthrow of the powerful and replacing it with something else but not with an exodus of a large and productive population. Pharaoh demonstrates a fear of men rather than a fear of God.
 

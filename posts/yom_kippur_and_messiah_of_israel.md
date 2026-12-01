@@ -2,9 +2,9 @@
 
 title: YOM KIPPUR (DAY OF ATONEMENT)
 date: 2018/9/19
-description: "What: Yom Kippur is the holiest day of the year when we are closest to G‑d and to the essence of our souls. The biblical name for the Day of Atonement is Yom Hakippurim meaning \"the day of covering or concealing.\""
+description: "Yom Kippur, the Day of Atonement (Yom Hakippurim, the day of covering), is the holiest day of the year and one of G-d's appointed times."
 tag: "yom kippur, messiah of israel, what is yom kippur, the day of atonement, festival of the lord, messianic perspectives, bible study"
-author: You
+author: Moedim.dev
 coverImage: /images/holy_temple_visitors_center.jpg
 
 ---

@@ -2,9 +2,9 @@
 
 title: 2016 Monroe Men’s Bible Study
 date: 2016/1/18
-description: "2016 Monroe Men's Bible Study. Last year a small group of men began a spiritual journey together in a small neighborhood in Monroe, NC. 2015 took us on our faith journey covering the study of the first book of the Bible: Genesis. We took our time learning about the deeds of Abraham as a result of his deep rooted faith and"
+description: "A men's Bible study in Monroe, NC, moves from Genesis and Abraham in 2015 to Exodus and Moses in 2016, studying the Scriptures themselves."
 tag: "bible study, daniel gruber, elijah publishing, lion of judah, men's bible study, discovering moses"
-author: You
+author: Moedim.dev
 coverImage: /images/moses_bush.jpg
 
 ---

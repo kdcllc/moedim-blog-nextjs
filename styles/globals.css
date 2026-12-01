@@ -172,3 +172,92 @@
 		@apply bg-transparent p-0 text-ink;
 	}
 }
+
+@page {
+	margin: 18mm 16mm;
+}
+
+@media print {
+	html {
+		font-size: 11pt;
+		line-height: 1.5;
+	}
+
+	body,
+	body * {
+		background: transparent !important;
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	body,
+	.prose,
+	.prose *,
+	article h1,
+	article h2,
+	article p,
+	article time,
+	article span,
+	article a {
+		color: #000 !important;
+	}
+
+	body {
+		background: #fff !important;
+	}
+
+	body > header,
+	#site-header,
+	body > footer,
+	[data-print="hide"],
+	.skip-link,
+	button[aria-label="Scroll to top"],
+	body > div:has(> [role="status"]),
+	section[aria-labelledby="read-next"],
+	nav[aria-label="More posts"],
+	nav[aria-label^="Series:"],
+	a.chip {
+		display: none !important;
+	}
+
+	main {
+		max-width: none !important;
+		padding: 0 !important;
+	}
+
+	.prose {
+		max-width: none !important;
+		font-size: 11pt;
+	}
+
+	.prose a {
+		color: #000 !important;
+		text-decoration: underline;
+	}
+
+	.prose a[href^="http"]::after {
+		content: " (" attr(href) ")";
+		font-size: 0.9em;
+		word-break: break-all;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		break-after: avoid;
+	}
+
+	img,
+	figure {
+		break-inside: avoid;
+		max-height: 9in;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}

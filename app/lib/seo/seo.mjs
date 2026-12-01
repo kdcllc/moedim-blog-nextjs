@@ -22,12 +22,15 @@ export function isoDate(value) {
   return `${m[1]}-${m[3].padStart(2, "0")}-${m[4].padStart(2, "0")}`;
 }
 
-export function pageMetadata({ path, title, description, image, imageAlt, type = "website", publishedTime, tags } = {}) {
+export function pageMetadata({ path, title, description, image, imageAlt, imageWidth, imageHeight, imageType, type = "website", publishedTime, tags } = {}) {
   let ogImage;
   if (image) {
     ogImage = { url: /^https?:\/\//i.test(image) ? image : image.startsWith("/") ? image : "/" + image };
     const alt = imageAlt ?? title;
     if (alt !== undefined) ogImage.alt = alt;
+    if (imageWidth !== undefined) ogImage.width = imageWidth;
+    if (imageHeight !== undefined) ogImage.height = imageHeight;
+    if (imageType !== undefined) ogImage.type = imageType;
   } else {
     ogImage = { ...DEFAULT_IMAGE };
   }
@@ -70,7 +73,8 @@ export function articleJsonLd({ slug, title, description, date, image, tags = []
     description,
   };
   if (datePublished !== undefined) data.datePublished = datePublished;
-  data.image = [absoluteUrl(image || DEFAULT_IMAGE.url)];
+  const images = (Array.isArray(image) ? image : [image]).filter(Boolean);
+  data.image = (images.length > 0 ? images : [DEFAULT_IMAGE.url]).map(absoluteUrl);
   if (tags.length > 0) data.keywords = tags.join(", ");
   data.url = url;
   data.mainEntityOfPage = { "@type": "WebPage", "@id": url };

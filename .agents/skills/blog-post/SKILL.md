@@ -160,8 +160,9 @@ Deliver one Markdown file. Match the front-matter keys to the site repo when the
 ```markdown
 ---
 title: "Title in Title Case"
-date: YYYY-MM-DD
-description: "One sentence stating the thesis, e.g. 'Understanding X as Y'."
+date: YYYY/M/D
+description: "One sentence stating the thesis, 50–160 characters, e.g. 'Understanding X as Y'."
+author: Moedim.dev
 tags: [Tag, Tag, Tag, Tag]   # 4–6, capitalized
 image: "suggested-hero-image.jpg"   # plus a one-line description of the suggested image
 series: "Series Name"        # omit if standalone
@@ -198,7 +199,7 @@ Check the draft against every item and fix misses before delivering:
 13. Paragraphs are 2–5 sentences, and block quotes are used only for long passages.
 14. The word count is in the target range for the post type.
 15. The ending has a Scripture of hope, one or two reflective questions, a series pointer if relevant, and a Hebrew blessing.
-16. The front matter is complete: title, date, one-sentence description, 4–6 capitalized tags, and a hero-image suggestion.
+16. The front matter is complete: title, date, author (Moedim.dev), a one-sentence description of 50–160 characters, 4–6 capitalized tags, and a hero-image suggestion.
 
 ## Note on the style source
 

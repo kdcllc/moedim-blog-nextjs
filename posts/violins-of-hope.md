@@ -1,14 +1,9 @@
 ---
 title: Violins of Hope In Charlotte NC
 date: 2020/2/4
-description: For 20+ years, Amnon Weinstein has been on the journey to find and restore violins linked
-    to Concentration Camps and Ghettos, painstaking piecing them back together, preserving their
-    stories and allowing them to once again be a voice of Hope on the concert stages. Their voices
-    and spirits live on through Amnon’s violins.
-    This April 4-5 2020 is the 75th Anniversary of the Auschwitz Liberation and the Violins of Hope
-    World Premiere is taking place in Charlotte, NC.
+description: "Amnon Weinstein has spent 20+ years restoring violins from the Holocaust. Their world premiere in Charlotte, NC, marks 75 years since Auschwitz's liberation."
 tag: violins of hope, amnon weinstein, holocaust, auschwitz gas chambers
-author: Imported
+author: Moedim.dev
 coverImage: /images/amnonweinstein.jpg
 ---
 

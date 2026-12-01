@@ -2,10 +2,10 @@
 
 title: "Discovering Moses: Burning Bush"
 date: 2016/6/3
-description: "What do we pursue in our lives? Men, what catches our fancy? Motivates our hearts? Is it earning that little bit more that keeps us from quality time with our spouse? Our kids? Are we hoping to find our security in what we do rather than in who we are in the Lord? Are we like Moses, choosing to refuse to indulge in the fleeting pleasures of this world and suffer instead for Messiah’s sake? Moses’ choice to abandon the wealth and the pleasures in front of him for the sake of God’s calling is a stark contrast to the “name it- claim it” theology of today!"
+description: "Moses gave up Egypt's wealth and pleasures for God's calling. What do we pursue, and what are we willing to leave behind for Messiah?"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/burning-bush-lessons.jpg
 
 ---

@@ -4,7 +4,7 @@ title: What is Messianic Judaism?
 date: 2023/6/19
 description: What make Messianic Judaism the part of the Jewish History
 tag: "israel, judaism messianic"
-author: You
+author: Moedim.dev
 coverImage: /images/red-sea.jpg
 
 ---

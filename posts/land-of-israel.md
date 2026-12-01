@@ -2,9 +2,9 @@
 
 title: Land of Israel
 date: 2023/6/19
-description: Jewish people and the Land of Israel
+description: "The land of Israel in the Tanakh: promised to the descendants of Abraham, Isaac, and Jacob, and central to Jewish identity, history, and worship."
 tag: "israel, land, people of israel"
-author: You
+author: Moedim.dev
 coverImage: /images/wall.jpg
 
 ---

@@ -1,11 +1,9 @@
 ---
 title: Chag Sukkot – The Final Destination
 date: 2018/9/27
-description: The climax of the Fall Festivities according to G-d’s redemptive calendar is Chag
-    Sukkot/Festival of Booths. It was known throughout the centuries as the Zeman Simchateinu/Season
-    of our Rejoicing.
+description: "Sukkot, the Festival of Booths, is the season of rejoicing that crowns the fall feasts. A look through Scripture at its past, present, and future."
 tag: chag, sukkot, messiah, festival, booth, tabernacles, festival of the lord, messianic perspectives, bible study
-author: You
+author: Moedim.dev
 coverImage: /images/sukkah.jpg
 ---
 

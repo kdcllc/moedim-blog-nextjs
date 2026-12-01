@@ -2,10 +2,10 @@
 
 title: "Discovering Moses: First Excuse of Moses"
 date: 2016/6/20
-description: "The context for today’s study is the burning bush experience - when Moses turned aside to see the burning bush and the unusual sight not being burned up. He showed intentionality in his actions when God engaged him in training him in reverence of Him. God commanded that Moses remove the sandals from his feet because where God is the place therein is holy, set apart. The holiness of the place is always attributed to God and His presence - not man’s actions. Moses also hid his face for he was afraid to look at God. Since God has Moses’ full attention, He is going to share with him the game plan for his life and for the life of the children of Israel. This demonstrates to us that God’s calling is always personal. From all of the men of Moses’ generation, God had Moses in mind to be His deliverer. In a like manner, each one of us can fulfill our personal calling that God has in mind for us."
+description: "At the burning bush God has Moses remove his sandals, for the place is holy because of God's presence, and calls him personally."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
 series: "Discovering Moses"
-author: You
+author: Moedim.dev
 coverImage: /images/first-excuse-of-moses.jpg
 ---
 

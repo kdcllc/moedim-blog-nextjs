@@ -13,7 +13,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
-- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages and the home page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`). A post's `coverImage` is its share image (large card) and its `description` the share text; posts without a cover use the site icon (`/images/icon-512.png`). The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
+- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages and the home page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
 - **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
 - **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
@@ -21,6 +21,10 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Scripture links**: Bible references in post text (e.g. "Leviticus 23:5", "Jer. 31:31", "1 Cor 5:7–8") link to Bible Gateway in the Tree of Life Version (TLV) and open in a new tab; abbreviations are linked only when a verse follows, and nothing inside headings, links or code is linked. The Scripture references on `/feasts` are linked too
 - **Glossary**: `/glossary` lists 20 Hebrew and Messianic terms A–Z, each with a definition (and its Hebrew where it has one); the first use of each term in a post links to its entry (dotted underline, the definition as a tooltip). It is linked as "Glossary" in the footer
 - **Scripture index**: `/scripture` lists every Bible passage cited in the posts, by book and chapter, with a link to the chapter on Bible Gateway and to each post that cites it; it is generated at build time from the Scripture references in the post text. It is linked as "Scripture index" in the footer
+- **Table of contents and linkable headings**: every markdown heading in a post gets a unique id (a slug of its text, with `-2`, `-3` added to repeats), and h2–h4 headings show a "#" link to the section on hover and keyboard focus. A post with 3 or more h2/h3 headings shows an "On this page" table of contents: a collapsible box above the post text (closed by default) below the `xl` breakpoint, and a sticky sidebar beside the text at `xl` and wider that highlights the section being read
+- **Share cards**: every post has a generated 1200×630 PNG card at `/posts/<slug>/og.png` (built at build time by a route handler using `next/og`). It shows "Moedim.dev", the post title, the series name when there is one, and the date, and is the post's Open Graph and Twitter image. The card URLs are excluded from the sitemap
+- **Word studies**: `/words` lists every Strong's number cited in the posts (Hebrew, then Greek, each sorted by number), and `/words/<id>` (for example `/words/h1285`) shows the lemma, transliteration, gloss, a Blue Letter Bible lexicon link and the posts that cite it. Strong's numbers in post text (such as `H6944`) link to their page; nothing inside headings, links or code is linked. The pages are built from the posts at build time, so a number in a new post gets a page on the next build; a number without a curated entry shows "No definition yet". It is linked as "Word studies" in the footer
+- **Print / save as PDF**: a "Print or save as PDF" button near a post's date and reading time opens the browser's print dialog (saving as PDF is the browser's own). The printed post omits the header, footer, table of contents, related posts, previous/next links, series navigation, tags, the buttons and the update notice; it prints black on white in the serif font with a "moedim.dev/posts/<slug>" line, and external links print with their URL after them
 - **Update notice**: when a new deploy's service worker takes control of a page that is already open, a notice "A new version of this site is available." with Reload and Dismiss buttons appears at the bottom left; it does not appear on a first visit
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
@@ -61,10 +65,10 @@ Create a new `.md` file in the `posts/` directory with frontmatter:
 ---
 title: Your Article Title
 date: 2023/6/19
-description: Brief description for the post card
+description: A short summary of the post, 50 to 160 characters, shown on the post card and when shared
 subtitle: Optional subtitle
 tag: tags, separated, by commas
-author: Your Name
+author: Moedim.dev
 coverImage: /images/your-image.jpg
 series: Optional Series Name
 ---
@@ -76,12 +80,16 @@ Your article content in markdown...
 
 - `title` (required): Article title
 - `date` (required): Publication date (format: YYYY/M/D; keep this form, because an unquoted ISO date such as `2023-06-19` is parsed as a date object and the published date is then missing from the share metadata)
-- `description` (required): Brief description shown on post cards; also the text used when the post is shared
+- `description` (required): Brief description shown on post cards; also the text used when the post is shared. Tests require 50–160 characters
 - `subtitle` (optional): Subtitle displayed below title
 - `tag` (optional): Comma-separated tags
-- `author` (optional): Author name
-- `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`); also the image used when the post is shared (Open Graph / Twitter card)
+- `author` (required): Author name; tests fail when it is blank or "You" or "Imported". Posts use `author: Moedim.dev`
+- `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`); shown on the post page and listed in the post's structured data after the generated share card (it is no longer the share image)
 - `series` (optional): Series name; posts with the same name form a series, ordered by post date
+
+### Adding word studies
+
+Strong's numbers cited in posts get word pages automatically on the next build, with no code change. When a post cites a new Strong's number, commit the regenerated `public/sitemap-0.xml` (the new `/words/<id>` URLs are added to it), because the CI feeds check compares every sitemap URL. To add a curated definition for a newly cited number, add an entry to the `raw` list in `app/lib/words/words.mjs` (the source of `WORDS`): `strongs`, `lang` (`hebrew` or `greek`), `lemma`, `translit` and `gloss`.
 
 ### Adding Images
 
@@ -167,7 +175,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js` and `scripts/seo.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js` and `scripts/reader-polish.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -249,7 +257,9 @@ moedim-blog-nextjs/
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
 │   │   ├── SeriesBox.tsx   # Series box under a series post's header
-│   │   ├── AnnotatedMarkdown.tsx # Post body with Scripture and glossary links
+│   │   ├── AnnotatedMarkdown.tsx # Post body with heading anchors, Scripture, glossary and Strong's links
+│   │   ├── TableOfContents.tsx # "On this page" table of contents (box and sidebar)
+│   │   ├── PrintButton.tsx # "Print or save as PDF" button
 │   │   ├── UpdateNotice.tsx # "New version available" notice
 │   │   ├── JsonLd.tsx      # JSON-LD script tag
 │   │   ├── PostNav.tsx     # Previous / next post links
@@ -260,6 +270,8 @@ moedim-blog-nextjs/
 │   │   ├── readingTime.ts  # Reading time calculator
 │   │   └── ClarityAnalytics.tsx # Microsoft Clarity
 │   ├── posts/[slug]/       # Dynamic post pages
+│   │   └── og.png/route.tsx # Generated share card (/posts/<slug>/og.png)
+│   ├── words/              # Word studies index (/words) and word pages (/words/<id>)
 │   ├── about/              # About page
 │   ├── search/             # Search page (/search)
 │   ├── offline/            # Offline fallback page (/offline, noindex)
@@ -279,6 +291,8 @@ moedim-blog-nextjs/
 │   ├── lib/scripture/scripture-index.mjs # Scripture index grouping by book and chapter
 │   ├── lib/glossary/       # Glossary terms and linking (glossary.mjs)
 │   ├── lib/seo/            # Page metadata and JSON-LD builders (seo.mjs)
+│   ├── lib/words/          # Strong's number finding, curated word entries and the word index (words.mjs)
+│   ├── lib/toc/            # Heading slugs and table-of-contents entries (toc.mjs, constants.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
@@ -310,6 +324,10 @@ moedim-blog-nextjs/
     ├── scripture-index.test.js     # Tests for the Scripture index
     ├── glossary.test.js            # Tests for the glossary
     ├── seo.test.js                 # Tests for page metadata and JSON-LD
+    ├── toc.test.js                 # Tests for heading slugs and the table-of-contents module
+    ├── words.test.js               # Tests for the word study data module
+    ├── content-rules.test.js       # Tests for post description length and author rules
+    ├── reader-polish.test.js       # Tests for heading anchors, the table of contents, print, word pages, the share card route and print CSS
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 
