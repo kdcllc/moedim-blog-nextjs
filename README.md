@@ -14,8 +14,12 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation
 - **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
-- **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap
-- **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and its previous/next links are excluded
+- **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
+- **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
+- **Series**: posts that set `series` in their frontmatter show a series box under the header ("Part N of M", a link to the series page, an "All parts" list and previous/next part). `/series/<slug>` lists a series' parts in reading order, and the bottom previous/next links on a series post follow the series ("Previous part" / "Next part"), falling back to the chronological neighbour at the first and last part. Parts are ordered by post date
+- **Scripture links**: Bible references in post text (e.g. "Leviticus 23:5", "Jer. 31:31", "1 Cor 5:7–8") link to Bible Gateway in the Tree of Life Version (TLV) and open in a new tab; abbreviations are linked only when a verse follows, and nothing inside headings, links or code is linked. The Scripture references on `/feasts` are linked too
+- **Glossary**: `/glossary` lists 20 Hebrew and Messianic terms A–Z, each with a definition (and its Hebrew where it has one); the first use of each term in a post links to its entry (dotted underline, the definition as a tooltip). It is linked as "Glossary" in the footer
+- **Update notice**: when a new deploy's service worker takes control of a page that is already open, a notice "A new version of this site is available." with Reload and Dismiss buttons appears at the bottom left; it does not appear on a first visit
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
@@ -60,6 +64,7 @@ subtitle: Optional subtitle
 tag: tags, separated, by commas
 author: Your Name
 coverImage: /images/your-image.jpg
+series: Optional Series Name
 ---
 
 Your article content in markdown...
@@ -74,6 +79,7 @@ Your article content in markdown...
 - `tag` (optional): Comma-separated tags
 - `author` (optional): Author name
 - `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`)
+- `series` (optional): Series name; posts with the same name form a series, ordered by post date
 
 ### Adding Images
 
@@ -159,7 +165,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js` and `scripts/related.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js` and `scripts/glossary.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Manual Deployment Steps (fallback)
 
@@ -240,6 +246,9 @@ moedim-blog-nextjs/
 │   │   ├── RelatedPosts.tsx # "Read next" list above the previous/next links
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
+│   │   ├── SeriesBox.tsx   # Series box under a series post's header
+│   │   ├── AnnotatedMarkdown.tsx # Post body with Scripture and glossary links
+│   │   ├── UpdateNotice.tsx # "New version available" notice
 │   │   ├── PostNav.tsx     # Previous / next post links
 │   │   ├── PostPreview.tsx # Post card component
 │   │   ├── PostsService.ts # Post data fetching
@@ -252,11 +261,18 @@ moedim-blog-nextjs/
 │   ├── search/             # Search page (/search)
 │   ├── offline/            # Offline fallback page (/offline, noindex)
 │   ├── feasts/             # Feast Calendar page (/feasts)
+│   ├── feasts.ics/         # Feast calendar iCalendar route (/feasts.ics)
+│   ├── glossary/           # Glossary page (/glossary)
+│   ├── series/[slug]/      # Series page (/series/<slug>)
 │   ├── tags/               # Redirect stubs to /search (noindex)
 │   ├── lib/search/         # Search engine core (MiniSearch)
 │   ├── lib/offline/        # Shared offline-saving helpers (core.mjs)
 │   ├── lib/feasts/         # Dependency-free Hebrew-calendar module and feast list (calendar.mjs)
+│   ├── lib/feasts/ics.mjs  # iCalendar generation for the feast list
 │   ├── lib/related/        # Related-posts ranking (related.mjs)
+│   ├── lib/series/         # Series grouping and navigation (series.mjs)
+│   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
+│   ├── lib/glossary/       # Glossary terms and linking (glossary.mjs)
 │   ├── photos/             # Photos page
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
@@ -281,6 +297,11 @@ moedim-blog-nextjs/
     ├── offline.test.js             # Tests for offline saving, the service worker and the /offline page
     ├── feasts.test.js              # Tests for the Hebrew-calendar module and the feast list
     ├── related.test.js             # Tests for the related-posts ranking
+    ├── series.test.js              # Tests for series grouping and navigation
+    ├── feasts-ics.test.js          # Tests for the feast iCalendar file
+    ├── update-notice.test.js       # Tests for the update notice
+    ├── scripture.test.js           # Tests for Scripture reference linking
+    ├── glossary.test.js            # Tests for the glossary
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
 

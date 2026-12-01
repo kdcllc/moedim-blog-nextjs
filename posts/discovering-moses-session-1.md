@@ -4,6 +4,7 @@ title: "Discovering Moses: Session 1"
 date: 2016/1/19
 description: "Discovering Moses - Men's Bible Study learning how to be leaders the way the LORD taught Moshe."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/joshua_tree_national_park_split_rock.jpg
 ---

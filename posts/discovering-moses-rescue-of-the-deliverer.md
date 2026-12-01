@@ -4,6 +4,7 @@ title: "Discovering Moses: Rescue of the Deliverer Session 7"
 date: 2016/4/12
 description: "The timing of Moses' birth seemed to be an unlikely time for the birth of Israel's deliverer and yet it was the absolute perfect timing for God. God is never late! He is always on His game! We are usually overwhelmed and concerned, much of the time, with that which is right in front of us and therefore we can perceive any seemingly delay on God's part as a lack of concern for us. Our concerns are limited by our understanding and by the pressure points we might be experiencing in any given time. But, God's plan is far-reaching and accomplishes that which it was set out to accomplish since the foundation of the world. Let us not lose courage, as men, in doing good and daily trusting Him with our lives. We have a calling that can only be accomplished in Godly wisdom and in His strength - never apart from Him or His word. Our courage comes from knowing His word and applying it in our lives daily. What a joy it is to be a part of a group of men that desires to know God more! Be blessed in Him!"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/reeds_and_nile_river.jpg
 ---

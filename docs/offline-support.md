@@ -71,6 +71,7 @@ The service worker will automatically:
 Page behavior:
 
 - Pages reached through in-app links are cached as you navigate
+- Every same-origin page navigation uses the same rule, so `/glossary` and `/series/*` pages are cached when visited (`/feasts.ics` is not precached)
 - The home page (`/`), the search page (`/search`) and the offline page (`/offline`) are cached when the service worker installs (best-effort: a slow or failed fetch is skipped, 10 s limit)
 - All posts are saved in the background: after a page load (idle) the page asks the service worker to save every post listed in the search index into the `pages` cache (missing ones only, at most 4 downloads at a time, 15 s timeout each)
 - Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection comes back
@@ -81,6 +82,7 @@ Page behavior:
 - The search index (`/search-index.json`) is precached with the build, so searching works offline once the service worker is installed
 - After a deploy, the new service worker re-downloads the cached pages in the background (at most 4 at a time) so they stay styled offline; under Data Saver it refreshes only non-post pages (saved posts may keep the old styling until revisited online) and does not download the search index from the network
 - The page does not reload when the connection returns
+- After a deploy, a page that was already open under the old service worker shows a notice, "A new version of this site is available.", with Reload and Dismiss buttons (bottom-left; not shown on a first visit)
 - Caches left by the old next-pwa/Workbox service worker are deleted when the new one activates
 - Offline fallback: when `/offline` has been cached (warmed at install, best-effort), a same-origin page that is neither online nor cached shows `/offline` ("You're offline"), keeping the requested URL; if `/offline` is not cached, the browser's own error is shown. It has a "Try again" button (reloads the requested URL), Home and Search links (search works offline), and a list of posts saved on this device. `/offline` is noindex and excluded from the sitemap
 - On hosts that redirect `/search` to `/search/`, pages cached on navigation (`cacheOnNavigation` in `next.config.js`) may be stored under the redirected URL rather than the single `/search` key set in `app/sw.ts`

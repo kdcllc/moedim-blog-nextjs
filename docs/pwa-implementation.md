@@ -26,6 +26,7 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
   - **Offline fallback**: a same-origin navigation that is neither online nor cached is answered with the cached `/offline` page when it has been cached (it is warmed at install, best-effort; otherwise no fallback is served); the page is noindex and excluded from the sitemap
   - **Background post saving**: after a page load (idle) the page asks the service worker to save every post listed in the search index into the `pages` cache (missing ones only, at most 4 downloads at a time, 15 s timeout each). Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection returns. Posts removed from the site are deleted from the cache when saving runs and when the service worker activates after a deploy. Posts saved this way are written directly and are not tracked for expiry until visited
   - **Deploy refresh**: on activation, cached pages are re-downloaded at most 4 at a time; under Data Saver only non-post pages are refreshed (saved posts may keep the old styling until revisited online) and the search index is never downloaded from the network
+  - **Update notice**: the new service worker takes over open pages immediately (`skipWaiting` and `clientsClaim`); when that happens on a page that was already controlled by a worker, `app/components/UpdateNotice.tsx` (rendered in `app/layout.tsx`) shows "A new version of this site is available." with Reload and Dismiss buttons (not shown on a first visit; announced through a polite live region)
 
 #### `public/manifest.json`
 - Created web app manifest with:
@@ -153,7 +154,7 @@ When you deploy this to production:
 - `package.json` - Added `@serwist/next` and `serwist` dependencies, `sharp` devDependency and generate-icons script
 - `.gitignore` - Excluded service worker files
 - `app/components/Head.tsx` - Added PWA meta tags
-- `app/layout.tsx` - Mounts `OfflineSaver`
+- `app/layout.tsx` - Mounts `OfflineSaver` and `UpdateNotice`
 - `app/components/PostLicense.tsx` - Licence badge is a text badge ("CC BY-NC-ND 4.0"), not an external image, so it renders offline
 - `next-sitemap.config.js` - Excludes `/offline` from the sitemap
 - `README.md` - Added PWA documentation
@@ -163,8 +164,10 @@ When you deploy this to production:
 - `app/sw.ts` - Service worker source (Serwist runtime caching rules, background post saving, offline fallback)
 - `app/offline/page.tsx` - `/offline` fallback page (replaces the removed `app/offline.mdx`)
 - `app/components/offline/` - `OfflineSaver`, `SavedPosts` and `TryAgainButton` components
+- `app/components/UpdateNotice.tsx` - "New version available" notice shown after a deploy
 - `app/lib/offline/core.mjs` - Shared helpers for offline saving
 - `scripts/offline.test.js` - Offline-reading tests
+- `scripts/update-notice.test.js` - Update-notice tests
 - `public/manifest.json` - Web app manifest
 - `public/images/logo-mark.svg` - Shofar mark used as the icon source
 - `public/images/icon-192.png` - PWA icon 192x192

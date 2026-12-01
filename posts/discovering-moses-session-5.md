@@ -4,6 +4,7 @@ title: "Discovering Moses: Session 5"
 date: 2016/3/15
 description: "Discovering Moses: God’s Leadership Manual – Session 5"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/middle-east_nasa-egypt.jpg
 

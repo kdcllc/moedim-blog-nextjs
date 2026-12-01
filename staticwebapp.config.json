@@ -1,4 +1,7 @@
 {
+    "mimeTypes": {
+        ".ics": "text/calendar"
+    },
     "navigationFallback": {
         "rewrite": "index.html",
         "exclude": [

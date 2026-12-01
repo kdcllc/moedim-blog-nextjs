@@ -4,6 +4,7 @@ title: "Discovering Moses: Session 3"
 date: 2016/2/16
 description: "Discovering Moses: God’s Leadership Manual – Session 3"
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
+series: "Discovering Moses"
 author: You
 coverImage: /images/jerusalem-1.jpg
 

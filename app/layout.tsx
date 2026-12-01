@@ -7,6 +7,7 @@ import Head from "./components/Head";
 import Header from "./components/Header";
 import ClarityAnalytics from "./components/ClarityAnalytics";
 import ScrollToTop from "./components/ScrollToTop";
+import UpdateNotice from "./components/UpdateNotice";
 import OfflineSaver from "./components/offline/OfflineSaver";
 import { sans, serif } from "./fonts";
 
@@ -54,6 +55,7 @@ export default function RootLayout({
           </main>
           <Footer/>
           <ScrollToTop />
+          <UpdateNotice />
           <OfflineSaver />
         </body>
     </html>
