@@ -49,9 +49,9 @@ For more details, see [docs/offline-support.md](docs/offline-support.md).
 
 ## 🚀 Tech Stack
 
-- **Framework**: Next.js 16.0.7 (React 19.2.1)
+- **Framework**: Next.js 16.5.0 (React 19.3.1)
 - **PWA**: Serwist (`@serwist/next`) for offline support
-- **Styling**: Tailwind CSS 3.4.18 with Typography plugin
+- **Styling**: Tailwind CSS 3.4.19 with Typography plugin
 - **Content**: Markdown with gray-matter frontmatter parsing
 - **Analytics**: @microsoft/clarity npm package
 - **TypeScript**: 5.9.3
