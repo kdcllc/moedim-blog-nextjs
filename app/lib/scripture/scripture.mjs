@@ -121,7 +121,9 @@ const BIBLE_APP_URL = "https://bible.moedim.dev";
 const SLUG_OVERRIDES = { "Song of Songs": "Song-of-Solomon" };
 
 function bookSlug(bookName) {
-  return Object.hasOwn(SLUG_OVERRIDES, bookName) ? SLUG_OVERRIDES[bookName] : String(bookName).replaceAll(" ", "-");
+  return Object.hasOwn(SLUG_OVERRIDES, bookName)
+    ? SLUG_OVERRIDES[bookName]
+    : String(bookName).replaceAll(" ", "-");
 }
 
 export function scriptureUrl(bookName, chapter, verse, verseEnd) {
