@@ -33,13 +33,13 @@ Outline of the Study
 
 [Session 6](/posts/discovering-moses-session-6/) - Pharaoh's plan to destroy the children of Israel: The Stage is set for Moses to be born
 
-[Session 7](/posts/discovering-moses-rescue-of-the-deliverer/) - Preparation of Moses thru his family:  The Rescue of the Deliver from death
+[Session 7](/posts/discovering-moses-rescue-of-the-deliverer/) - Preparation of Moses through his family:  The Rescue of the Deliverer from death
 
-[Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/) - Preparation of Moses thru the Failure
+[Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/) - Preparation of Moses through the Failure
 
-[Session 9](/posts/discovering-moses-beginning-of-his-training/) - From Wealth to Wasteland Session
+[Session 9](/posts/discovering-moses-from-wealth-to-wastland/) - From Wealth to Wasteland Session
 
-[Session10](/posts/discovering-moses-burning-bush) - Moses at the Burning Bush
+[Session 10](/posts/discovering-moses-burning-bush) - Moses at the Burning Bush
 
 [Session 11](/posts/discovering-moses-first-excuse-of-moses) - God’s Heart of Compassion and First Excuse Of Moses 
 

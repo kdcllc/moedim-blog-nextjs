@@ -1,6 +1,6 @@
 ---
 
-title: "Discovering Moses: From Wealth to Wastland"
+title: "Discovering Moses: From Wealth to Wasteland"
 date: 2016/5/17
 description: "Moses took it on himself to represent God to Egypt and Israel, and fled to Midian, where God's shaping of him began."
 tag: "bible study, men's bible study, moses, messianic judaism, discovering moses"
@@ -19,11 +19,11 @@ If you do a simple word search for Moses' name you will discover that there are 
 
 The scripture for our study is Acts 7:28-29 and its corresponding passage in Exodus 2:15-25. So let us begin our study:
 
-> _Do you want to kill me as you killed the Egyptian yesterday?' At this retort Moses fled and became an exile in the land of Midian, where he became the father of two sons. (Acts 7:28-29)_
+> _'Do you want to kill me as you killed the Egyptian yesterday?' At this retort Moses fled and became an exile in the land of Midian, where he became the father of two sons. (Acts 7:28-29)_
 
 Stephen summarizes a lot in these two verses, so let us go back to the narrative in Exodus in further detail in order to glean the meaning of the original words and narrative.
 
-### 1\. The Deliverance of Moses Thru Divine Intervention
+### 1\. The Deliverance of Moses Through Divine Intervention
 
 > _When Pharaoh heard of it, he sought to kill Moses. But Moses fled from Pharaoh and stayed in the land of Midian. And he sat down by a well. (Exodus 2:15)_
 
@@ -35,25 +35,25 @@ Midian was a distant relative of Moses. After Abraham's wife Sarah dies, Abraham
 
 > _“Abraham took another wife, whose name was Keturah. 2 She bore him Zimran, Jokshan, Medan, Midian, Ishbak, and Shuah...The sons of Midian were Ephah, Epher, Hanoch, Abida, and Eldaah” (Genesis 25:1-4)_
 
-We know that Abraham taught all of his household the truth about the One True God (Genesis 14:14) and Midian was no an exception. Abraham's children knew of God and His gracious plan for humanity. While Isaac had been chosen as the heir of the promise, the other children could also enjoy a wonderful relationship with God Almighty. The same truth stands true today. God has always desired for all humanity to be saved. He chose the Jewish people to be a light to the nations and Yeshua of Israel has definitely become that. We are all saved by faith. It is our faith in Yeshua and His ultimate sacrifice for our sins that makes the difference in our lives. Have you placed your trust fully in Him to become all that He created you for?
+We know that Abraham taught all of his household the truth about the One True God (Genesis 18:19) and Midian was not an exception. Abraham's children knew of God and His gracious plan for humanity. While Isaac had been chosen as the heir of the promise, the other children could also enjoy a wonderful relationship with God Almighty. The same truth stands true today. God has always desired for all humanity to be saved. He chose the Jewish people to be a light to the nations and Yeshua of Israel has definitely become that. We are all saved by faith. It is our faith in Yeshua and His ultimate sacrifice for our sins that makes the difference in our lives. Have you placed your trust fully in Him to become all that He created you for?
 
-Abraham's servant (Genesis 24) and later Jacob (Genesis 28) both found themselves by the water wells. So in this narrative, Moses finds himself also sitting down by the well in the land of Midian. The wells were the centers of the agricultural community, especially in arid environments like the Sinai Peninsula. Our Lord Yeshua did the same thing in Samaria (John 4) when He and His disciples traveled from Judea to Galilee. He sat down by the well and had a life changing conversation with the Samaritan woman who, in turn, testified about Him to all the people in her town. At times, we might be like Moses simply running away for our lives, and yet even in our broken state, if we give our hearts to the Lord He can use us as we will see later in this narrative. Have you been repeating the consequences of your disobedience? Do not be discouraged.  Repent.  Make it right with the Lord and endure the discipline in order for Him to restore you. Let us ask ourselves, “What kind of wells am I hanging around?” Yeshua is our living water. Are we drinking deep from Him? Are we surrounding ourselves with people who give us Biblical council no matter the cost?
+Abraham's servant (Genesis 24) and later Jacob (Genesis 29) both found themselves by the water wells. So in this narrative, Moses finds himself also sitting down by the well in the land of Midian. The wells were the centers of the agricultural community, especially in arid environments like the Sinai Peninsula. Our Lord Yeshua did the same thing in Samaria (John 4) when He and His disciples traveled from Judea to Galilee. He sat down by the well and had a life changing conversation with the Samaritan woman who, in turn, testified about Him to all the people in her town. At times, we might be like Moses simply running away for our lives, and yet even in our broken state, if we give our hearts to the Lord He can use us as we will see later in this narrative. Have you been repeating the consequences of your disobedience? Do not be discouraged.  Repent.  Make it right with the Lord and endure the discipline in order for Him to restore you. Let us ask ourselves, “What kind of wells am I hanging around?” Yeshua is our living water. Are we drinking deep from Him? Are we surrounding ourselves with people who give us Biblical counsel no matter the cost?
 
 ### 2\. As God's Children, We Are Here to Serve and Not Be Served
 
 > _Now the priest of Midian had seven daughters, and they came and drew water and filled the troughs to water their father's flock. (Exodus 2:16)_
 
-In contrast to what Moses had experienced with the Egyptian's deity worshipers back in the land of Egypt, the God of Abraham didn't require the subjugation of others but rather each person was to carry his or her own responsibility before Him. It is obvious from the verse above that the daughters of the priest were doing actual work. These daughters of a prominent man in the area were actually laboring and not being dotted and served upon.  This was a stark contrast from what Moses had experienced in Egypt. We live in a society today where our expectations are “What can I get out of this? How can this situation work to my advantage?” And yet, Yeshua command His disciples to operate in a completely different way:
+In contrast to what Moses had experienced with the Egyptian's deity worshipers back in the land of Egypt, the God of Abraham didn't require the subjugation of others but rather each person was to carry his or her own responsibility before Him. It is obvious from the verse above that the daughters of the priest were doing actual work. These daughters of a prominent man in the area were actually laboring and not being doted and served upon.  This was a stark contrast from what Moses had experienced in Egypt. We live in a society today where our expectations are “What can I get out of this? How can this situation work to my advantage?” And yet, Yeshua commanded His disciples to operate in a completely different way:
 
 > “Even as the Son of Man came not to be served but to serve, and to give his life as a ransom for many” (Matthew 20:28)
 
 We should evaluate how we fit into the relationships around us: our family, work interactions, our relationships within our community?  Are we serving the needs of those around us? Are we actively looking for opportunities to serve others?
 
-### 3\. The Calling and Gifting's for Our Lives Are for God's Purposes
+### 3\. The Calling and Giftings for Our Lives Are for God's Purposes
 
 > The shepherds came and drove them away, but Moses stood up and saved them, and watered their flock. (Exodus 2:17)
 
-What an amazing picture of people in power abusing their positions. When the women drew the water and prepared everything for their flocks to drink, it was then that the shepherds arrive on the scene and try to drive them away. When Moses saw this injustice taking place at the well, he was compelled to act. He stood up for the daughters of Reuel. The difference we see this time is that he controlled his anger, driving the shepherds away without anyone getting hurt. The English word “saved” in this verse in Hebrew is H3467 ישׁע yaw-shah', to save or to deliver. Moses acts as a deliver and as a servant for the daughters of Reuel. He rescued them and then drew water for them. This was a very labor-intensive undertaking. God's training program is in progress. Moses' character is being shaped after the Lord's. We see that Moses had a calling on his life and could not resist standing up for the weak. Later on in the scriptures, God calls Moses the humblest man that ever lived. Here we see good seeds being planted. What is the calling in our lives? Are we in partnership with God to use our calling for His purposes? What might we need to change in our lives to make room for the Lord to operate freely?
+What an amazing picture of people in power abusing their positions. When the women drew the water and prepared everything for their flocks to drink, it was then that the shepherds arrive on the scene and try to drive them away. When Moses saw this injustice taking place at the well, he was compelled to act. He stood up for the daughters of Reuel. The difference we see this time is that he controlled his anger, driving the shepherds away without anyone getting hurt. The English word “saved” in this verse in Hebrew is H3467 ישׁע yaw-shah', to save or to deliver. Moses acts as a deliverer and as a servant for the daughters of Reuel. He rescued them and then drew water for them. This was a very labor-intensive undertaking. God's training program is in progress. Moses' character is being shaped after the Lord's. We see that Moses had a calling on his life and could not resist standing up for the weak. Later on in the scriptures, God calls Moses the humblest man that ever lived. Here we see good seeds being planted. What is the calling in our lives? Are we in partnership with God to use our calling for His purposes? What might we need to change in our lives to make room for the Lord to operate freely?
 
 ### 4\. Moses is Rewarded for His Actions: Step One in Redefining His Identity
 
@@ -79,7 +79,7 @@ The key word for verse 21 is “content” and in Hebrew, it is H2974 -יאל ya
 
 Do we find ourselves being content in the Lord? Or are we striving in life for things, for status, for acceptance, for achievements but to no avail?
 
-Why would Moses name his son Gershom? While Moses had found contentment in the land of Midian, he knew very well that he was a sojourner there. It was not his permanent home. He knew in his heart that he was passing thru the land, and in like manner, we as believers are to not make this world our home. We are to be strangers and sojourners looking and hoping for a far greater place to call our home.
+Why would Moses name his son Gershom? While Moses had found contentment in the land of Midian, he knew very well that he was a sojourner there. It was not his permanent home. He knew in his heart that he was passing through the land, and in like manner, we as believers are to not make this world our home. We are to be strangers and sojourners looking and hoping for a far greater place to call our home.
 
 > These all died in faith, not having received the things promised, but having seen them and greeted them from afar, and having acknowledged that they were strangers and exiles on the earth. For people who speak thus make it clear that they are seeking a homeland. If they had been thinking of that land from which they had gone out, they would have had opportunity to return. But as it is, they desire a better country, that is, a heavenly one. Therefore, God is not ashamed to be called their God, for he has prepared for them a city. (Hebrews 11:13-16)
 
@@ -100,15 +100,15 @@ Nimrod was responsible for establishing two of the greatest cities of his time:
 1.  Nineveh
 2.  Babylon
 
-Nimrod promised humanity that he would be the answer to their problems. He represented a governmental system that was in opposition to God. California has been in serious drought conditions for years and you would think that people would have eventually given up on mans failed fix and reasoning and have turned to God for help.  Yet, we find they instead have turned to billboards that claim: Elect “so and so” to solve California's drought problem.  Humanity constantly shifts between two options: choosing God and choosing an anti-God figure. Nimrod created a governmental system that promised to take care of its people. This will also be true at the end of this age.  People will elect a man who will be anti-Messiah and thus place their faith in a man rather than trusting in God. Do we trust the government to solve our debt problems? Do we trust the government to be the answer for our lives? We must be honest with ourselves.  Time is running out for America. This country's greatness was dependent on its dependency on God and not on a system of government. Times are changing.
+Nimrod promised humanity that he would be the answer to their problems. He represented a governmental system that was in opposition to God. California has been in serious drought conditions for years and you would think that people would have eventually given up on man's failed fix and reasoning and have turned to God for help.  Yet, we find they instead have turned to billboards that claim: Elect “so and so” to solve California's drought problem.  Humanity constantly shifts between two options: choosing God and choosing an anti-God figure. Nimrod created a governmental system that promised to take care of its people. This will also be true at the end of this age.  People will elect a man who will be anti-Messiah and thus place their faith in a man rather than trusting in God. Do we trust the government to solve our debt problems? Do we trust the government to be the answer for our lives? We must be honest with ourselves.  Time is running out for America. This country's greatness was dependent on its dependency on God and not on a system of government. Times are changing.
 
 The children of Israel are dissatisfied with the way the Egyptians are treating them and turn their cries upwards! They are now ready to be delivered.  Up until this point we haven't read any mention of them complaining even though they have been turned from free people into slaves, their children have been murdered and they have been tasked with great burdens.
 
 The people began to recognize their situation for what it actually was. And, they looked up. We can be in bondage and not even realize the impact it has upon our souls. That is exactly what sin does to our souls. We are usually the last person to find out that we have serious problems. We might convince ourselves that we can manage it, we can handle it, but we are simply deceiving ourselves. This is the case with the children of Israel, as well. Finally, they cry out for help to God and stop looking for Pharaoh to change his mind and ease their burdens. The death of Pharaoh could have brought a new wave of hardships. The phrase “by reason of bondage” was first mentioned in Genesis 29:27 in conjunction with Jacob being deceived by his father-in-law and required to work seven more years for his wife. So also, the children of Israel continue to be enslaved and instead of their burdens lightening, they were worked harder than ever.
 
-How about us? Do we realize where our help comes from? Do we cry out to God for His deliverance from bondage? Yeshua encouraged His disciples that following Him is not like following the written Law (Torah):
+How about us? Do we realize where our help comes from? Do we cry out to God for His deliverance from bondage? Yeshua invited His disciples to take His yoke upon them:
 
-> Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. For my yoke is easy, and my burden is light." (Matthew 11:29-30)
+> Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. For my yoke is easy, and my burden is light. (Matthew 11:29-30)
 
 We are delivered into His marvelous light, so let us walk as His children of light!
 
@@ -120,7 +120,7 @@ This verse is jam-packed with action words that represent God's heart towards us
 
 *   Heard – H8085 שׁמע shâma means to hear, listen, obey. In the garden story found in Genesis 3:8, this word is first mentioned. Adam and Eve _heard_ the voice of the LORD and they hid themselves. Israel is commanded by Moses:
 
-> "**Hear**, O Israel: The LORD our God, the LORD is one. (Deuteronomy 6:4)
+> **Hear**, O Israel: The LORD our God, the LORD is one. (Deuteronomy 6:4)
 
 It is not like God doesn't hear us. It serves more as a reminder for us that God commands us to listen to Him. Not only does God hear us but He also never leaves us or forsakes us. This truth is never under question. What is under question is our level of commitment to this reality. Do we believe that God is always with us? Do we believe that He is always looking out for our best interest? The children of Israel are getting closer to understanding just that.
 
@@ -138,12 +138,12 @@ God sees everything but the question we must ask ourselves is do we have eyes to
 
 *   Knew - H3045 ידע yâda‛  means to know, be or become known. This is first mentioned in Genesis 3:5:
 
-> For God **knows** that when you eat of it your eyes will be opened, and you will be like God, **knowing** good and evil."
+> For God **knows** that when you eat of it your eyes will be opened, and you will be like God, **knowing** good and evil.
 
 In like manner, the people of Israel needed to know their own situation. God knew all along the horrible situation His people were in Egypt, but now His people were ready to see their God at work, ready to see His mighty hand of deliverance and His great love for them.
 
 ## Conclusion
 
-As we saw thru the course of this study, God is concerned with humanity. He is at work in our lives for our own good. We are the ones that often forget and turn away from Him. Moses had to humble himself and needed to learn to work hard with these two hands in order to find his contentment. On the other hand, the children of Israel had to come to a place where they could finally see the desperation of their situation and their need for their deliverance. Let us each learn from this narrative and strive to become the people of God He calls us to be.
+As we saw through the course of this study, God is concerned with humanity. He is at work in our lives for our own good. We are the ones that often forget and turn away from Him. Moses had to humble himself and needed to learn to work hard with these two hands in order to find his contentment. On the other hand, the children of Israel had to come to a place where they could finally see the desperation of their situation and their need for their deliverance. Let us each learn from this narrative and strive to become the people of God He calls us to be.
 
 > “Whoever despises the word brings destruction on himself, But he who reveres the commandment will be rewarded.” (Proverbs 13:13)

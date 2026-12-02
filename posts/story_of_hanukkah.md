@@ -11,14 +11,13 @@ coverImage: /images/a_menorah_defies_the_nazi_flag_1931.jpg
 
 "A Jewish Hanukkah menorah defies the Nazi swastika, 1931"
 
-> "Truth will ultimately prevail where there is pains to bring it to light."  
+> "Truth will ultimately prevail where pains is taken to bring it to light."  
 > George Washington
 
-There are many ideas and narratives surrounding the question "What is Hanukkah?" For example, some people might think that Hanukkah is a Jewish replacement for the Christian’s Christmas - after all, they're usually celebrated around the same time with gifts and merriment. There are many traditions around this 8-day celebration. The lighting of the Hanukkiah, or 8-candle menorah, the eating of oily foods like donuts and latkes, the spinning of a dreidel. Most think about a miraculous story of oil lasting for 8 days in the temple. As with everything, traditions have been developed to teach and enable future generations to relate to their culture and impart a certain set of values. But I'm after the true story of Hanukkah. Let's take a Scriptural approach to learning about this minor holiday.
+There are many ideas and narratives surrounding the question "What is Hanukkah?" For example, some people might think that Hanukkah is a Jewish replacement for the Christian’s Christmas - after all, they're usually celebrated around the same time with gifts and merriment. There are many traditions around this 8-day celebration. The lighting of the Hanukkiah, or nine-branched menorah, the eating of oily foods like donuts and latkes, the spinning of a dreidel. Most think about a miraculous story of oil lasting for 8 days in the temple. As with everything, traditions have been developed to teach and enable future generations to relate to their culture and impart a certain set of values. But I'm after the true story of Hanukkah. Let's take a Scriptural approach to learning about this minor holiday.
 
-##
 
-What Does the Word Hanukkah Mean?
+## What Does the Word Hanukkah Mean?
 
 For us to understand the context we must start with the basics. Where is it first mentioned?
 
@@ -27,9 +26,8 @@ For us to understand the context we must start with the basics. Where is it firs
 
 The English translation uses the word "_trained_" instead of "_dedicated_" but the original word here in Hebrew is "_chaniyk_" which means dedicated. Long before Abram had his promised son, he was teaching and instructing others about the One True G-d. Remember, at this time the nations had already moved away from worshipping their Creator and were immersed in idol worship. Abram knew the importance of being dedicated, or set apart, to the LORD. This same root word is used in Hanukkah, which means Festival of Dedication. What do we celebrate at this Festival of Dedication? The story of the miracle oil doesn’t do justice to explain the truth of what really happened.
 
-##
 
-Daniel's Prophecy and It's Fulfillment
+## Daniel's Prophecy and Its Fulfillment
 
 Our journey takes us long before the actual events of Hanukkah and goes back to the prophet Daniel, who had been carried away to Babylon as a youth, along with the rest of the Israelites. His generation experienced firsthand the consequences of their father’s rebellion against the G-d of Israel. But from the start, Daniel took a stand to not defile himself in this foreign land by eating foods offered to idols.  Daniel and his faithful friends refused to assimilate into the pagan culture of Babylon.  
 It was there in Babylonian captivity that Daniel received a series of prophecies foretelling of times to come. The time was approaching for Jeremiah’s prophecy to be fulfilled, that is, the 70 years of their captivity to come to an end. Daniel was earnestly seeking to understand how the LORD would return his people back to their Promised Land.
@@ -57,21 +55,20 @@ Fortunately, and as the prophecy declared, there was also to be a **"people who 
 As Mattathias was dying the following year, he appointed his son Judah, also called Maccabeus, to continue to lead the revolt against the occupying powers. Judah led Israel into great spiritual and military victory. Following their military victory over the King's army, Judah directed his men to Jerusalem to cleanse and restore the Temple and its service to G-d. Thus, Hanukkah was born:
 
 >
-> 52 They rose early on the morning of the twenty-fifth day of the ninth month, that is, the month of Kislev, in the year one hundred and forty-eight,\[a\] 53 and offered sacrifice according to the law on the new altar for burnt offerings that they had made. 54 On the anniversary of the day on which the Gentiles had desecrated it, on that very day it was rededicated with songs, harps, lyres, and cymbals. 55 All the people prostrated themselves and adored and praised Heaven, who had given them success. 56 For eight days they celebrated the dedication of the altar and joyfully offered burnt offerings and sacrifices of deliverance and praise…  
-> 59 Then Judas and his brothers and the entire assembly of Israel decreed that every year for eight days, from the twenty-fifth day of the month Kislev, the days of the dedication\[a\] of the altar should be observed with joy and gladness on the anniversary. (1 Maccabees 4:52-56,59)
+> 52 They rose early on the morning of the twenty-fifth day of the ninth month, that is, the month of Kislev, in the year one hundred and forty-eight, 53 and offered sacrifice according to the law on the new altar for burnt offerings that they had made. 54 On the anniversary of the day on which the Gentiles had desecrated it, on that very day it was rededicated with songs, harps, lyres, and cymbals. 55 All the people prostrated themselves and adored and praised Heaven, who had given them success. 56 For eight days they celebrated the dedication of the altar and joyfully offered burnt offerings and sacrifices of deliverance and praise…  
+> 59 Then Judas and his brothers and the entire assembly of Israel decreed that every year for eight days, from the twenty-fifth day of the month Kislev, the days of the dedication of the altar should be observed with joy and gladness on the anniversary. (1 Maccabees 4:52-56,59)
 
 As we can see, the Festival of Dedication not only includes the House of G-d (Temple) but also the people of G-d. What brought the people together was their unity around G-d's written Word. It wasn’t their preferences or their cultural expressions but in restoring the service in accordance with what was written. We have a lot to learn from these faithful families of this time period. What traditions of our own cultures have we exchanged for the Truth of G-d's Word?
 
 This Dedication celebration lasted for 8 days that first year, but why 8 days? This is explained in the 2nd Book of Maccabees.
 
-##
 
-Festival of Lights
+## Festival of Lights
 
 Hanukkah, also known as the Festival of Lights, lasted 8 days because it was celebrated in context of G-d's appointed festival of Sukkot, or the Festival of Booths or Tabernacles.  We read here:
 
 >
-> 5 On the anniversary of the day on which the temple had been profaned by the foreigners, that is, the twenty-fifth of the same month Kislev, the purification of the temple took place. 6 The Jews celebrated joyfully for eight days as on the feast of Booths, remembering how, a little while before, they had spent the feast of Booths living like wild animals in the mountains and in caves. 7 Carrying rods entwined with leaves,\[a\] beautiful branches and palms, they sang hymns of grateful praise to him who had successfully brought about the purification of his own place.  (2 Maccabees 10:5-7)
+> 5 On the anniversary of the day on which the temple had been profaned by the foreigners, that is, the twenty-fifth of the same month Kislev, the purification of the temple took place. 6 The Jews celebrated joyfully for eight days as on the feast of Booths, remembering how, a little while before, they had spent the feast of Booths living like wild animals in the mountains and in caves. 7 Carrying rods entwined with leaves, beautiful branches and palms, they sang hymns of grateful praise to him who had successfully brought about the purification of his own place.  (2 Maccabees 10:5-7)
 
 The joy of the appointed time of the LORD was lived out by the Jewish people as they celebrated their rededication to the LORD. Interestingly enough, historical narratives do not include any story of miracle oil. This idea was developed hundreds of years later and recorded in the Rabbinical commentary, the Talmud. Over the centuries, the miraculous oil story was enhanced and, consequently, man-made traditions further sealed this belief with oily foods such as latkes and doughnuts.
 
@@ -82,9 +79,9 @@ Great question! I know firsthand how hard it is to make this historical event ce
 The phrase "What would Jesus Do?" is often said, yet most believers don't realize that Jesus celebrated Hanukkah with His Jewish disciples as recorded in the Good News account of John:
 
 >
-> At that time the Feast of Dedication took place at Jerusalem. It was winter, and Jesus was walking in the temple, in the colonnade of Solomon. (John 10:22-24)
+> At that time the Feast of Dedication took place at Jerusalem. It was winter, and Jesus was walking in the temple, in the colonnade of Solomon. (John 10:22-23)
 
-Why would John take the opportunity to record this piece of history connecting Jesus to Hanukkah? The story of Hanukkah took place 165 years before Jesus' birth.  The Maccabees were under foreign rule and exposed to pagan practice just as Jesus and his Jewish followers were under the Roman Empire. Those brave believers in Judah Maccabee's time chose to trust in the God of Israel, refusing to abandon their faith, and remained steadfast to the promises of God’s Word. They would rather die, and many did die, than lose their identity and follow strange pagan practices.  Similarly, Jesus' disciples and many in that 1st-century body of believers were willing to live and to die for what they believed in. Both groups greatly impacted the Kingdom of G-d. Both took a stand against the Enemy of our souls. They chose to take God’s Word at face-value, reminding themselves of the faithfulness of the God of Daniel in the midst of the lion's den, of Shadrach, Meshach, and Abednego when thrown into the fiery furnace, of David and the odds against him when facing the giant, Goliath. During this Hanukkah season, do we have the same kind of faith as our predecessors? If we say we are followers of Christ, we should look to Jesus as our example. Jesus celebrated this miraculous victory because it was a picture of a greater deliverance yet to come. The Greater Maccabee, Jesus, will return to save the remnant of Israel out of the hands of their oppressors, thus fulfilling the promise of the New Covenant (Jer. 31:31-40). Paul said the following:
+Why would John take the opportunity to record this piece of history connecting Jesus to Hanukkah? The story of Hanukkah took place 165 years before Jesus' birth.  The Maccabees were under foreign rule and exposed to pagan practice just as Jesus and his Jewish followers were under the Roman Empire. Those brave believers in Judah Maccabee's time chose to trust in the G-d of Israel, refusing to abandon their faith, and remained steadfast to the promises of G-d’s Word. They would rather die, and many did die, than lose their identity and follow strange pagan practices.  Similarly, Jesus' disciples and many in that 1st-century body of believers were willing to live and to die for what they believed in. Both groups greatly impacted the Kingdom of G-d. Both took a stand against the Enemy of our souls. They chose to take G-d’s Word at face-value, reminding themselves of the faithfulness of the G-d of Daniel in the midst of the lion's den, of Shadrach, Meshach, and Abednego when thrown into the fiery furnace, of David and the odds against him when facing the giant, Goliath. During this Hanukkah season, do we have the same kind of faith as our predecessors? If we say we are followers of Christ, we should look to Jesus as our example. Jesus celebrated this miraculous victory because it was a picture of a greater deliverance yet to come. The Greater Maccabee, Jesus, will return to save the remnant of Israel out of the hands of their oppressors, thus fulfilling the promise of the New Covenant (Jer. 31:31-40). Paul said the following:
 
 >
 > For if their (Israel) rejection means the reconciliation of the world, what will their acceptance mean but life from the dead? (Rom. 11:15)

@@ -11,13 +11,13 @@ The Bible gives a central place to the identity and relationship which God has e
 
 ## 1. In the Bible, God identifies Himself specifically as the God of Israel
 
-God said to Moses, "Then you shall say to Pharaoh, Thus says the LORD: *Israel is My son, My firstborn*." (Ex. 4:22) There are many gods which people in the world follow and worship, expecting that to be redeemed. Only one God will redeem His followers.
+God said to Moses, "Then you shall say to Pharaoh, Thus says the LORD: *Israel is My son, My firstborn*." (Ex. 4:22) There are many gods which people in the world follow and worship, expecting to be redeemed. Only one God will redeem His followers.
 
 The God who gave the Bible, the Creator and Lord of all, presents Himself as "the God of Israel" more than two hundred times in the Bible. He also calls Himself, "Shepherd of Israel," "Rock of Israel," "Father to Israel," "Stone of Israel," "King of Israel," "Mighty One of Israel," "Holy One of Israel," "God in Israel," "God over Israel," "God to Israel," "God for Israel," etc. He also tells the world that He is the "God of Jacob," "Holy One of Jacob," "Mighty One of Jacob," "Portion of Jacob," et alia.
 
 This is the way that God wants to be known, the way in which He distinguishes Himself from all the other gods that people worship and follow. He identifies Himself with a particular people and their land. He has promised that He will live in that land, in the midst of that people, and rule over all the earth.
 
-Ruth was a Gentile who clung to Naomi, a woman of Israel. Ruth said, "Do not entreat me to leave you or to keep from following you; for wherever you go I will go; and where you lodge I will lodge; your people will be my people, and your God my God. (Ruth 1:16) In response to Ruth's commitment, Boaz said to her, "The Lord will recompense your work, and a full reward shall be given to you by the Lord God of Israel, under whose wings you have come to take refuge." (Ruth 2:12)
+Ruth was a Gentile who clung to Naomi, a woman of Israel. Ruth said, "Do not entreat me to leave you or to keep from following you; for wherever you go I will go; and where you lodge I will lodge; your people will be my people, and your God my God." (Ruth 1:16) In response to Ruth's commitment, Boaz said to her, "The Lord will recompense your work, and a full reward shall be given to you by the Lord God of Israel, under whose wings you have come to take refuge." (Ruth 2:12)
 
 God assures those who take refuge in Him: "For your Maker is your husband, the LORD of hosts is His name; and your Redeemer is the Holy One of Israel; He is called the God of the whole earth." (Is. 54:5)
 
@@ -25,7 +25,7 @@ God assures those who take refuge in Him: "For your Maker is your husband, the L
 
 "Zion" is Jerusalem, "the City of David" (cf. 2Sam.5:7). It is therefore sometimes used to represent all the land of Israel, even as "Washington" sometimes represents all of the United States. "Therefore thus said the Lord God, 'Behold, I lay in Zion for a foundation a stone, a tried stone, a precious corner stone, a sure foundation; he who believes shall not make haste.'" (Isa. 28:16)
 
-"Even as it is written, 'Behold, I lay in Zion a stumbling stone and a rock of offense. and the one who believes in him will not be disappointed.'" (Rom. 9:33)
+"Even as it is written, 'Behold, I lay in Zion a stumbling stone and a rock of offense, and the one who believes in him will not be disappointed.'" (Rom. 9:33)
 
 Jesus is that foundation, located in Zion. That foundation cannot be relocated out of Zion; i.e. a non-Jewish Jesus, one not located in Zion, is not the same as the one in the Bible.
 
@@ -125,7 +125,7 @@ God made the New Covenant with Israel, enabling people — Jews and those Gentil
 
 We need to know "How His divine power has granted to us all things that pertain to life and godliness, through the acknowledgement of the One who called us by His own glory and virtue! Through these, He has granted to us His precious and exceedingly great promises, so that through them you may become partakers of the divine nature, having escaped from the decay that is in the world through desire." (2Peter 1:3-4)
 
-"In this way the last will be first, and the first last. For many are called, but few are chosen." (Mt. 20:16, cf. Mt. 22:14) "Strive to enter in by the narrow door, for I tell you that many will seek to enter in and will not be able." (Lk. 23:14)
+"In this way the last will be first, and the first last. For many are called, but few are chosen." (Mt. 20:16, cf. Mt. 22:14) "Strive to enter in by the narrow door, for I tell you that many will seek to enter in and will not be able." (Lk. 13:24)
 
 "He took a cup, gave thanks, and gave it to them, saying, 'All of you drink it, for this is my blood of the new covenant, which is poured out for many for the forgiveness of sins.'" (Mt. 26:27-28) "When he had given thanks, he broke it, and said, 'This is my body, which is for you. Do this in remembrance of me.' In the same way he also took the cup after eating, saying, 'This cup is the new covenant in my blood. As often as you drink it, do this in remembrance of me.'" (1Cor. 11:24-25)
 
@@ -139,7 +139,7 @@ Jesus, the Son of David, will return to redeem Israel and judge the nations. (e.
 
 "I, Jesus, have sent my messenger to bear witness to you concerning these things for the communities. I am the root and the offspring of David, the Bright and Morning Star." (Rev. 22:16) "...For the testimony of Jesus is the spirit of prophecy." (Rev. 19:10)
 
-"One of the seven angels who had the seven bowls full of the seven last plagues came and spoke with me, saying, 'Come here. I will show you the bride, the wife of the Lamb.' He carried me away in the Spirit to a great and high mountain, and showed me the holy city, Jerusalem, coming down out of heaven from God, having the glory of God. Her radiance was like a most precious stone, as a jasper stone, clear as crystal. It had a great and high wall, twelve gates and inscribed names, which are the names of the twelve tribes of the sons of Israel. And there were twelve angels at the gates." (Rev. 21:10-12,24-26) Those gates are the only way for people to enter the city.
+"One of the seven angels who had the seven bowls full of the seven last plagues came and spoke with me, saying, 'Come here. I will show you the bride, the wife of the Lamb.' He carried me away in the Spirit to a great and high mountain, and showed me the holy city, Jerusalem, coming down out of heaven from God, having the glory of God. Her radiance was like a most precious stone, as a jasper stone, clear as crystal. It had a great and high wall, twelve gates and inscribed names, which are the names of the twelve tribes of the sons of Israel. And there were twelve angels at the gates." (Rev. 21:9-12; cf. 21:24-26) Those gates are the only way for people to enter the city.
 
 ---
 

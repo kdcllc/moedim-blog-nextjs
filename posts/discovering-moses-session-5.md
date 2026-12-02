@@ -12,21 +12,21 @@ coverImage: /images/middle-east_nasa-egypt.jpg
 
 ## God’s Leadership Manual – Session 5
 
-During our gathering we covered Acts 7:18:19 and Exodus 1:8-12.
+During our gathering we covered Acts 7:18-19 and Exodus 1:8-12.
 
 We tried to follow the following outline:
 
-> _"But as the time of the promise drew near, which God had granted to Abraham, the people increased and multiplied in Egypt until there arose over Egypt another king who did not_ _know_ _Joseph. (Acts 7:17-18)_
+> _"But as the time of the promise drew near, which God had granted to Abraham, the people increased and multiplied in Egypt until there arose over Egypt another king who did not_ _know_ _Joseph." (Acts 7:17-18)_
 
 ### Management changes caused the favor for the people of Israel to come to an end with the Egyptian people
 
 It is unlikely that the new Pharaoh didn’t know about Joseph and his people. It is more likely that with the new leadership came new ideas on how to govern the land. Joseph had been placed as the 2nd in command over Egypt during his lifetime. This was a pretty high office to be held, especially as a foreigner. Leadership apart from God’s word leads to evil consequences. We all have been given a stewardship responsibility and learning to steward it in light of God’s word is key.
 
-They key word in the above verses is to "know". Let’s take a deeper look at that word in order to understand the kind of knowledge this word refers to.
+The key word in the above verses is to "know". Let’s take a deeper look at that word in order to understand the kind of knowledge this word refers to.
 
-To know G1492 εἴδω eidō \[Symbol\] 1st found in the Septuagint Greek Nehemiah 10:28.
+To know G1492 εἴδω eidō 1st found in the Septuagint Greek Nehemiah 10:28.
 
-The Greek meaning of this word is a.) to see or to perceive by any of the senses or b.) to know of anything The hebrew word for G1492 Greek is H3045 ידע yâda‛ to know and is 1st mentioned in Genesis 3:5 twice. Based on the context of this verse, knowledge has to do with the knowledge of good and evil; thus, to perceive and see, to find out and to discern.
+The Greek meaning of this word is a.) to see or to perceive by any of the senses or b.) to know of anything. The Hebrew word for G1492 Greek is H3045 ידע yâda‛ to know and is 1st mentioned in Genesis 3:5 twice. Based on the context of this verse, knowledge has to do with the knowledge of good and evil; thus, to perceive and see, to find out and to discern.
 
 The same word is used in the original language in Exodus 1:8:
 
@@ -44,7 +44,7 @@ Man’s knowledge is centered around man; it is always centered around self. In 
 
 >  _“__The fear of the LORD is the beginning of knowledge; fools despise wisdom and instruction.__”_ _Proverbs 1:7_
 
-Adam and Eve desired to be like God, to have the knowledge of good and evil. God never intended us to have the knowledge of evil yet because of our fall we are faced with it every single day. God is our focal point in life but Adam and Eve wanted to have themselves be the focal point for their lives knowing better how to do things than the Lord. In a like manner, Pharaoh was the focal point for wisdom for himself; being a god it was probably hard to listen to other’s advice. What is our source wisdom? To whom do we turn to for knowledge?
+Adam and Eve desired to be like God, to have the knowledge of good and evil. God never intended us to have the knowledge of evil yet because of our fall we are faced with it every single day. God is our focal point in life but Adam and Eve wanted to have themselves be the focal point for their lives knowing better how to do things than the Lord. In a like manner, Pharaoh was the focal point for wisdom for himself; being a god it was probably hard to listen to others’ advice. What is our source of wisdom? To whom do we turn to for knowledge?
 
 Like Adam and Eve, our own wisdom leads us to poor decisions. Knowing they had acted disobediently and were now literally exposed, they tried to cover themselves with fig leaves.  Pharaoh’s decisions based on his limited understanding and self-serving motivations led him to implement a turn of events towards the Israelites:  first ethnic oppression, then ethnic cleansing. This is where our attention is turned to next.
 
@@ -72,7 +72,7 @@ Instead of having an appreciation for his laborers, the king of Egypt in his hum
 
 > "Therefore they set taskmasters over them to afflict them with heavy burdens. They built for Pharaoh store cities, Pithom and Raamses. But the more they were oppressed, the more they multiplied and the more they spread abroad. And the Egyptians were in dread of the people of Israel."  (Exodus 1:11-12)
 
-### Poor leadership leads to the mismanagement of people - Power made known thru oppression
+### Poor leadership leads to the mismanagement of people - Power made known through oppression
 
 Having a fear of man leads us to actions that are contrary to how God wants us to treat others; for we are created in His image and His likeness. How do we do as husbands in our stewardship roles loving and nurturing our wives? as fathers guiding, encouraging and raising up godly offspring and motivated by His love? at work bringing godly principles and values wherever we go and whoever we’re communicating to? at school in the midst of worldliness and godless values knowing God’s standard is unchanging and holy? Is being right more important than loving the very people God placed around us?
 

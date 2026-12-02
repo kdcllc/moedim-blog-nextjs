@@ -11,7 +11,7 @@ As we were erecting our family Sukkah this season, I was reminded by the imagery
 
 > Give thanks to the LORD, for he is good, for his steadfast love endures forever. (Tehillim/Psalm 136:1)
 
-But what if I don’t feel like rejoicing? What am I supposed to be rejoicing about anyway? Why should I even care about this ancient Jewish holiday? These are all great questions. Let’s take a journey thru the Scriptures to discover the Past, the Present and the Future of this Moedim/Appointed Time that the G-d of the Universe and the G-d of Israel has established – its meaning to our lives, its application to our faith and its future prophetic fulfillment.
+But what if I don’t feel like rejoicing? What am I supposed to be rejoicing about anyway? Why should I even care about this ancient Jewish holiday? These are all great questions. Let’s take a journey through the Scriptures to discover the Past, the Present and the Future of this Moedim/Appointed Time that the G-d of the Universe and the G-d of Israel has established – its meaning to our lives, its application to our faith and its future prophetic fulfillment.
 
 ### Shemot/Exodus
 
@@ -49,8 +49,8 @@ Observations:
 
 * The audience is the “Children of Israel” or Bene Yisra'el.
 * The Feast is to start on the 15th day of the 7th month.
-* The new name is revealed as the “Feast of Booths” or Chag HaSukkot (חג סוכות).
-* We are commanded to “Chagag” celebrate this Moedmim/Appointed Time after we gather.
+* The new name is revealed as the “Feast of Booths” or Chag HaSukkot (חג הסוכות).
+* We are commanded to “Chagag” celebrate this Moedim/Appointed Time after we gather.
 * The 1st day is to be a Sabbath’s rest and the 8th day a Sabbath’s rest as a Solemn Assembly or Shemini Atzeret (שמיני עצרת) Note: literally the eighth day is a sacred occasion. It is almost two celebrations in one as we can also see from the following verses:
 
 > On the first day shall be a holy convocation; you shall not do any ordinary work. For seven days you shall present food offerings to the LORD. On the eighth day you shall hold a holy convocation and present a food offering to the LORD. It is a solemn assembly; you shall not do any ordinary work. (Vayikra/Leviticus 23:35-36)
@@ -87,11 +87,11 @@ v.29
 
 v.32
 
-8th day – 1 bull, 2 rams, 14 (7x2) lambs
+8th day – 1 bull, 1 ram, 7 lambs
 
 v. 36
 
-Total: 71 bulls, 16 rams, 112 labs
+Total: 71 bulls, 15 rams, 105 lambs
 
 The number of bulls sacrificed total 71 bulls. This number is believed significant in light of the belief that the representation of the (70) nations, plus the (1) Children of Israel, totaling 71 which is represented at Mt. Sinai. The final bull sacrifice was offered for Israel herself. These sacrifices were not for redemption or purification but considered to be a “burnt offering”. The final 8th day commandment to offer one male goat was for a sin offering. Moshe/Moses was commanded to build the Mishkan/Tabernacle, or better yet, a residence and dwelling place exactly as G-d commanded him. The sacrifices were to be offered as instructed, as well.
 
@@ -105,11 +105,11 @@ Next is the prescription of how the personal celebration was to take place:
   * Boughs of leafy trees/the branch of a thick tree
   * Willows of the brook/willows of the creek
 * 7 days of celebration/rejoicing or Samach שָׂמַח
-* The Israelites are to build Sukkahs and dwelt in them for the duration of the 7 days.
+* The Israelites are to build Sukkahs and dwell in them for the duration of the 7 days.
 
 ### Devarim/Deuteronomy
 
-As we all know, Israel chose to trust in the bad report that the 10 spies brought back, and as a result, they wandered about the wilderness for 40 years. G-d’s plan did not change at this point. He would still bring them to the Promised Land. Moshe/Moses once again instructed the new generation of Israelites born in the wilderness about Sukkot in Devarim/Deuteronomy 16:13-17:
+As we all know, Israel chose to trust in the bad report that the 10 spies brought back, and as a result, they wandered about the wilderness for 40 years. G-d’s plan did not change at this point. He would still bring them to the Promised Land. Moshe/Moses once again instructed the new generation of Israelites born in the wilderness about Sukkot in Devarim/Deuteronomy 16:13-15:
 
 > “You shall keep the Feast of Booths seven days, when you have gathered in the produce from your threshing floor and your winepress. You shall rejoice in your feast, you and your son and your daughter, your male servant and your female servant, the Levite, the sojourner, the fatherless, and the widow who are within your towns. For seven days you shall keep the feast to the LORD your G-d at the place that the LORD will choose, because the LORD your G-d will bless you in all your produce and in all the work of your hands, so that you will be altogether joyful”.
 
@@ -120,7 +120,7 @@ Observations:
 * A promise is added of the blessing by the LORD in “the work of your hands”.
 * Twice the Hebrew word “Samach” is mentioned for rejoicing and being joyful.
 
-So far we have learned a good bit of what G-d has commanded to be done to celebrate and to be joyful as we build temporary shelters as reminders. Historically all of these instructions were to be fulfilled once the Children of Israel crossed over the Jordan and took possession of the Promised Land. One might think that we will see the references to this joyful day at the end of the year throughout the different Books of the Bible, although the next time we see it being celebrated and mentioned is in 2 Divrei Hayamim/ Chronicles stretching thru Chapters 5-8. We will look at some passages from this book to see the significance of what is being recorded.
+So far we have learned a good bit of what G-d has commanded to be done to celebrate and to be joyful as we build temporary shelters as reminders. Historically all of these instructions were to be fulfilled once the Children of Israel crossed over the Jordan and took possession of the Promised Land. One might think that we will see the references to this joyful day at the end of the year throughout the different Books of the Bible, although the next time we see it being celebrated and mentioned is in 2 Divrei Hayamim/ Chronicles stretching through Chapters 5-8. We will look at some passages from this book to see the significance of what is being recorded.
 
 King David desired to build a Beit/House to the LORD, yet he could not, so he saved and prepared all of the materials for the construction of it. His son Solomon was the master builder of the Beit/House.
 
@@ -138,13 +138,13 @@ I often hear people quote verse 14 while denying the entire context of the text.
 
 ### Nehemya/Nehemiah
 
-Through the prophet Jeremiah, the Jewish people knew that their exile was not forever and that they would return once again to their Promised Land. Not all of the Jews returned, and the ones who did return, struggled to survive and complete their mission. G-d raised a leader for them, Nehemya, who served wine to the King. The humble servant was a powerful leader in a time when encouragement was needed in order for the people to rebuild. Part of the restoration of the remnant was the discovery of what the Scriptures said. They held public readings of the TORAH, and upon hearing the scriptures, they were convicted and grieved. As I mentioned earlier in my post on [Yom Kippur](/blog/yom_kippur_and_messiah_of_israel/), each generation has its decision to make either to accept G-d’s truth or to reject it. The hearers of the Torah during Nehemay’s time realized that the only way to live was in accordance to G-d’s instruction- not apart from Him.
+Through the prophet Jeremiah, the Jewish people knew that their exile was not forever and that they would return once again to their Promised Land. Not all of the Jews returned, and the ones who did return, struggled to survive and complete their mission. G-d raised a leader for them, Nehemya, who served wine to the King. The humble servant was a powerful leader in a time when encouragement was needed in order for the people to rebuild. Part of the restoration of the remnant was the discovery of what the Scriptures said. They held public readings of the TORAH, and upon hearing the scriptures, they were convicted and grieved. As I mentioned earlier in my post on [Yom Kippur](/posts/yom_kippur_and_messiah_of_israel/), each generation has its decision to make either to accept G-d’s truth or to reject it. The hearers of the Torah during Nehemya’s time realized that the only way to live was in accordance to G-d’s instruction- not apart from Him.
 
 > And Nehemiah, who was the governor, and Ezra the priest and scribe, and the Levites who taught the people said to all the people, “This day is holy to the LORD your G-d; do not mourn or weep.” For all the people wept as they heard the words of the Torah/Law. (Nehemya/Nehemiah 8:9)
 
 The climax of their obedience was the following:
 
-> On the second day the heads of fathers' houses of all the people, with the priests and the Levites, came together to Ezra the scribe in order to study the words of the Law. And they found it written in the Law that the LORD had commanded by Moses that the people of Israel should dwell in booths during the feast of the seventh month, and that they should proclaim it and publish it in all their towns and in Jerusalem, “Go out to the hills and bring branches of olive, wild olive, myrtle, palm, and other leafy trees to make booths, as it is written.” So the people went out and brought them and made booths for themselves, each on his roof, and in their courts and in the courts of the house of G-d, and in the square at the Water Gate and in the square at the Gate of Ephraim. And all the assembly of those who had returned from the captivity made booths and lived in the booths, for from the days of Jeshua the son of Nun to that day the people of Israel had not done so. And there was very great rejoicing. And day by day, from the first day to the last day, he read from the Book of the Law of G-d. They kept the feast seven days, and on the eighth day there was a solemn assembly, according to the rule. (Nehemya/Nehemiah 8:13)
+> On the second day the heads of fathers' houses of all the people, with the priests and the Levites, came together to Ezra the scribe in order to study the words of the Law. And they found it written in the Law that the LORD had commanded by Moses that the people of Israel should dwell in booths during the feast of the seventh month, and that they should proclaim it and publish it in all their towns and in Jerusalem, “Go out to the hills and bring branches of olive, wild olive, myrtle, palm, and other leafy trees to make booths, as it is written.” So the people went out and brought them and made booths for themselves, each on his roof, and in their courts and in the courts of the house of G-d, and in the square at the Water Gate and in the square at the Gate of Ephraim. And all the assembly of those who had returned from the captivity made booths and lived in the booths, for from the days of Jeshua the son of Nun to that day the people of Israel had not done so. And there was very great rejoicing. And day by day, from the first day to the last day, he read from the Book of the Law of G-d. They kept the feast seven days, and on the eighth day there was a solemn assembly, according to the rule. (Nehemya/Nehemiah 8:13-18)
 
 There was great rejoicing in the midst of their struggles and difficulty. They took G-d’s words for what it said and they obeyed the instructions.
 
@@ -152,7 +152,7 @@ There was great rejoicing in the midst of their struggles and difficulty. They t
 
 The Messiah of Israel has visited the Beit/House of G-d and declared this:
 
-> On the last day of the feast, the great day, Yeshua stood up and cried out, “If anyone thirsts, let him come to me and drink. Whoever believes in me, as the Scripture has said, ‘Out of his heart will flow rivers of living water.’” Now this he said about the Spirit, whom those who believed in him were to receive, for as yet the Spirit had not been given, because Yeshua was not yet glorified. (Yaconan/John 7:37-39)
+> On the last day of the feast, the great day, Yeshua stood up and cried out, “If anyone thirsts, let him come to me and drink. Whoever believes in me, as the Scripture has said, ‘Out of his heart will flow rivers of living water.’” Now this he said about the Spirit, whom those who believed in him were to receive, for as yet the Spirit had not been given, because Yeshua was not yet glorified. (Yochanan/John 7:37-39)
 
 At that time there was a great water pouring ceremony that took place in the Beit/House of G-d. Yeshua took that opportunity to point Israel to Himself.
 
