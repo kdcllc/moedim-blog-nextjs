@@ -10,6 +10,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import UpdateNotice from "./components/UpdateNotice";
 import OfflineSaver from "./components/offline/OfflineSaver";
 import { sans, serif } from "./fonts";
+import { verificationMetadata } from "./lib/seo/verification.mjs";
 
 export const metadata: Metadata = {
   title: {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   },
   description: "Messianic Judaism and beyond",
   metadataBase: new URL(process.env.SITE_URL || "https://moedim.dev"),
+  verification: verificationMetadata(),
   openGraph: {
     siteName: "Moedim.dev",
     type: "website",

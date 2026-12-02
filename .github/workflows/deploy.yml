@@ -56,6 +56,11 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Build
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          YANDEX_SITE_VERIFICATION: ${{ vars.YANDEX_SITE_VERIFICATION }}
+          BAIDU_SITE_VERIFICATION: ${{ vars.BAIDU_SITE_VERIFICATION }}
         run: npm run build
 
       - name: Include SWA config in output
@@ -71,3 +76,8 @@ jobs:
           output_location: ""
           skip_app_build: true
           skip_api_build: true
+
+      - name: Notify IndexNow
+        if: success()
+        continue-on-error: true
+        run: node scripts/indexnow.js
