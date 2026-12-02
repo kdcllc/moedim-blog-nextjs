@@ -57,6 +57,8 @@ describe('scriptureUrl', () => {
     assert.equal(scriptureUrl('1 Corinthians', 5, 7, 8), `${APP}/1-Corinthians/5#v7`)
     assert.equal(scriptureUrl('Acts', 15), `${APP}/Acts/15`)
     assert.equal(scriptureUrl('Song of Songs', 2, 4), `${APP}/Song-of-Solomon/2#v4`)
+  })
+  test('scriptureUrl does not throw on a non-string book name', () => {
     assert.ok(String(scriptureUrl(undefined, 1)).startsWith('https://bible.moedim.dev/'))
   })
   test('verseEnd without verse is ignored', () => {
@@ -239,7 +241,7 @@ describe('bible.moedim.dev links', () => {
       for (const u of [scriptureUrl(b.name, 1), scriptureUrl(b.name, 2, 3), scriptureUrl(b.name, 2, 3, 5)]) {
         assert.ok(u.startsWith('https://bible.moedim.dev/'), u)
         assert.equal(new URL(u).search, '', u)
-        assert.ok(!u.includes('?'), u)
+        assert.ok(!u.includes('?'), u) // a bare trailing "?" leaves URL.search empty
       }
     }
   })
