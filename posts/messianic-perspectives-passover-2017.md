@@ -27,7 +27,7 @@ He was revealing to them that as they obediently fixed their eyes _on Him_ and _
 
 > "He who watches over Israel will neither slumber nor sleep." Psalm 121:4
 
-What a beautiful reminder in Mark 14:37 when the disciples had finished their Passover meal with Yeshua and He led them into the garden, encouraging them to _watch_  – like the very 1st Passover, it would once again be a _night of watching_ the mighty hand of God as He kept and watched over them (and us, too!!) - providing deliverance and newness of life in the Savior of the world.  This beautiful beginning to G-d’s annual program was to be observed in every generation as a regulation for all time:
+What a beautiful reminder in Mark 14:37 when the disciples had finished their Passover meal with Yeshua and He led them into the garden, encouraging them to _watch_  – like the very 1st Passover, it would once again be a _night of watching_ the mighty hand of G-d as He kept and watched over them (and us, too!!) - providing deliverance and newness of life in the Savior of the world.  This beautiful beginning to G-d’s annual program was to be observed in every generation as a regulation for all time:
 
 > "This is a day to remember. Each year, from generation to generation, you must celebrate it as a special festival to the LORD. This is a law for all time." Exodus 12:14
 
@@ -39,4 +39,4 @@ As followers of the Lord Yeshua and united as one body in Him, we too, look to t
 
 > "Behold, the Lamb of G-d, who takes away the sin of the world!" John 1:29
 
-This year’s Passover is April 10th . It is with excitement and great anticipation that we celebrate this special day, honoring the Lord and His faithfulness in sending His only Son to atone for our sins - our Passover Lamb.  So mark your calendars!!  **Chag Pesach Sameach**!!
+This year’s Passover is April 10th. It is with excitement and great anticipation that we celebrate this special day, honoring the Lord and His faithfulness in sending His only Son to atone for our sins - our Passover Lamb.  So mark your calendars!!  **Chag Pesach Sameach**!!

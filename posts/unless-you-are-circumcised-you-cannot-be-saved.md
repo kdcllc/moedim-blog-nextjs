@@ -8,19 +8,19 @@ author: Moedim.dev
 
 This title quickly catches our attention because it threatens the Christian understanding of circumcision in connection with the word "salvation".  Here we will attempt to study the 1st verse of Acts 15 not from the perspective of systematic theology but rather from the perspective solely based on its context and text itself. Part of this study is to seek out the main idea based upon the words and sentence structures. A single verse cannot be understood without the context, so let us read the following as a complete unit of thought:
 
->  "And when they arrived and gathered the assembly together, they declared all that God had done with them, and how He had opened a door of faith to the Gentiles. And they remained no little time with the disciples. But some men came down from Judea and were teaching the brothers, 'Unless you are circumcised according to the custom of Moses, you cannot be saved.'" (Act 14:27-28, 15:1)
+>  "And when they arrived and gathered the assembly together, they declared all that God had done with them, and how He had opened a door of faith to the Gentiles. And they remained no little time with the disciples. But some men came down from Judea and were teaching the brothers, 'Unless you are circumcised according to the custom of Moses, you cannot be saved.'" (Acts 14:27-28; 15:1)
 
-When Paul and Barnabas returned to their home base congregation in Antioch, Syria after their first outreach to the Jews, they reported of the marvelous things the LORD had done thru them, one of which was the miracle that **"a door of faith to the Gentiles"** had been opened. You might be wondering why they would make such a statement if Antioch was where believers were called "Christians", and by definition, this word implies the majority of the believing community were Gentiles. But the text of Acts 11:19-20 paints a different picture:
+When Paul and Barnabas returned to their home base congregation in Antioch, Syria after their first outreach to the Jews, they reported of the marvelous things the LORD had done through them, one of which was the miracle that **"a door of faith to the Gentiles"** had been opened. You might be wondering why they would make such a statement if Antioch was where believers were called "Christians", and by definition, this word implies the majority of the believing community were Gentiles. But the text of Acts 11:19-20 paints a different picture:
 
 > "Now those who were scattered because of the persecution that arose over Stephen traveled as far as Phoenicia and Cyprus and Antioch, speaking the word to no one except Jews. But there were some of them, men of Cyprus and Cyrene, who on coming to Antioch spoke to the Hellenists also, preaching the Lord Jesus."
 
-These verses speak of the Jewish congregation that consisted of the Jews and Hellenists, or Greek assimilated Jews.  Hellenists is the same word used in Acts 6:1 and Acts 9:29, always referring to Jews, not Gentiles, who adopted the Greek ways. The Antioch congregation wasn't the "Church" as we think of "Church" today - predominately Gentile based in culture and thought. We must keep this perspective as we study why some of the believing Jews in Judea thought it important that the Gentiles who were converting to the God of Israel (Acts 15:3) needed to become circumcised? They were zealous in their faith for the Messiah of Israel and desired to do the right thing. In their minds, circumcision somehow was connected to "salvation". Why?
+These verses speak of the Jewish congregation that consisted of the Jews and Hellenists, or Greek assimilated Jews.  Hellenists is the same word used in Acts 6:1 and Acts 9:29, always referring to Jews, not Gentiles, who adopted the Greek ways. The Antioch congregation wasn't the "Church" as we think of "Church" today - predominately Gentile based in culture and thought. We must keep this perspective as we study why some of the believing Jews in Judea thought it important that the Gentiles who were converting to the God of Israel (Acts 15:3) needed to become circumcised. They were zealous in their faith for the Messiah of Israel and desired to do the right thing. In their minds, circumcision somehow was connected to "salvation". Why?
 
 ## Israel Centric Scriptural Perspective
 
 The scriptures have their center on a very specific people group: Israel. The past, the present and the future fulfillment of the Scriptures all center on the same theme: "God dealing with Israel and the Nations."
 
-> It shall come to pass in the latter days that the mountain of the house of the LORD shall be established as the highest of the mountains, and shall be lifted up above the hills; and all the nations/Gentiles shall flow to it, and many peoples shall come, and say: "Come, let us go up to the mountain of the LORD, to the house of the God of Jacob, that He may teach us His ways and that we may walk in His paths."For out of Zion shall go forth the law, and the word of the LORD from Jerusalem. He shall judge between the nations/Gentiles, and shall decide disputes for many peoples; and they shall beat their swords into plowshares, and their spears into pruning hooks; nation shall not lift up sword against nation, neither shall they learn war anymore. (Isa 2:2-4)
+> It shall come to pass in the latter days that the mountain of the house of the LORD shall be established as the highest of the mountains, and shall be lifted up above the hills; and all the nations/Gentiles shall flow to it, and many peoples shall come, and say: "Come, let us go up to the mountain of the LORD, to the house of the God of Jacob, that He may teach us His ways and that we may walk in His paths." For out of Zion shall go forth the law, and the word of the LORD from Jerusalem. He shall judge between the nations/Gentiles, and shall decide disputes for many peoples; and they shall beat their swords into plowshares, and their spears into pruning hooks; nation shall not lift up sword against nation, neither shall they learn war anymore. (Isa 2:2-4)
 
 In the latter days, when "The Tabernacle of David" (Amos 9:11) is restored, nations will be nations and Israel will be Israel. God always has and will have this distinction because of His faithfulness to the promises He gave to Abraham. The passage in Isaiah speaks of Jerusalem being the center of God’s judgment to the nations/Gentiles "for out of Zion shall go forth the law". What law is God referring to? Notice how nations are judged by this law. What was the law of the land when the text from Acts 15 was written? Yes, the Law of Moses is what was known to the believers of this time. These believers from Judea were convinced that as Yeshua Himself was circumcised on the 8th day (Luke 2:21) according to the covenant of circumcision (Genesis 17), anybody that wanted to enter this covenantal relationship with Israel had to do the same. More on the covenant of circumcision when we will be discussing Acts 15:5. The keyword for our understanding of the question "Why" lies in the word "saved". What do we understand this word to mean to us today as believers? We must be frank with the assessment of this word. Does it mean our eternity spent in Heaven? Or could it mean the restoration of Israel and the nations?
 
@@ -34,13 +34,13 @@ God’s salvation of the nation of Israel began during the 1st Passover feast in
 
 > Thus the LORD **saved** Israel that day from the hand of the Egyptians, and Israel saw the Egyptians dead on the seashore. (Exo 14:30)
 
-I highly recommend that you do your own personal study on this word throughout the Scriptures to glean the vast expanse of the text that it covers. Moses declares this after their great victory over their enemy: The LORD is my strength and my song, and He has become my **salvation (יְשׁוּעָה yeshû‛âh (H3444)**; this is my God, and I will praise Him, my father's God, and I will exalt Him. (Exo 15:2).
+I highly recommend that you do your own personal study on this word throughout the Scriptures to glean the vast expanse of the text that it covers. Moses declares this after their great victory over their enemy: The LORD is my strength and my song, and He has become my **salvation (יְשׁוּעָה yeshû‛âh, H3444)**; this is my God, and I will praise Him, my father's God, and I will exalt Him. (Exo 15:2).
 
 In the "Book of Retelling" (aka Deuteronomy) Moses prophetically declared in his final blessing on the people of Israel:
 
 > "Happy are you, O Israel! Who is like you, a people **saved** by the LORD, the shield of your help, and the sword of your triumph! Your enemies shall come fawning to you, and you shall tread upon their backs." (Deu 33:29)
 
-The words occur many times in Judges as God continued to deliver Israel from the surrounding nations when and only when Israel turned back to their "Saviour." Psalms is full of the usage of this word, as well.  Here is one such example:
+The words occur many times in Judges as God continued to deliver Israel from the surrounding nations when and only when Israel turned back to their "Savior." Psalms is full of the usage of this word, as well.  Here is one such example:
 
 > "For God will **save Zion** and build up the cities of **Judah**, and people shall dwell there and possess it." (Psa 69:35)
 
@@ -50,7 +50,7 @@ God’s promise in the latter days of saving Zion is an ongoing theme of the pro
 
 "Turn to me and be saved" was Paul’s simple message in Lystra where the people worshiped their Greek idols and gods. Later in his letter to the Philippians, Paul quotes Isaiah 45:23:
 
-> "Therefore God also highly exalted him, and gave to him the name which is above every name, so that at the name of Yeshua every knee should bow, of those in heaven, those on earth, and those under the earth." Phil 2:10
+> "Therefore God also highly exalted him, and gave to him the name which is above every name, so that at the name of Yeshua every knee should bow, of those in heaven, those on earth, and those under the earth." (Phil 2:9-10)
 
 The salvation of the nations has never been intended apart from Israel's complete restoration.
 
@@ -60,7 +60,7 @@ Too often, you hear that the Jewish people missed the mark on accepting their "M
 
 This is the passage theologians use to create the term the "great tribulation", which is actually called by the LORD here as "a time of distress for Jacob." This doesn’t sound like God has done away with Israel but rather speaks of a just God who will fulfill His plans and purposes for His people in His appointed time.
 
-The Messianic prophecy which foretold of Yeshua entering the gates of Jerusalem and riding on a donkey, termed by theologians as the "triumphant entry", depicts so clearly the promises to Zion by God in its fulfillment:
+The Messianic prophecy which foretold of Yeshua entering the gates of Jerusalem and riding on a donkey, termed by theologians as the "triumphal entry", depicts so clearly the promises to Zion by God in its fulfillment:
 
 > "Rejoice greatly, O daughter of Zion! Shout aloud, O daughter of Jerusalem! Behold, your King is coming to you; righteous and having salvation is He, humble and mounted on a donkey, on a colt, the foal of a donkey." (Zec 9:9)
 
@@ -82,7 +82,7 @@ Scriptural salvation had to do with physical deliverance from an enemy. This ide
 
 Daniel was looking and praying for the restoration of Israel. The LORD gave him much more than he ever asked for. He received numerous Messianic prophecies, some of which have yet to be fulfilled. At the end of the age, as we know it, Israel will be the center of God’s plan and we see that the people of Israel will be judged according to what is written in the "Book". John saw this same book and called it the "Book of Life." (Rev. 21:27)
 
-The final deliverance for believers is from eternal death and into enteral life with Him at the resurrection from the dead. This will be a physical resurrection and a physical deliverance – **this** is salvation. When Yeshua was physically resurrected, He returned in His physical body.  As believers, we are delivered from the final judgment - not based on how good we are but based on what Yeshua has done. Let’s now bring it all home.  What does **all of this** have to do with circumcision?
+The final deliverance for believers is from eternal death and into eternal life with Him at the resurrection from the dead. This will be a physical resurrection and a physical deliverance – **this** is salvation. When Yeshua was physically resurrected, He returned in His physical body.  As believers, we are delivered from the final judgment - not based on how good we are but based on what Yeshua has done. Let’s now bring it all home.  What does **all of this** have to do with circumcision?
 
 I am so glad you asked! If God’s salvation plan was and is about the national restoration of Israel, how does one, who is a Gentile, legally become a partaker in the promises and the Covenants that were made exclusively with Israel?
 
@@ -98,7 +98,7 @@ The issue of the Gentiles joining with Israel in order to receive the inheritanc
 
 Paul made four things clear:
 
-1. The Gentile’s original state was separate from Messiah,
+1. The Gentiles’ original state was separate from Messiah,
 2. They were alienated from the commonwealth of Israel,
 3. They were strangers to the Covenants of Promise, and
 4. They were without hope and without God.

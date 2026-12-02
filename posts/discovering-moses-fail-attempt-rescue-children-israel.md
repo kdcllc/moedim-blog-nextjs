@@ -1,6 +1,6 @@
 ---
 
-title: "Discovering Moses: Preparation of Moses thru the Failure"
+title: "Discovering Moses: Preparation of Moses through the Failure"
 date: 2016/5/9
 description: "As men of God, do we have the same kind of faith that rejects the fleeting pleasures of this world?"
 
@@ -15,7 +15,7 @@ coverImage: /images/moses-nile-river.jpg
 
 Monday evening was a great time of encouragement and challenge from God’s Word and Yeshua in each of us. Jim Hughes, from Peregrine Ministries [www.peregrineministries.org](http://www.peregrineministries.org) , facilitated our gathering and we are grateful for the leadership and encouragement he brought to the group.
 
-We began with some catching up and then with a word of prayer. Since we are covering the Exodus account thru the eyes of Stephen we zoomed out from the Exodus text to be reminded of the full narrative and context of our study. We mainly focused on the Exodus passage.
+We began with some catching up and then with a word of prayer. Since we are covering the Exodus account through the eyes of Stephen we zoomed out from the Exodus text to be reminded of the full narrative and context of our study. We mainly focused on the Exodus passage.
 
 Jim asked the question, "If we had a person in our meeting that had no Biblical background or knowledge, where would we go to start the study of Moses as we are now studying it?"
 
@@ -23,9 +23,9 @@ As we discussed - the story stretched further and further back with a solid begi
 
 ### 1\. We cannot deny God’s purposes for our lives. Moses realizes his calling.
 
-> _"When he (Moses) was forty years old, it came into his heart to visit his brothers, the children of Israel. (Acts 7:23)_ _One day, when Moses had grown up, he went out to his people and looked on their burdens, and he saw an Egyptian beating a Hebrew, one of his people. (Exodus 2:11)_
+> _When he [Moses] was forty years old, it came into his heart to visit his brothers, the children of Israel. (Acts 7:23)_ _One day, when Moses had grown up, he went out to his people and looked on their burdens, and he saw an Egyptian beating a Hebrew, one of his people. (Exodus 2:11)_
 
-From the above verses, we might ask ourselves the following question: “What does it mean Moses had grown up? Why did it take him forty years?” It looks strange that it took Moses almost forty years before he associated himself with his brothers. The original Hebrew for “had grown up” is H1431 גּדל gâda meaning to grow, become great or important. It is first mentioned in Genesis 12:2:
+From the above verses, we might ask ourselves the following question: “What does it mean Moses had grown up? Why did it take him forty years?” It looks strange that it took Moses almost forty years before he associated himself with his brothers. The original Hebrew for “had grown up” is H1431 גּדל gâdal meaning to grow, become great or important. It is first mentioned in Genesis 12:2:
 
 > _And I will make of you a great nation, and I will bless you and make your **name great**, so that you will be a blessing._
 
@@ -45,9 +45,9 @@ The wrong that Moses observed was a beating by an Egyptian. Did it deserve capit
 
 We know the Hebrews were oppressed and such beatings were occurring all the time. It is Moses who finally realized that and decided to act upon his power. Stephen’s narrative gives us the reason for his actions. “He supposed that his brothers would understand that God was giving them salvation by his hand”. This makes it obvious where Moses was coming from. He knew who he was and the miracles that kept him alive but his training was based on the world’s system and not upon God’s word.
 
-Similarly, we as the man can be secure in the role of our jobs yet struggle with not being able to manage our own households. Why is this? Moses commits murder and then tried to justify it in his mind. God said that:
+Similarly, we as men can be secure in the role of our jobs yet struggle with not being able to manage our own households. Why is this? Moses commits murder and then tried to justify it in his mind. God said that:
 
-> _"Whoever sheds the blood of man, by man shall his blood be shed, for God made man in his own image. (Genesis 9:6)_
+> _Whoever sheds the blood of man, by man shall his blood be shed, for God made man in his own image. (Genesis 9:6)_
 
 Moses knew better than killing the Egyptian. The murder was punishable by death, even in Egypt, as we will see later. In Genesis, God explains why it is wrong. It is wrong because we are image bearers of our Creator.  We too are not exempt from making excuses for our wrong actions. We can be very creative in our justification process to make ourselves OK with sin.
 
@@ -59,7 +59,7 @@ Can you relate? Are we swift to judge others and take actions against others tha
 
 > _When he went out the next day, behold, two Hebrews were struggling together. And he said to the man in the wrong, "Why do you strike your companion?" He answered, "Who made you a **prince** and a **judge** over us? Do you mean to kill me as you killed the Egyptian?" Then Moses was afraid, and thought, "Surely the thing is known."  (Exodus 2:13-14)_
 
-God is patient with us. He gives us a chance to deal with our sins. Moses could have been arrested the same day for his murder, yet God allowed Moses to go back to the crime scene the following day and be confronted by the very people he tried to deliver. The Israelites knew that he was part of the Egyptian system and the original word for Prince is H8269 שׂר sar  “prince”. The Russian language derives their word for ruler, or Zar, from this Hebrew word. It was first mentioned in Genesis 12:15 in conjunction with Pharaoh's household. Moses’ identity was Prince over the Egyptians. He also was a judge.  The Hebrew word H8199 שׁפט shâphaṭ' is first mentioned in Genesis 16:5 and means to execute judgment, to rule or govern. Moses wasn’t executing righteous judgment and his own people rejected him to be their prince and judge. Of course, later in the narrative, this will change once the Lord has worked on Moses’ heart and molds him into the man He created him to be.
+God is patient with us. He gives us a chance to deal with our sins. Moses could have been arrested the same day for his murder, yet God allowed Moses to go back to the crime scene the following day and be confronted by the very people he tried to deliver. The Israelites knew that he was part of the Egyptian system and the original word for Prince is H8269 שׂר sar  “prince”. It was first mentioned in Genesis 12:15 in conjunction with Pharaoh's household. Moses’ identity was Prince over the Egyptians. He also was a judge.  The Hebrew word H8199 שׁפט shâphaṭ' is first mentioned in Genesis 16:5 and means to execute judgment, to rule or govern. Moses wasn’t executing righteous judgment and his own people rejected him to be their prince and judge. Of course, later in the narrative, this will change once the Lord has worked on Moses’ heart and molds him into the man He created him to be.
 
 The Power of Egypt was turned against Moses rather than used to accomplish God’s purposes. He was Egyptian Prince yet his actions caused the loss of that position. Have you been in a situation where the wisdom of the world causes you to misapply or misuse your God given position?
 

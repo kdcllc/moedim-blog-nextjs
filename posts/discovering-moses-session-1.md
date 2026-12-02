@@ -19,6 +19,6 @@ I hope that we will continue to be committed to our gatherings and if for some r
 
 Yesterday, we covered Acts 7:1-29. We had many great questions! It is very important that we understand that we do not question the authority of the scriptures but rather question the text. What I mean is that we keep on asking questions regarding Who, What, When, Where, Why etc.
 
-One additional homework item we all agreed to do was to find the origin of the English word "beautiful/fair" found in Acts 7:20. The best way to understand the meaning of a word's meaning is to go back to where it was first mentioned. From there we need to understand the context of where it was first mentioned. That context will give the original meaning of the text.
+One additional homework item we all agreed to do was to find the origin of the English word "beautiful/fair" found in Acts 7:20. The best way to understand a word's meaning is to go back to where it was first mentioned. From there we need to understand the context of where it was first mentioned. That context will give the original meaning of the text.
 
 The goal of our homework is to pay attention to what is written in the text itself. Once we slow down and begin to pay attention, then God can start using His unchanging Word to transform our lives.
