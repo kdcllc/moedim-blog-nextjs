@@ -12,7 +12,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **MDX Support**: Write articles in Markdown with frontmatter metadata
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
-- **SEO Optimized**: Automatic sitemap and RSS feed generation
+- **SEO Optimized**: Automatic sitemap and RSS feed generation; post URLs in the sitemap carry the post's date as `<lastmod>`; `robots.txt` explicitly allows 16 AI crawlers; a generated `/llms.txt` indexes the site for AI tools; unknown URLs return a real 404; search-console verification tags and IndexNow submission are wired into the build and deploy (see [Search engines and AI crawlers](#search-engines-and-ai-crawlers))
 - **Search and sharing**: the home page, posts, series pages and the About, Feasts, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages and the home page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
 - **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
@@ -108,7 +108,7 @@ npm run dev
 
 # Build for production
 npm run build
-# Generates the RSS feed and search index, then the static site in ./out directory
+# Generates the RSS feed, /llms.txt and search index, then the static site in ./out directory
 
 # Serve production build locally
 npm start
@@ -159,7 +159,7 @@ npm run clean
 5. `node scripts/check-generated-feeds.js`
 6. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
 
-**Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build, copies `staticwebapp.config.json` into `out/`, and uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1`. The job uses the GitHub environment `production` (<https://moedim.dev>).
+**Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build (passing the search-console verification variables to the build, see below), copies `staticwebapp.config.json` into `out/`, uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1`, and then runs a last `Notify IndexNow` step. The job uses the GitHub environment `production` (<https://moedim.dev>).
 
 **Required secret**: `AZURE_STATIC_WEB_APPS_API_TOKEN`. Add it **before the first merge to `master`**, otherwise every Deploy run fails at the guard step. Get the token with:
 
@@ -169,7 +169,7 @@ az staticwebapp secrets list --name moedim-blog --resource-group moedim-blog-rg 
 
 Recommended: store it as an **environment secret** on the `production` environment and restrict that environment's deployment branches to `master` (Settings → Environments), because a repository secret is readable by workflows running on any branch. A repository secret (Settings → Secrets and variables → Actions) also works.
 
-**Generated files**: the build always regenerates `public/feed.xml` (before `next build`) and `public/sitemap*.xml` and `robots.txt` (`next-sitemap` in `postbuild`, then `scripts/copy-sitemap.js` copies them into `out/`), so the deployed site always gets fresh copies. The committed copies are kept because tests read them and the check below compares against them.
+**Generated files**: the build always regenerates `public/feed.xml` and `public/llms.txt` (both before `next build`; `public/llms.txt` is gitignored and not committed) and `public/sitemap*.xml` and `robots.txt` (`next-sitemap` in `postbuild`, then `scripts/copy-sitemap.js` copies them into `out/`), so the deployed site always gets fresh copies. The committed copies are kept because tests read them and the check below compares against them.
 
 **Generated feed check**: after `npm run build`, compare the regenerated `public/feed.xml` and `public/sitemap*.xml` post URLs with the committed versions (timestamps and ordering are ignored):
 
@@ -177,7 +177,21 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js` and `scripts/reader-polish.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js` and `scripts/reader-polish.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+
+### Search engines and AI crawlers
+
+- **`robots.txt`**: generated by `next-sitemap` from `next-sitemap.config.js`. It has a `User-agent: *` / `Allow: /` group plus an explicit `Allow: /` group for each of the 16 AI crawlers listed in `AI_CRAWLERS` in that file.
+- **Sitemap**: post URLs get the post's frontmatter date as `<lastmod>`; every other URL gets the build time.
+- **`/llms.txt`**: generated at build time by `scripts/gen-llms.js` (before `next build`), gitignored and not committed. Its sections are Posts, Series, Pages and Optional.
+- **Real 404s**: `staticwebapp.config.json` has no `navigationFallback`; `responseOverrides` maps 404 to `/404.html`, so unknown URLs return a 404 and not the home page.
+- **Search-console verification**: the verification meta tags render only when their build environment variable is set: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (rendered as `msvalidate.01`), `YANDEX_SITE_VERIFICATION` and `BAIDU_SITE_VERIFICATION`. The Deploy workflow passes them from GitHub repository **variables** (Settings → Secrets and variables → Actions → Variables; they are not secrets). `.env.example` lists them commented out.
+- **IndexNow**: the key file `public/71816331e9cc3f0057ea6f2d347b4f02.txt` is public by protocol design. `scripts/indexnow.js` submits every page URL listed in the `out/sitemap-*.xml` files (the `sitemap.xml` index is skipped; only URLs on the site's host, at most 10,000) in one POST to `api.indexnow.org`. The Deploy workflow's last step, `Notify IndexNow`, runs after a successful deploy with `continue-on-error: true`, so a failed submission only warns. Set `INDEXNOW_DRY_RUN=1` to log the payload without sending it.
+
+**Manual steps after the first deploy** (site owner):
+
+1. Google Search Console: verify the site (set `GOOGLE_SITE_VERIFICATION` as a repository variable and redeploy), then submit `https://moedim.dev/sitemap.xml`. Google does not use IndexNow.
+2. Bing Webmaster Tools: verify via `BING_SITE_VERIFICATION`, or import the site from Search Console. IndexNow covers Bing, Yandex and other participating engines.
 
 ### Manual Deployment Steps (fallback)
 
@@ -189,7 +203,7 @@ The steps below remain available if you need to deploy without GitHub Actions.
 npm run build
 ```
 
-This generates a static site in the `./out` directory with sitemap, RSS feed and search index.
+This generates a static site in the `./out` directory with sitemap, RSS feed, llms.txt and search index.
 
 **2. Deploy to Azure Static Web Apps:**
 
@@ -292,7 +306,7 @@ moedim-blog-nextjs/
 │   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
 │   ├── lib/scripture/scripture-index.mjs # Scripture index grouping by book and chapter
 │   ├── lib/glossary/       # Glossary terms and linking (glossary.mjs)
-│   ├── lib/seo/            # Page metadata and JSON-LD builders (seo.mjs)
+│   ├── lib/seo/            # Page metadata and JSON-LD builders (seo.mjs) and search-console verification tags (verification.mjs)
 │   ├── lib/words/          # Strong's number finding, curated word entries and the word index (words.mjs)
 │   ├── lib/toc/            # Heading slugs and table-of-contents entries (toc.mjs, constants.mjs)
 │   ├── photos/             # Photos page
@@ -305,6 +319,8 @@ moedim-blog-nextjs/
 │   ├── images/             # Images for posts, PWA icons, logo-mark.svg
 │   ├── fonts/              # Custom fonts
 │   ├── feed.xml            # RSS feed (generated)
+│   ├── llms.txt            # AI-crawler site index (generated, gitignored)
+│   ├── 71816331e9cc3f0057ea6f2d347b4f02.txt # IndexNow key file (public by design)
 │   ├── search-index.json   # Search index (generated, gitignored)
 │   └── sitemap.xml         # Sitemap (generated)
 ├── styles/
@@ -315,6 +331,9 @@ moedim-blog-nextjs/
     ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
     ├── check-generated-feeds.test.js # Tests for the feed check and gen-rss.js
     ├── gen-search-index.js         # Search index generation (runs as part of build, dev and debug)
+    ├── gen-llms.js                 # /llms.txt generation (runs as part of build)
+    ├── indexnow.js                 # IndexNow submission (the Deploy workflow's last step)
+    ├── search-indexing.test.js     # Tests for robots.txt, sitemap lastmod, llms.txt, verification tags, the 404 override and IndexNow
     ├── search.test.js              # Tests for the search engine and index
     ├── offline.test.js             # Tests for offline saving, the service worker and the /offline page
     ├── feasts.test.js              # Tests for the Hebrew-calendar module and the feast list
@@ -338,8 +357,8 @@ moedim-blog-nextjs/
 - `next.config.js`: Next.js configuration (static export) and Serwist PWA plugin
 - `tailwind.config.js`: Tailwind with dark mode class strategy; semantic color tokens and font families
 - `tsconfig.json`: TypeScript configuration
-- `next-sitemap.config.js`: Sitemap generation
-- `staticwebapp.config.json`: Azure SWA configuration
+- `next-sitemap.config.js`: Sitemap generation (post `<lastmod>` dates) and the `robots.txt` policy (AI crawler allow list)
+- `staticwebapp.config.json`: Azure SWA configuration (the `.ics` MIME type and the 404 override to `/404.html`)
 - `swa-cli.config.json`: SWA CLI settings
 - `.nvmrc`: Node version (`22`) used locally and by the CI/CD workflows
 - `.github/workflows/ci.yml`: Pull request checks

@@ -1,6 +1,6 @@
 # Build Fix Summary
 
-> **Update (2026-11-30):** `next-pwa` has since been replaced by Serwist (`@serwist/next` and `serwist`; service worker source in `app/sw.ts`, configured in `next.config.js`). `--webpack` is still required because Serwist's integration is a webpack plugin, so `npm run build` is now `node ./scripts/gen-rss.js && node ./scripts/gen-search-index.js && next build --webpack` (followed by the `postbuild` sitemap step). The rest of this document is the historical record of the original fix; where it mentions `next-pwa` or Workbox, it describes the original setup.
+> **Update (2026-11-30):** `next-pwa` has since been replaced by Serwist (`@serwist/next` and `serwist`; service worker source in `app/sw.ts`, configured in `next.config.js`). `--webpack` is still required because Serwist's integration is a webpack plugin, so `npm run build` is now `node ./scripts/gen-rss.js && node ./scripts/gen-llms.js && node ./scripts/gen-search-index.js && next build --webpack` (followed by the `postbuild` sitemap step). The rest of this document is the historical record of the original fix; where it mentions `next-pwa` or Workbox, it describes the original setup.
 
 ## Issue
 The initial build failed with Next.js 16 because `next-pwa` uses webpack configuration, but Next.js 16 defaults to Turbopack.

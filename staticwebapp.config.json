@@ -2,11 +2,9 @@
     "mimeTypes": {
         ".ics": "text/calendar"
     },
-    "navigationFallback": {
-        "rewrite": "index.html",
-        "exclude": [
-            "*.{png,jpg,gif,svg}",
-            "*.css"
-        ]
+    "responseOverrides": {
+        "404": {
+            "rewrite": "/404.html"
+        }
     }
 }
