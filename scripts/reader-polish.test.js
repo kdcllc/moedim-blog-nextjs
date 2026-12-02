@@ -241,7 +241,7 @@ describe('AnnotatedMarkdown Strong\'s links', () => {
     })
     test('a Scripture reference and a Strong\'s number side by side are both linked', () => {
       const html = render('Genesis 1:1 and H430 together')
-      assert.equal(count(html, /href="https:\/\/www\.biblegateway\.com/g), 1)
+      assert.equal(count(html, /href="https:\/\/bible\.moedim\.dev\//g), 1)
       assert.equal(count(html, /href="\/words\/h430"/g), 1)
     })
   })

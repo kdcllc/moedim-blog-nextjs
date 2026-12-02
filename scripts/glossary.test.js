@@ -194,15 +194,15 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
   })
   const render = (md) => renderToStaticMarkup(React.createElement(AnnotatedMarkdown, null, md))
   const count = (html, re) => (html.match(re) || []).length
-  const bgLinks = (html) => count(html, /href="https:\/\/www\.biblegateway\.com/g)
+  const bibleLinks = (html) => count(html, /href="https:\/\/bible\.moedim\.dev\//g)
 
   test('links only the first glossary occurrence and every Scripture reference with safe target/rel', () => {
     const html = render('Torah in Lev 23:5 and Torah again. See Acts 15.')
     assert.equal(count(html, /href="\/glossary#torah"/g), 1)
-    assert.equal(bgLinks(html), 2)
-    assert.match(html, /<a href="https:\/\/www\.biblegateway\.com\/passage\/\?search=Leviticus%2023%3A5&amp;version=TLV" target="_blank" rel="noopener noreferrer"/)
+    assert.equal(bibleLinks(html), 2)
+    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v5" target="_blank" rel="noopener noreferrer"/)
     assert.equal(count(html, /target="_blank" rel="noopener noreferrer"/g), 2)
-    assert.match(html, /title="Read Lev 23:5 \(TLV\) on Bible Gateway"/)
+    assert.match(html, /title="Read Lev 23:5 in the Moedim Bible"/)
     assert.match(html, /Torah<\/a> in /)
     assert.ok(html.includes('Torah again'), 'second occurrence stays plain text')
   })
@@ -220,7 +220,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
   })
   test('no annotation inside inline code, existing links or headings', () => {
     const html = render('`Lev 23:5` and `Torah` [Acts 15 Torah](https://x)\n\n## Torah Lev 23:5\n\nplain')
-    assert.equal(bgLinks(html), 0)
+    assert.equal(bibleLinks(html), 0)
     assert.equal(count(html, /\/glossary#/g), 0)
     assert.match(html, /<code>Lev 23:5<\/code>/)
     assert.match(html, /<a href="https:\/\/x">Acts 15 Torah<\/a>/)
@@ -235,7 +235,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
     for (const tag of ['a href="https://x"', 'h1', 'h3', 'h6', 'pre', 'code']) {
       const name = tag.split(' ')[0]
       const html = render(`<${tag}>Torah Lev 23:5</${name}>\n\nTorah after`)
-      assert.equal(bgLinks(html), 0, `${name}: scripture annotated inside raw html`)
+      assert.equal(bibleLinks(html), 0, `${name}: scripture annotated inside raw html`)
       assert.equal(count(html, /\/glossary#torah/g), 1, `${name}: glossary only in the text after`)
       assert.match(html, new RegExp(`${name}[^>]*>Torah Lev 23:5</${name}>`), name)
     }
@@ -246,7 +246,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
   })
   test('Scripture wins on overlap and the term keeps its glossary slot', () => {
     const html = render('Read Leviticus 23:5 then Passover.')
-    assert.equal(bgLinks(html), 1)
+    assert.equal(bibleLinks(html), 1)
     assert.equal(count(html, /href="\/glossary#pesach"/g), 1)
     assert.match(html, /Passover<\/a>\./)
     // A stub term that overlaps a Scripture span loses to it and does not consume the once-per-post slot.
@@ -256,7 +256,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
     }
     const Stubbed = load('app/components/AnnotatedMarkdown.tsx', stub).default
     const overlap = renderToStaticMarkup(React.createElement(Stubbed, null, 'Acts 15:1 here.\n\nThe book of Acts.'))
-    assert.match(overlap, /<a href="https:\/\/www\.biblegateway\.com[^>]*>Acts 15:1<\/a> here\./)
+    assert.match(overlap, /<a href="https:\/\/bible\.moedim\.dev\/[^>]*>Acts 15:1<\/a> here\./)
     assert.equal(count(overlap, /\/glossary#acts/g), 1)
     assert.match(overlap, /book of <a href="\/glossary#acts"[^>]*>Acts<\/a>\./)
   })
@@ -267,7 +267,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
     }
     const Stubbed = load('app/components/AnnotatedMarkdown.tsx', stub).default
     const html = renderToStaticMarkup(React.createElement(Stubbed, null, 'Acts 15:1 and the book of Acts.'))
-    assert.match(html, /<a href="https:\/\/www\.biblegateway\.com[^>]*>Acts 15:1<\/a> and the book of /)
+    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/[^>]*>Acts 15:1<\/a> and the book of /)
     assert.equal(count(html, /\/glossary#acts/g), 1)
     assert.match(html, /book of <a href="\/glossary#acts"[^>]*>Acts<\/a>\./)
   })
@@ -279,12 +279,12 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
 })
 
 describe('UpcomingFeasts reference line', () => {
-  test('renders the feast reference as a biblegateway link', () => {
+  test('renders the feast reference as a Moedim Bible link', () => {
     const mod = load('app/components/feasts/UpcomingFeasts.tsx', { GLOSSARY, findGlossaryTerms })
     const html = renderToStaticMarkup(
       React.createElement(mod.default, { initial: cal.upcomingFeasts(new Date(Date.UTC(2026, 0, 1)), 12), posts: {} }),
     )
-    assert.match(html, /<a href="https:\/\/www\.biblegateway\.com\/passage\/\?search=Leviticus%2023%3A5&amp;version=TLV" target="_blank" rel="noopener noreferrer"[^>]*>Leviticus 23:5<\/a>/)
-    assert.match(html, /Leviticus%2023%3A6-8/)
+    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v5" target="_blank" rel="noopener noreferrer" title="Read Leviticus 23:5 in the Moedim Bible"[^>]*>Leviticus 23:5<\/a>/)
+    assert.match(html, /href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v6"/)
   })
 })

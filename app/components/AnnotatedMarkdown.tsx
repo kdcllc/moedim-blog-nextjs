@@ -23,7 +23,7 @@ function annotate(text: string, seen: Set<string>): ReactNode[] | null {
         start: ref.start,
         end: ref.end,
         node: (key) => (
-            <a key={key} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} (TLV) on Bible Gateway`} className="underline underline-offset-2 hover:text-ink">
+            <a key={key} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} in the Moedim Bible`} className="underline underline-offset-2 hover:text-ink">
                 {ref.text}
             </a>
         ),

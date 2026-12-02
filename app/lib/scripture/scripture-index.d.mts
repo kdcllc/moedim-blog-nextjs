@@ -19,7 +19,7 @@ export interface IndexPostEntry {
 /** One chapter of a book and the posts that cite it (date ascending, ties by slug). */
 export interface IndexChapter {
   chapter: number;
-  /** Bible Gateway link for the chapter. */
+  /** Moedim Bible (bible.moedim.dev) link for the chapter. */
   url: string;
   posts: IndexPostEntry[];
 }

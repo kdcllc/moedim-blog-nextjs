@@ -116,17 +116,17 @@ const REF = new RegExp(
 
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
 
-function bibleGatewayUrl(passage) {
-  return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(passage)}&version=TLV`;
+const BIBLE_APP_URL = "https://bible.moedim.dev";
+
+const SLUG_OVERRIDES = { "Song of Songs": "Song-of-Solomon" };
+
+function bookSlug(bookName) {
+  return Object.hasOwn(SLUG_OVERRIDES, bookName) ? SLUG_OVERRIDES[bookName] : String(bookName).replaceAll(" ", "-");
 }
 
 export function scriptureUrl(bookName, chapter, verse, verseEnd) {
-  let passage = `${bookName} ${chapter}`;
-  if (verse !== undefined && verse !== null) {
-    passage += `:${verse}`;
-    if (verseEnd !== undefined && verseEnd !== null) passage += `-${verseEnd}`;
-  }
-  return bibleGatewayUrl(passage);
+  const url = `${BIBLE_APP_URL}/${bookSlug(bookName)}/${chapter}`;
+  return typeof verse === "number" ? `${url}#v${verse}` : url;
 }
 
 function trailingOk(text, end) {
@@ -179,8 +179,6 @@ export function findScriptureRefs(text) {
       continue;
     }
 
-    const passage =
-      chapterEnd !== undefined ? `${form.book.name} ${chapter}-${chapterEnd}` : null;
     refs.push({
       start: index,
       end,
@@ -190,7 +188,10 @@ export function findScriptureRefs(text) {
       ...(chapterEnd !== undefined ? { chapterEnd } : {}),
       ...(verse !== undefined ? { verse } : {}),
       ...(verseEnd !== undefined ? { verseEnd } : {}),
-      url: passage ? bibleGatewayUrl(passage) : scriptureUrl(form.book.name, chapter, verse, verseEnd),
+      url:
+        chapterEnd !== undefined
+          ? scriptureUrl(form.book.name, chapter)
+          : scriptureUrl(form.book.name, chapter, verse, verseEnd),
     });
     REF.lastIndex = end;
   }
