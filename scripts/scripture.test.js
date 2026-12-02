@@ -19,7 +19,7 @@ before(async () => {
 })
 
 const texts = (s) => findScriptureRefs(s).map((r) => r.text)
-const GW = 'https://www.biblegateway.com/passage/?search='
+const APP = 'https://bible.moedim.dev'
 
 describe('BOOKS', () => {
   test('has the 66 books in canonical order, frozen', () => {
@@ -52,13 +52,15 @@ describe('BOOKS', () => {
 })
 
 describe('scriptureUrl', () => {
-  test('encodes chapter, verse and range with version=TLV', () => {
-    assert.equal(scriptureUrl('Leviticus', 23, 5), `${GW}Leviticus%2023%3A5&version=TLV`)
-    assert.equal(scriptureUrl('1 Corinthians', 5, 7, 8), `${GW}1%20Corinthians%205%3A7-8&version=TLV`)
-    assert.equal(scriptureUrl('Acts', 15), `${GW}Acts%2015&version=TLV`)
+  test('builds chapter URLs with a #v verse anchor and ignores verseEnd', () => {
+    assert.equal(scriptureUrl('Leviticus', 23, 5), `${APP}/Leviticus/23#v5`)
+    assert.equal(scriptureUrl('1 Corinthians', 5, 7, 8), `${APP}/1-Corinthians/5#v7`)
+    assert.equal(scriptureUrl('Acts', 15), `${APP}/Acts/15`)
+    assert.equal(scriptureUrl('Song of Songs', 2, 4), `${APP}/Song-of-Solomon/2#v4`)
+    assert.ok(String(scriptureUrl(undefined, 1)).startsWith('https://bible.moedim.dev/'))
   })
   test('verseEnd without verse is ignored', () => {
-    assert.equal(scriptureUrl('Acts', 15, undefined, 9), `${GW}Acts%2015&version=TLV`)
+    assert.equal(scriptureUrl('Acts', 15, undefined, 9), `${APP}/Acts/15`)
   })
 })
 
@@ -69,8 +71,8 @@ describe('findScriptureRefs positives', () => {
       ['Leviticus 23:5', 'Leviticus', 23, 5],
       ['Acts 15', 'Acts', 15, undefined],
     ])
-    assert.equal(r[0].url, `${GW}Leviticus%2023%3A5&version=TLV`)
-    assert.equal(r[1].url, `${GW}Acts%2015&version=TLV`)
+    assert.equal(r[0].url, `${APP}/Leviticus/23#v5`)
+    assert.equal(r[1].url, `${APP}/Acts/15`)
   })
   test('abbreviations with and without the dot', () => {
     assert.deepEqual(texts('Lev 23:5, Jer. 31:31, Gen. 1:1'), ['Lev 23:5', 'Jer. 31:31', 'Gen. 1:1'])
@@ -82,8 +84,8 @@ describe('findScriptureRefs positives', () => {
   test('verse ranges with hyphen and en dash', () => {
     const r = findScriptureRefs('1 Cor 5:7–8 and Exodus 12:1-3')
     assert.deepEqual(r.map((x) => [x.verse, x.verseEnd]), [[7, 8], [1, 3]])
-    assert.ok(r[0].url.endsWith('1%20Corinthians%205%3A7-8&version=TLV'))
-    assert.ok(r[1].url.endsWith('Exodus%2012%3A1-3&version=TLV'))
+    assert.ok(r[0].url.endsWith('/1-Corinthians/5#v7'))
+    assert.ok(r[1].url.endsWith('/Exodus/12#v1'))
   })
   test('a range whose end is not past the start is dropped from the match', () => {
     assert.deepEqual(texts('Genesis 1:5-3 is odd'), ['Genesis 1:5'])
@@ -123,19 +125,19 @@ describe('findScriptureRefs positives', () => {
     const [r] = findScriptureRefs('Exodus 3:8b says')
     assert.equal(r.text, 'Exodus 3:8b')
     assert.equal(r.verse, 8)
-    assert.equal(r.url, `${GW}Exodus%203%3A8&version=TLV`)
+    assert.equal(r.url, `${APP}/Exodus/3#v8`)
   })
   test('A3: a space after the colon is allowed', () => {
     const [r] = findScriptureRefs('Genesis 30: 2')
     assert.equal(r.text, 'Genesis 30: 2')
     assert.equal(r.verse, 2)
-    assert.equal(r.url, `${GW}Genesis%2030%3A2&version=TLV`)
+    assert.equal(r.url, `${APP}/Genesis/30#v2`)
   })
-  test('A3: full-name chapter ranges link as one search', () => {
+  test('A3: full-name chapter ranges link to their first chapter', () => {
     const [r] = findScriptureRefs('Genesis 15-17 is long')
     assert.equal(r.text, 'Genesis 15-17')
     assert.equal(r.chapterEnd, 17)
-    assert.equal(r.url, `${GW}Genesis%2015-17&version=TLV`)
+    assert.equal(r.url, `${APP}/Genesis/15`)
   })
   test('A3: invalid chapter ranges fall back to the chapter', () => {
     assert.deepEqual(texts('Genesis 17-15'), ['Genesis 17'])
@@ -209,5 +211,62 @@ describe('findScriptureRefs over the real posts', () => {
       }
     }
     assert.ok(total >= 20, `expected >= 20 matches, got ${total}`)
+  })
+})
+
+describe('bible.moedim.dev links', () => {
+  const APP_SLUGS = [
+    'Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua', 'Judges', '1-Samuel', '2-Samuel',
+    '1-Kings', '2-Kings', 'Isaiah', 'Jeremiah', 'Ezekiel', 'Hosea', 'Joel', 'Amos', 'Obadiah', 'Jonah', 'Micah',
+    'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi', 'Psalms', 'Proverbs', 'Job',
+    'Song-of-Solomon', 'Ruth', 'Lamentations', 'Ecclesiastes', 'Esther', 'Daniel', 'Ezra', 'Nehemiah',
+    '1-Chronicles', '2-Chronicles', 'Matthew', 'Mark', 'Luke', 'John', 'Acts', 'Romans', '1-Corinthians',
+    '2-Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1-Thessalonians', '2-Thessalonians',
+    '1-Timothy', '2-Timothy', 'Titus', 'Philemon', 'Hebrews', 'James', '1-Peter', '2-Peter', '1-John', '2-John',
+    '3-John', 'Jude', 'Revelation',
+  ]
+  const urls = (s) => findScriptureRefs(s).map((r) => r.url)
+
+  test('the 66 BOOKS map exactly onto the 66 app slugs', () => {
+    assert.equal(APP_SLUGS.length, 66)
+    assert.equal(new Set(APP_SLUGS).size, 66)
+    const slugs = BOOKS.map((b) => new URL(scriptureUrl(b.name, 1)).pathname.split('/')[1])
+    assert.equal(new Set(slugs).size, 66)
+    assert.deepEqual([...new Set(slugs)].sort(), [...APP_SLUGS].sort())
+  })
+  test('every URL is on bible.moedim.dev with no query string', () => {
+    for (const b of BOOKS) {
+      for (const u of [scriptureUrl(b.name, 1), scriptureUrl(b.name, 2, 3), scriptureUrl(b.name, 2, 3, 5)]) {
+        assert.ok(u.startsWith('https://bible.moedim.dev/'), u)
+        assert.equal(new URL(u).search, '', u)
+        assert.ok(!u.includes('?'), u)
+      }
+    }
+  })
+  test('anchors: verse, verse range, chapter-only, verseEnd without verse', () => {
+    assert.equal(scriptureUrl('John', 3, 16), `${APP}/John/3#v16`)
+    assert.equal(scriptureUrl('John', 3, 16, 18), `${APP}/John/3#v16`)
+    assert.equal(scriptureUrl('John', 3), `${APP}/John/3`)
+    assert.equal(scriptureUrl('John', 3, undefined, 18), `${APP}/John/3`)
+    assert.deepEqual(urls('John 3:16-18'), [`${APP}/John/3#v16`])
+    assert.deepEqual(urls('John 3'), [`${APP}/John/3`])
+  })
+  test('finder resolves aliases and abbreviations to app URLs', () => {
+    assert.deepEqual(urls('Song of Songs 2:4'), [`${APP}/Song-of-Solomon/2#v4`])
+    assert.deepEqual(urls('Song of Solomon 2:4'), [`${APP}/Song-of-Solomon/2#v4`])
+    assert.deepEqual(urls('Ps 23:1'), [`${APP}/Psalms/23#v1`])
+    assert.deepEqual(urls('1 Cor 5:7–8'), [`${APP}/1-Corinthians/5#v7`])
+    assert.deepEqual(urls('Gen 1:1'), [`${APP}/Genesis/1#v1`])
+    assert.deepEqual(urls('Genesis 15-17'), [`${APP}/Genesis/15`])
+    assert.deepEqual(urls('Jn.19:19'), [`${APP}/John/19#v19`])
+  })
+  test('non-references still produce no links', () => {
+    assert.deepEqual(findScriptureRefs('Section 2 Xyz'), [])
+  })
+  test('slug overrides apply to own keys only (no Object.prototype members)', () => {
+    assert.equal(scriptureUrl('constructor', 1), `${APP}/constructor/1`)
+    assert.equal(scriptureUrl('toString', 2, 3), `${APP}/toString/2#v3`)
+    assert.equal(scriptureUrl('__proto__', 1), `${APP}/__proto__/1`)
+    assert.equal(scriptureUrl('Song of Songs', 1), `${APP}/Song-of-Solomon/1`)
   })
 })

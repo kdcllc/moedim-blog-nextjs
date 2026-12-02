@@ -37,7 +37,7 @@ function ReferenceLine({ reference }: { reference: string }) {
     for (const ref of findScriptureRefs(reference)) {
         if (ref.start > pos) parts.push(reference.slice(pos, ref.start));
         parts.push(
-            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} (TLV) on Bible Gateway`} className="text-accent underline underline-offset-2 hover:text-ink">
+            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} in the Moedim Bible`} className="text-accent underline underline-offset-2 hover:text-ink">
                 {ref.text}
             </a>
         );

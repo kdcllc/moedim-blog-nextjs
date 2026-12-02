@@ -51,11 +51,11 @@ describe('buildScriptureIndex (library)', () => {
     assert.deepEqual(idx.map((b) => b.id), ['genesis', 'psalms', 'john', '1-john'])
   })
 
-  test('chapters sorted ascending with Bible Gateway url', () => {
+  test('chapters sorted ascending with Moedim Bible url', () => {
     const idx = lib.buildScriptureIndex([post('a', '2024-01-01', 'Leviticus 25:1 and Leviticus 23:4')])
     const lev = find(idx, 'Leviticus')
     assert.deepEqual(lev.chapters.map((c) => c.chapter), [23, 25])
-    assert.equal(lev.chapters[0].url, 'https://www.biblegateway.com/passage/?search=Leviticus%2023&version=TLV')
+    assert.equal(lev.chapters[0].url, 'https://bible.moedim.dev/Leviticus/23')
   })
 
   test('a chapter range is listed under every chapter with the c–cEnd label', () => {
@@ -219,10 +219,14 @@ describe('/scripture page', () => {
       assert.equal((html.match(/<h2 /g) || []).length, books.length)
     })
 
-    test('chapter links go to Bible Gateway in a new tab with noopener noreferrer', () => {
+    test('chapter links go to the Moedim Bible in a new tab with noopener noreferrer', () => {
       const lev23 = chapterOf(books, 'Leviticus', 23)
       assert.ok(html.includes(`href="${amp(lev23.url)}" target="_blank" rel="noopener noreferrer"`))
-      for (const b of books) for (const c of b.chapters) assert.ok(html.includes(`href="${amp(c.url)}" target="_blank" rel="noopener noreferrer"`), `${b.book} ${c.chapter}`)
+      for (const b of books) for (const c of b.chapters) {
+        assert.ok(html.includes(`href="${amp(c.url)}" target="_blank" rel="noopener noreferrer"`), `${b.book} ${c.chapter}`)
+        assert.ok(c.url.startsWith('https://bible.moedim.dev/'), c.url)
+        assert.ok(!c.url.includes('#'), c.url)
+      }
     })
 
     test('post links point at /posts/<slug>', () => {

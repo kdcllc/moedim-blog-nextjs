@@ -1,6 +1,6 @@
 /** One book of the Bible. */
 export interface BibleBook {
-  /** Name as Bible Gateway accepts it, e.g. "1 Samuel". */
+  /** Canonical English name, e.g. "1 Samuel". */
   readonly name: string;
   /** Other full names that may stand with a chapter only, e.g. "Song of Solomon". */
   readonly aliases: readonly string[];
@@ -22,14 +22,14 @@ export interface ScriptureRef {
   chapterEnd?: number;
   verse?: number;
   verseEnd?: number;
-  /** Bible Gateway link (Tree of Life Version). */
+  /** Link to the passage in the Moedim Bible (bible.moedim.dev): chapter page, `#v{verse}` anchor when a verse is given. */
   url: string;
 }
 
 /** The 66 books in canonical order. */
 export const BOOKS: readonly BibleBook[];
 
-/** Bible Gateway (TLV) link for a passage. */
+/** Link to the passage in the Moedim Bible (bible.moedim.dev): chapter page, `#v{verse}` anchor when a verse is given. */
 export function scriptureUrl(book: string, chapter: number, verse?: number, verseEnd?: number): string;
 
 /** Ordered, non-overlapping references in `text`; a non-string yields `[]`. */
