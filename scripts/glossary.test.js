@@ -200,7 +200,7 @@ describe('AnnotatedMarkdown (server-rendered)', () => {
     const html = render('Torah in Lev 23:5 and Torah again. See Acts 15.')
     assert.equal(count(html, /href="\/glossary#torah"/g), 1)
     assert.equal(bibleLinks(html), 2)
-    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v5" target="_blank" rel="noopener noreferrer" title="Read Lev 23:5 in the Moedim Bible"/)
+    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\/5" target="_blank" rel="noopener noreferrer" title="Read Lev 23:5 in the Moedim Bible"/)
     assert.equal(count(html, /target="_blank" rel="noopener noreferrer"/g), 2)
     assert.match(html, /Torah<\/a> in /)
     assert.ok(html.includes('Torah again'), 'second occurrence stays plain text')
@@ -283,7 +283,7 @@ describe('UpcomingFeasts reference line', () => {
     const html = renderToStaticMarkup(
       React.createElement(mod.default, { initial: cal.upcomingFeasts(new Date(Date.UTC(2026, 0, 1)), 12), posts: {} }),
     )
-    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v5" target="_blank" rel="noopener noreferrer" title="Read Leviticus 23:5 in the Moedim Bible"[^>]*>Leviticus 23:5<\/a>/)
-    assert.match(html, /href="https:\/\/bible\.moedim\.dev\/Leviticus\/23#v6"/)
+    assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\/5" target="_blank" rel="noopener noreferrer" title="Read Leviticus 23:5 in the Moedim Bible"[^>]*>Leviticus 23:5<\/a>/)
+    assert.match(html, /href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\/6-8"/)
   })
 })

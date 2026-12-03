@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import Markdown, { RuleType } from "markdown-to-jsx";
-import { findScriptureRefs } from "../lib/scripture/scripture.mjs";
+import { findPassageRefs } from "../lib/scripture/scripture.mjs";
 import { GLOSSARY, findGlossaryTerms } from "../lib/glossary/glossary.mjs";
 import { findStrongsRefs, getWord, wordId } from "../lib/words/words.mjs";
 import { createSlugger, headingNodeText } from "../lib/toc/toc.mjs";
@@ -19,11 +19,11 @@ const LINK_CLASS = "text-accent underline underline-offset-2 hover:text-ink roun
 
 /** Splits plain text into Scripture, Strong's and first-occurrence glossary links; precedence is Scripture, Strong's, glossary. */
 function annotate(text: string, seen: Set<string>): ReactNode[] | null {
-    const spans: Span[] = findScriptureRefs(text).map((ref) => ({
+    const spans: Span[] = findPassageRefs(text).map((ref) => ({
         start: ref.start,
         end: ref.end,
         node: (key) => (
-            <a key={key} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} in the Moedim Bible`} className="underline underline-offset-2 hover:text-ink">
+            <a key={key} href={ref.url} target="_blank" rel="noopener noreferrer" title={ref.source === "apocrypha" ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Moedim Bible`} className="underline underline-offset-2 hover:text-ink">
                 {ref.text}
             </a>
         ),
