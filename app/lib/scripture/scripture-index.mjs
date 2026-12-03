@@ -1,6 +1,7 @@
 // Passage -> posts index behind the /scripture page. Types live in scripture-index.d.mts.
 // Pure: callers pass in the posts; no environment access.
 import { BOOKS, findScriptureRefs, scriptureUrl } from "./scripture.mjs";
+import { APOCRYPHA, apocryphaUrl, findApocryphaRefs } from "./apocrypha.mjs";
 
 const FENCE = /^ {0,3}(`{3,}(?=[^`\n]*$)|~{3,})[^\n]*\n(?:[\s\S]*?^ {0,3}\1[`~]*[ \t]*(?:\n|$)|[\s\S]*$)/gm;
 const INLINE_CODE = /(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])+?(?<!`)\1(?!`)/g;
@@ -41,9 +42,10 @@ function describe(ref) {
     return { label: `${c}–${ref.chapterEnd}`, key: [0, ref.chapterEnd, c] };
   }
   if (typeof ref.verse !== "number") return { label: `${c}`, key: [1, 0, 0] };
+  const list = typeof ref.verses === "string" && ref.verses.includes(",") ? ref.verses : null;
   const end = typeof ref.verseEnd === "number" && ref.verseEnd > ref.verse ? ref.verseEnd : null;
   return {
-    label: end === null ? `${c}:${ref.verse}` : `${c}:${ref.verse}–${end}`,
+    label: list !== null ? `${c}:${list.replaceAll("-", "–").replaceAll(",", ", ")}` : end === null ? `${c}:${ref.verse}` : `${c}:${ref.verse}–${end}`,
     key: [2, ref.verse, end === null ? 0 : end],
   };
 }
@@ -53,13 +55,13 @@ function compareKeys(a, b) {
   return 0;
 }
 
-export function buildScriptureIndex(posts) {
+function buildIndex(posts, findRefs, books, urlFor) {
   if (!Array.isArray(posts)) return [];
   // book -> chapter -> slug -> { post, labels: Map(label -> key) }
   const byBook = new Map();
   for (const post of posts) {
     if (typeof post !== "object" || post === null || typeof post.content !== "string" || !post.content) continue;
-    for (const ref of findScriptureRefs(citableText(post.content))) {
+    for (const ref of findRefs(citableText(post.content))) {
       const last = typeof ref.chapterEnd === "number" && ref.chapterEnd > ref.chapter ? ref.chapterEnd : ref.chapter;
       const { label, key } = describe(ref);
       if (!byBook.has(ref.book)) byBook.set(ref.book, new Map());
@@ -73,7 +75,7 @@ export function buildScriptureIndex(posts) {
     }
   }
   const result = [];
-  for (const { name } of BOOKS) {
+  for (const { name } of books) {
     const chapters = byBook.get(name);
     if (!chapters) continue;
     result.push({
@@ -83,7 +85,7 @@ export function buildScriptureIndex(posts) {
         .sort((a, b) => a - b)
         .map((chapter) => ({
           chapter,
-          url: scriptureUrl(name, chapter),
+          url: urlFor(name, chapter),
           posts: [...chapters.get(chapter).values()]
             .sort((a, b) => comparePosts(a.post, b.post))
             .map(({ post, labels }) => ({
@@ -99,4 +101,13 @@ export function buildScriptureIndex(posts) {
     });
   }
   return result;
+}
+
+export function buildScriptureIndex(posts) {
+  return buildIndex(posts, findScriptureRefs, BOOKS, scriptureUrl);
+}
+
+// Same shape as buildScriptureIndex, for the Apocrypha books (Bible Gateway chapter links).
+export function buildApocryphaIndex(posts) {
+  return buildIndex(posts, findApocryphaRefs, APOCRYPHA, apocryphaUrl);
 }

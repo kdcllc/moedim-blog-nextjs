@@ -1,5 +1,7 @@
 // Scripture reference finder shared by the reader tools and their tests. Types live in scripture.d.mts.
-// No imports and no environment access: callers pass in plain text.
+// No environment access: callers pass in plain text. The only import is the pure ./apocrypha.mjs.
+
+import { findApocryphaRefs } from "./apocrypha.mjs";
 
 function book(name, chapters, aliases, abbrevs) {
   return Object.freeze({
@@ -126,9 +128,55 @@ function bookSlug(bookName) {
     : String(bookName).replaceAll(" ", "-");
 }
 
+const VERSE_SPEC = /^\d+(-\d+)?(,\d+(-\d+)?)*$/;
+
+// A verse spec is usable only when strictly ascending with no zeros: ends exceed starts, each item starts after the previous item ends.
+function ascendingSpec(spec) {
+  let prev = 0;
+  for (const item of spec.split(",")) {
+    const [a, b] = item.split("-").map(Number);
+    if (a < 1 || a <= prev || (b !== undefined && b <= a)) return false;
+    prev = b === undefined ? a : b;
+  }
+  return true;
+}
+
+// Canonical bible-refs path form: /<Book-Slug>/<chapter>[/<verses>], never a "#" anchor. `verse` is a number or a
+// verse spec string ("28,31-39"); anything else yields the chapter URL.
 export function scriptureUrl(bookName, chapter, verse, verseEnd) {
   const url = `${BIBLE_APP_URL}/${bookSlug(bookName)}/${chapter}`;
-  return typeof verse === "number" ? `${url}#v${verse}` : url;
+  if (typeof verse === "number") {
+    if (!Number.isInteger(verse) || verse < 1) return url;
+    return Number.isInteger(verseEnd) && verseEnd > verse ? `${url}/${verse}-${verseEnd}` : `${url}/${verse}`;
+  }
+  if (typeof verse === "string" && VERSE_SPEC.test(verse) && ascendingSpec(verse)) return `${url}/${verse}`;
+  return url;
+}
+
+const LIST_ITEM = /,[ \u00a0]?(\d+)([a-c])?(?:[-\u2013](\d+)([a-c])?)?/uy;
+
+// Same-chapter verse list continuation after the first verse/range. Returns { end, items } (items are spec strings).
+function readVerseList(text, end, lastNumber) {
+  const items = [];
+  let position = end;
+  let last = lastNumber;
+  for (;;) {
+    LIST_ITEM.lastIndex = position;
+    const match = LIST_ITEM.exec(text);
+    if (!match) break;
+    const first = Number(match[1]);
+    const second = match[3] === undefined ? undefined : Number(match[3]);
+    if (!(first > last)) break;
+    if (second !== undefined && !(second > first)) break;
+    const itemEnd = position + match[0].length;
+    if (!trailingOk(text, itemEnd)) break;
+    const after = text.slice(itemEnd).match(/^[ \t\r\n\u00a0]*(\S)?/u)[1];
+    if (after !== undefined && /\p{L}/u.test(after)) break;
+    items.push(second === undefined ? String(first) : `${first}-${second}`);
+    last = second ?? first;
+    position = itemEnd;
+  }
+  return { end: position, items };
 }
 
 function trailingOk(text, end) {
@@ -181,6 +229,13 @@ export function findScriptureRefs(text) {
       continue;
     }
 
+    let verses;
+    if (verse !== undefined) {
+      const list = chapterEnd === undefined ? readVerseList(text, end, verseEnd ?? verse) : { end, items: [] };
+      end = list.end;
+      verses = [verseEnd !== undefined ? `${verse}-${verseEnd}` : String(verse), ...list.items].join(",");
+    }
+
     refs.push({
       start: index,
       end,
@@ -190,12 +245,35 @@ export function findScriptureRefs(text) {
       ...(chapterEnd !== undefined ? { chapterEnd } : {}),
       ...(verse !== undefined ? { verse } : {}),
       ...(verseEnd !== undefined ? { verseEnd } : {}),
-      url:
-        chapterEnd !== undefined
-          ? scriptureUrl(form.book.name, chapter)
-          : scriptureUrl(form.book.name, chapter, verse, verseEnd),
+      ...(verses !== undefined ? { verses } : {}),
+      url: chapterEnd !== undefined ? scriptureUrl(form.book.name, chapter) : scriptureUrl(form.book.name, chapter, verses),
     });
     REF.lastIndex = end;
   }
   return refs;
+}
+
+// Canonical and Apocrypha references merged into one ordered, non-overlapping list tagged with `source`.
+// On overlap the longer span wins; ties go to the canonical ("bible") reference.
+export function findPassageRefs(text) {
+  if (typeof text !== "string") return [];
+  // Sorted by start ascending, then end descending: a ref can only overlap the LAST kept ref (every earlier kept
+  // ref ends at or before the last one's start), so the single-element comparison in the merge loop is sufficient.
+  const all = [
+    ...findScriptureRefs(text).map((ref) => ({ ...ref, source: "bible" })),
+    ...findApocryphaRefs(text),
+  ].sort((a, b) => a.start - b.start || b.end - a.end);
+  const merged = [];
+  for (const ref of all) {
+    const last = merged[merged.length - 1];
+    if (!last || ref.start >= last.end) {
+      merged.push(ref);
+      continue;
+    }
+    const lengthDiff = ref.end - ref.start - (last.end - last.start);
+    if (lengthDiff > 0 || (lengthDiff === 0 && ref.source === "bible" && last.source !== "bible")) {
+      merged[merged.length - 1] = ref;
+    }
+  }
+  return merged;
 }

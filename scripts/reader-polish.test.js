@@ -204,7 +204,7 @@ describe('AnnotatedMarkdown Strong\'s links', () => {
     const overlapping = (text, mk) => (text.includes('H430') ? [mk(text.indexOf('H430'))] : [])
     test('Scripture wins when its span overlaps a Strong\'s number', () => {
       const stubScripture = {
-        findScriptureRefs: (t) => overlapping(t, (i) => ({ start: i, end: i + 4, text: 'H430', url: 'https://bible.test/x' })),
+        findPassageRefs: (t) => overlapping(t, (i) => ({ start: i, end: i + 4, text: 'H430', url: 'https://bible.test/x', source: 'bible' })),
       }
       const html = renderToStaticMarkup(h(load('app/components/AnnotatedMarkdown.tsx', { scripture: stubScripture }).default, null, 'See H430 now'))
       assert.match(html, /<a href="https:\/\/bible\.test\/x" target="_blank" rel="noopener noreferrer"[^>]*>H430<\/a>/)

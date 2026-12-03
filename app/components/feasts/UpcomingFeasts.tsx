@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { FEASTS, startEvening, upcomingFeasts } from "../../lib/feasts/calendar.mjs";
 import type { UpcomingFeast } from "../../lib/feasts/calendar.mjs";
-import { findScriptureRefs } from "../../lib/scripture/scripture.mjs";
+import { findPassageRefs } from "../../lib/scripture/scripture.mjs";
 
 export interface FeastPost {
     slug: string;
@@ -34,10 +34,10 @@ export function relativeLabel(item: UpcomingFeast, evening: "of" | "before"): st
 function ReferenceLine({ reference }: { reference: string }) {
     const parts: ReactNode[] = [];
     let pos = 0;
-    for (const ref of findScriptureRefs(reference)) {
+    for (const ref of findPassageRefs(reference)) {
         if (ref.start > pos) parts.push(reference.slice(pos, ref.start));
         parts.push(
-            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={`Read ${ref.text} in the Moedim Bible`} className="text-accent underline underline-offset-2 hover:text-ink">
+            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={ref.source === "apocrypha" ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Moedim Bible`} className="text-accent underline underline-offset-2 hover:text-ink">
                 {ref.text}
             </a>
         );

@@ -216,7 +216,7 @@ describe('/scripture page', () => {
 
     test('each book h2 id appears exactly once', () => {
       for (const b of books) assert.equal((html.match(new RegExp(`<h2 id="${b.id}"`, 'g')) || []).length, 1, b.id)
-      assert.equal((html.match(/<h2 /g) || []).length, books.length)
+      assert.equal((html.match(/<h2 /g) || []).length, books.length + (inRoot(() => lib.buildApocryphaIndex(realPosts())).length > 0 ? 1 : 0))
     })
 
     test('chapter links go to the Moedim Bible in a new tab with noopener noreferrer', () => {
@@ -235,6 +235,34 @@ describe('/scripture page', () => {
 
     test('metadata title is Scripture index', () => {
       assert.equal(render(svc).mod.metadata.title, 'Scripture index')
+    })
+  })
+
+  describe('Apocrypha section', () => {
+    const svcOf = (posts) => ({ getPostMetadata: () => posts.map(({ slug, title, date }) => ({ slug, title, date })), getPostContent: (slug) => ({ content: posts.find((p) => p.slug === slug).content }) })
+    const MACC = 'https://www.biblegateway.com/passage/?search=1%20Maccabees%204&version=NRSVUE'
+
+    test('real posts: Apocrypha section after the last canonical h2, with nav item and new-tab h4 link', () => {
+      svc = svc || loadPostsService()
+      const { html } = render(svc)
+      assert.ok(html.includes('id="apocrypha"'))
+      assert.ok(html.includes('href="#apocrypha"'))
+      assert.ok(html.includes('Not part of the Hebrew Bible. Chapter links open Bible Gateway (NRSVue).'))
+      assert.ok(html.includes(`<a href="${amp(MACC)}" target="_blank" rel="noopener noreferrer"`))
+      assert.ok(/<h4 [^>]*><a href="https:\/\/www\.biblegateway\.com[^"]*1%20Maccabees%204/.test(html))
+      assert.ok(html.indexOf('<h2 id="apocrypha"') > Math.max(...[...html.matchAll(/<h2 id="(?!apocrypha")/g)].map((m) => m.index)))
+    })
+
+    test('no Apocrypha refs: no apocrypha id or nav item', () => {
+      const { html } = render(svcOf([post('a', '2024-01-01', 'Ruth 1:1')]))
+      assert.ok(html.includes('id="ruth"'))
+      assert.ok(!html.includes('apocrypha'))
+    })
+
+    test('only Apocrypha refs: no empty state', () => {
+      const { html } = render(svcOf([post('a', '2024-01-01', '1 Maccabees 4:36')]))
+      assert.ok(html.includes('id="apocrypha"'))
+      assert.ok(!html.includes('No Scripture references yet.'))
     })
   })
 
