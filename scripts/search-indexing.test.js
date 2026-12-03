@@ -201,6 +201,7 @@ describe('llms.txt', () => {
       '- [Glossary](https://moedim.dev/glossary): Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.',
       '- [Search](https://moedim.dev/search): Search every Moedim.dev post, tag and page.',
       '- [About](https://moedim.dev/about): About Moedim.dev and its author.',
+      '- [Contact](https://moedim.dev/contact): Write to the author with questions, prayer requests or speaking invitations, and get new articles by email.',
     ])
     const optional = text.split('## Optional\n')[1].trim().split('\n')
     assert.deepEqual(optional, [

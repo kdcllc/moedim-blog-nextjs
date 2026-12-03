@@ -8,6 +8,7 @@ import { appsForPost } from "../../lib/apps/apps.mjs";
 import PostLicense from "../../components/PostLicense";
 import PostMeta from "../../components/PostMeta";
 import PostNav from "../../components/PostNav";
+import ContactPrompt from "../../components/ContactPrompt";
 import RelatedPosts from "../../components/RelatedPosts";
 import { relatedPosts } from "../../lib/related/related.mjs";
 import SeriesBox from "../../components/SeriesBox";
@@ -137,6 +138,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <PostLicense />
                 <RelatedPosts posts={related} />
                 <PostNav prev={navPrev} next={navNext} prevLabel={prevLabel} nextLabel={nextLabel} />
+                <ContactPrompt />
             </div>
         </article>
     )

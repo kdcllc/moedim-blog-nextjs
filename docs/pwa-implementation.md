@@ -17,6 +17,7 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
 - Service worker disabled in development mode
 - The caching rules live in `app/sw.ts`, not `next.config.js`
 - Comprehensive caching strategies implemented:
+  - **API calls**: Network-only, listed first (never cached or answered from cache): same-origin `/api/` requests, including the `/api/confirm` and `/api/unsubscribe` link navigations used by the contact and newsletter feature (see [Contact and newsletter](contact-and-newsletter.md))
   - **Google Fonts**: Cache-first (1 year)
   - **Local Fonts**: Stale-while-revalidate (7 days)
   - **Images**: Stale-while-revalidate (24 hours, max 64 entries)
@@ -156,7 +157,8 @@ When you deploy this to production:
 - `app/components/Head.tsx` - Added PWA meta tags
 - `app/layout.tsx` - Mounts `OfflineSaver` and `UpdateNotice`
 - `app/components/PostLicense.tsx` - Licence badge is a text badge ("CC BY-NC-ND 4.0"), not an external image, so it renders offline
-- `next-sitemap.config.js` - Excludes `/offline` from the sitemap
+- `app/sw.ts` - NetworkOnly rule for same-origin `/api/` placed first in the caching rules
+- `next-sitemap.config.js` - Excludes `/offline` and the six `/contact/<status>` pages from the sitemap
 - `README.md` - Added PWA documentation
 
 ## Files Created

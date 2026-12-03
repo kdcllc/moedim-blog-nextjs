@@ -21,6 +21,7 @@ export default function Footer() {
                 <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
                     <a className={linkClass} href="/feed.xml">RSS</a>
                     <Link className={linkClass} href="/about">About</Link>
+                    <Link className={linkClass} href="/contact">Contact</Link>
                     <Link className={linkClass} href="/search">Search</Link>
                     <Link className={linkClass} href="/glossary">Glossary</Link>
                     <Link className={linkClass} href="/words">Word studies</Link>

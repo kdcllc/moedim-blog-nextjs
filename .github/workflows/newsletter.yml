@@ -1,0 +1,70 @@
+name: Newsletter
+
+on:
+  workflow_run:
+    workflows: [Deploy]
+    types: [completed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The only place newsletter mail is sent: one sender at a time, never cancelled.
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    name: Send new-post emails
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    if: github.ref == 'refs/heads/master' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Check newsletter secrets
+        id: guard
+        env:
+          ACS_CONNECTION_STRING: ${{ secrets.ACS_CONNECTION_STRING }}
+          STORAGE_CONNECTION_STRING: ${{ secrets.STORAGE_CONNECTION_STRING }}
+          UNSUB_SECRET_KEY: ${{ secrets.UNSUB_SECRET_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+        run: |
+          missing=""
+          for name in ACS_CONNECTION_STRING STORAGE_CONNECTION_STRING UNSUB_SECRET_KEY MAIL_FROM; do
+            if [ -z "${!name}" ]; then
+              missing="${missing:+$missing, }$name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::Newsletter skipped: not configured yet (missing: $missing). See docs/contact-and-newsletter.md."
+            echo "ready=false" >> "${GITHUB_OUTPUT:-/dev/null}"
+          else
+            echo "ready=true" >> "${GITHUB_OUTPUT:-/dev/null}"
+          fi
+
+      - name: Install API dependencies
+        if: steps.guard.outputs.ready == 'true'
+        run: npm ci --prefix api --no-audit --no-fund
+
+      - name: Send newsletter
+        if: steps.guard.outputs.ready == 'true'
+        env:
+          ACS_CONNECTION_STRING: ${{ secrets.ACS_CONNECTION_STRING }}
+          STORAGE_CONNECTION_STRING: ${{ secrets.STORAGE_CONNECTION_STRING }}
+          UNSUB_SECRET_KEY: ${{ secrets.UNSUB_SECRET_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          SITE_URL: https://moedim.dev
+        run: node api/scripts/notify-subscribers.mjs

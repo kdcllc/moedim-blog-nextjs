@@ -8,6 +8,7 @@ This blog is configured as a Progressive Web App (PWA) that works offline.
 - **Offline Viewing**: Once visited, pages can be viewed without an internet connection; after a visit, every post is also saved in the background
 - **Installable**: Can be installed on mobile devices and desktop as a standalone app
 - **Caching Strategy**:
+  - Network-only for same-origin `/api/` requests (the contact and subscribe forms; never cached)
   - Network-first for HTML pages (ensures fresh content when online)
   - Stale-while-revalidate for images, fonts, CSS, and JS
   - Cache-first for Google Fonts
@@ -66,6 +67,7 @@ The service worker will automatically:
 - Keep cached images, JS, CSS and data files for 24 hours (fonts 7 days)
 - Google Fonts are cached for 1 year
 - Keep up to 128 pages for 30 days from their last use (network-first, 10 s timeout); posts saved in the background are written directly and are not tracked for expiry until visited
+- Same-origin `/api/` requests are network-only and come first in the rule list in `app/sw.ts`, so they are never cached or answered from cache; this covers the `/api/confirm` and `/api/unsubscribe` link navigations. The contact and subscribe form calls (`POST /api/contact`, `/api/subscribe`) are not handled by the service worker at all (its rules match GET only), so they also always go to the network. See [Contact and newsletter](contact-and-newsletter.md) for the API
 - Other same-origin requests, prefetch (`_rsc`) requests and cross-origin requests are network-first and cached for 24 hours
 
 Page behavior:
@@ -85,6 +87,7 @@ Page behavior:
 - After a deploy, a page that was already open under the old service worker shows a notice, "A new version of this site is available.", with Reload and Dismiss buttons (bottom-left; not shown on a first visit)
 - Caches left by the old next-pwa/Workbox service worker are deleted when the new one activates
 - Offline fallback: when `/offline` has been cached (warmed at install, best-effort), a same-origin page that is neither online nor cached shows `/offline` ("You're offline"), keeping the requested URL; if `/offline` is not cached, the browser's own error is shown. It has a "Try again" button (reloads the requested URL), Home and Search links (search works offline), and a list of posts saved on this device. `/offline` is noindex and excluded from the sitemap
+- Contact and subscribe forms need the network: the `/contact` page and its status pages are cached like any visited page, but offline a submission fails and the form shows "You are offline — connect to the internet and try again." (when the browser reports offline) or "Could not send — check your connection or try again later" (contact) / "Could not subscribe — check your connection or try again later" (subscribe) otherwise
 - On hosts that redirect `/search` to `/search/`, pages cached on navigation (`cacheOnNavigation` in `next.config.js`) may be stored under the redirected URL rather than the single `/search` key set in `app/sw.ts`
 
 ## Testing Offline
