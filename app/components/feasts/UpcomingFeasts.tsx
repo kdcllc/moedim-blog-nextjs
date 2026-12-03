@@ -47,7 +47,9 @@ function ReferenceLine({ reference }: { reference: string }) {
     return <p className="text-sm font-medium text-ink-muted">{parts}</p>;
 }
 
-function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNext: boolean; mounted: boolean; posts: Record<string, FeastPost> }) {
+type FeastApps = Record<string, { name: string; url: string }[]>;
+
+function FeastItem({ item, isNext, mounted, posts, apps }: { item: UpcomingFeast; isNext: boolean; mounted: boolean; posts: Record<string, FeastPost>; apps: FeastApps }) {
     const feast = FEASTS_BY_ID.get(item.id);
     if (!feast) return null;
     const multiDay = item.end.getTime() !== item.start.getTime();
@@ -55,6 +57,7 @@ function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNe
     const evening = startEvening(item.id, item.start);
     const eveningLabel = feast.evening === "of" ? "Seder at sundown on" : "Begins at sundown on";
     const linked = feast.postSlugs.map((slug) => posts[slug]).filter((post): post is FeastPost => Boolean(post));
+    const feastApps = apps[item.id] ?? [];
 
     return (
         <li className="card flex flex-col gap-2 p-4 sm:p-5">
@@ -81,7 +84,7 @@ function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNe
             </p>
             <ReferenceLine reference={feast.reference} />
             <p className="text-base text-ink-muted">{feast.summary}</p>
-            {linked.length > 0 && (
+            {(linked.length > 0 || feastApps.length > 0) && (
                 <ul className="flex flex-col gap-1">
                     {linked.map((post) => (
                         <li key={post.slug}>
@@ -93,13 +96,25 @@ function FeastItem({ item, isNext, mounted, posts }: { item: UpcomingFeast; isNe
                             </Link>
                         </li>
                     ))}
+                    {feastApps.map((app) => (
+                        <li key={app.url}>
+                            <a
+                                href={app.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-11 items-center rounded-md text-accent underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                            >
+                                Open {app.name}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             )}
         </li>
     );
 }
 
-export default function UpcomingFeasts({ initial, posts }: { initial: UpcomingFeast[]; posts: Record<string, FeastPost> }) {
+export default function UpcomingFeasts({ initial, posts, apps = {} }: { initial: UpcomingFeast[]; posts: Record<string, FeastPost>; apps?: Record<string, { name: string; url: string }[]> }) {
     const [items, setItems] = useState<UpcomingFeast[]>(initial);
     const [mounted, setMounted] = useState(false);
 
@@ -121,6 +136,7 @@ export default function UpcomingFeasts({ initial, posts }: { initial: UpcomingFe
                     isNext={index === 0}
                     mounted={mounted}
                     posts={posts}
+                    apps={apps}
                 />
             ))}
         </ol>

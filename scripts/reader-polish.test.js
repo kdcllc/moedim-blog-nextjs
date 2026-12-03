@@ -29,6 +29,7 @@ let words
 let toc
 let constants
 let series
+let apps
 before(async () => {
   glossary = await imp('app/lib/glossary/glossary.mjs')
   scripture = await imp('app/lib/scripture/scripture.mjs')
@@ -37,6 +38,7 @@ before(async () => {
   toc = await imp('app/lib/toc/toc.mjs')
   constants = await imp('app/lib/toc/constants.mjs')
   series = await imp('app/lib/series/series.mjs')
+  apps = await imp('app/lib/apps/apps.mjs')
 })
 
 const Link = ({ href, children, className, title }) => React.createElement('a', { href, className, title }, children)
@@ -56,6 +58,7 @@ function load(rel, extra = {}) {
     if (id.endsWith('lib/toc/toc.mjs')) return toc
     if (id.endsWith('lib/toc/constants.mjs')) return constants
     if (id.endsWith('lib/series/series.mjs')) return series
+    if (id.endsWith('lib/apps/apps.mjs')) return apps
     if (id.endsWith('components/PageHero')) return { __esModule: true, default: load('app/components/PageHero.tsx').default }
     if (id.endsWith('components/formatDate')) return load('app/components/formatDate.ts')
     if (extra[id]) return extra[id]

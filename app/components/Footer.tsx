@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPANION_APPS } from "../lib/apps/apps.mjs";
 
 const appVersion = process.env.NEXT_PUBLIC_APP_VERSION;
 const commitSha = process.env.NEXT_PUBLIC_COMMIT_SHA;
@@ -24,6 +25,9 @@ export default function Footer() {
                     <Link className={linkClass} href="/glossary">Glossary</Link>
                     <Link className={linkClass} href="/words">Word studies</Link>
                     <Link className={linkClass} href="/scripture">Scripture index</Link>
+                    {COMPANION_APPS.map((app) => (
+                        <a key={app.id} className={linkClass} href={app.url} target="_blank" rel="noopener noreferrer">{app.name}</a>
+                    ))}
                     <a className={linkClass} href="https://kingdavidconsulting.com" target="_blank" rel="noopener noreferrer">
                         King David Consulting LLC
                     </a>

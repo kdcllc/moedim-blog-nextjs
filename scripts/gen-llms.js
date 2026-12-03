@@ -1,5 +1,5 @@
 // Build-time /llms.txt generator (llmstxt.org shape): writes public/llms.txt, a Markdown index of the site.
-// Depends only on Node built-ins and gray-matter. The file is generated and gitignored.
+// Depends only on Node built-ins, gray-matter, and the shared modules app/lib/series/series.mjs and app/lib/apps/apps.mjs. The file is generated and gitignored.
 const fs = require('fs')
 const path = require('path')
 const { pathToFileURL } = require('url')
@@ -41,6 +41,8 @@ async function buildLlmsTxt(root, siteUrl) {
     entries.map((e) => ({ slug: e.slug, title: e.data.title, series: e.data.series, date: e.date }))
   )
 
+  const { COMPANION_APPS } = await import(pathToFileURL(path.join(__dirname, '..', 'app', 'lib', 'apps', 'apps.mjs')).href)
+
   const lines = [
     '# Moedim.dev - Appointed Times',
     '',
@@ -64,10 +66,17 @@ async function buildLlmsTxt(root, siteUrl) {
     '## Pages',
     '',
     `- [Feast Calendar](${base}/feasts): The upcoming biblical feasts and festivals with their dates, each linked to the posts about it.`,
+    `- [Apps](${base}/apps): Companion apps on other moedim.dev subdomains: the Moedim Bible and The Story of Hanukkah.`,
     `- [Scripture index](${base}/scripture): Every Bible passage cited in the posts, by book and chapter, with links to the posts that cite it.`,
     `- [Glossary](${base}/glossary): Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.`,
     `- [Search](${base}/search): Search every Moedim.dev post, tag and page.`,
-    `- [About](${base}/about): About Moedim.dev and its author.`,
+    `- [About](${base}/about): About Moedim.dev and its author.`
+  )
+  if (COMPANION_APPS.length) {
+    lines.push('', '## Related sites', '')
+    for (const a of COMPANION_APPS) lines.push(`- [${oneLine(a.name)}](${a.url.replace(/\/+$/, '')}): ${oneLine(a.description)}`)
+  }
+  lines.push(
     '',
     '## Optional',
     '',

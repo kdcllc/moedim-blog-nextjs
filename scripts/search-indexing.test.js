@@ -156,9 +156,9 @@ describe('llms.txt', () => {
     text = await buildLlmsTxt(ROOT, SITE)
   })
 
-  test('sections appear in order: Posts, Series, Pages, Optional', () => {
+  test('sections appear in order: Posts, Series, Pages, Related sites, Optional', () => {
     const heads = text.split('\n').filter((l) => l.startsWith('## '))
-    assert.deepEqual(heads, ['## Posts', '## Series', '## Pages', '## Optional'])
+    assert.deepEqual(heads, ['## Posts', '## Series', '## Pages', '## Related sites', '## Optional'])
     assert.ok(text.startsWith('# Moedim.dev - Appointed Times\n\n> '))
   })
 
@@ -196,6 +196,7 @@ describe('llms.txt', () => {
     const pages = text.split('## Pages\n')[1].split('\n## ')[0].trim().split('\n')
     assert.deepEqual(pages, [
       '- [Feast Calendar](https://moedim.dev/feasts): The upcoming biblical feasts and festivals with their dates, each linked to the posts about it.',
+      '- [Apps](https://moedim.dev/apps): Companion apps on other moedim.dev subdomains: the Moedim Bible and The Story of Hanukkah.',
       '- [Scripture index](https://moedim.dev/scripture): Every Bible passage cited in the posts, by book and chapter, with links to the posts that cite it.',
       '- [Glossary](https://moedim.dev/glossary): Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.',
       '- [Search](https://moedim.dev/search): Search every Moedim.dev post, tag and page.',
@@ -206,6 +207,17 @@ describe('llms.txt', () => {
       '- [RSS feed](https://moedim.dev/feed.xml): Every post, newest first.',
       '- [Sitemap](https://moedim.dev/sitemap.xml): Every indexable URL.',
     ])
+  })
+
+  test('Related sites lists every companion app from the registry', async () => {
+    const { COMPANION_APPS } = await import(pathToFileURL(path.join(ROOT, 'app/lib/apps/apps.mjs')).href)
+    const one = (s) => String(s).replace(/\s+/g, ' ').trim()
+    const expected = COMPANION_APPS.map((a) => `- [${one(a.name)}](${a.url.replace(/\/+$/, '')}): ${one(a.description)}`)
+    assert.ok(expected.length >= 1)
+    assert.ok(text.includes('## Related sites\n'), 'Related sites section missing')
+    const section = text.split('## Related sites\n')[1].split('\n## ')[0]
+    assert.deepEqual(section.trim().split('\n'), expected)
+    assert.ok(section.includes('https://bible.moedim.dev)') && section.includes('https://hanukkah.moedim.dev)'))
   })
 
   test('no CR, exactly one trailing newline, deterministic', async () => {

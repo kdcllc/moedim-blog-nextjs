@@ -5,6 +5,7 @@ import PageHero from "../components/PageHero";
 import UpcomingFeasts from "../components/feasts/UpcomingFeasts";
 import type { FeastPost } from "../components/feasts/UpcomingFeasts";
 import { getPostMetadata } from "../components/PostsService";
+import { appsForFeast } from "../lib/apps/apps.mjs";
 import { APPOINTED_TIMES_POST, FEASTS, upcomingFeasts } from "../lib/feasts/calendar.mjs";
 
 export const metadata: Metadata = {
@@ -21,6 +22,12 @@ export default function FeastsPage() {
             const post = bySlug.get(slug);
             if (post) posts[slug] = { slug, title: post.title };
         }
+    }
+
+    const apps: Record<string, { name: string; url: string }[]> = {};
+    for (const feast of FEASTS) {
+        const matched = appsForFeast(feast.id);
+        if (matched.length > 0) apps[feast.id] = matched.map(({ name, url }) => ({ name, url }));
     }
 
     return (
@@ -46,7 +53,7 @@ export default function FeastsPage() {
                 </a>
                 <span className="mt-1 block text-sm">Calendar apps can import the file or subscribe to its address.</span>
             </p>
-            <UpcomingFeasts initial={upcomingFeasts(new Date(), 12)} posts={posts} />
+            <UpcomingFeasts initial={upcomingFeasts(new Date(), 12)} posts={posts} apps={apps} />
         </>
     );
 }

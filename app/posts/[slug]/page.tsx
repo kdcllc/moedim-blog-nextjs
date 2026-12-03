@@ -3,6 +3,8 @@ import AnnotatedMarkdown from "../../components/AnnotatedMarkdown";
 import Image from "next/image";
 import { getPostContent, getPostMetadata, getSlugParams } from "../../components/PostsService";
 import { calculateReadingTime } from "../../components/readingTime";
+import CompanionApps from "../../components/CompanionApps";
+import { appsForPost } from "../../lib/apps/apps.mjs";
 import PostLicense from "../../components/PostLicense";
 import PostMeta from "../../components/PostMeta";
 import PostNav from "../../components/PostNav";
@@ -131,6 +133,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </div>
             </div>
             <div className="mx-auto max-w-[43rem]">
+                <CompanionApps apps={appsForPost(slug)} />
                 <PostLicense />
                 <RelatedPosts posts={related} />
                 <PostNav prev={navPrev} next={navNext} prevLabel={prevLabel} nextLabel={nextLabel} />
