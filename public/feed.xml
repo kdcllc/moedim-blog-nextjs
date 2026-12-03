@@ -4,8 +4,20 @@
         <description><![CDATA[Messianic Judaism and beyond]]></description>
         <link>https://moedim.dev</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://moedim.dev/feed.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Two Companion Apps: the Moedim Bible and The Story of Hanukkah]]></title>
+            <description><![CDATA[Meet the two companion apps to Moedim.dev: the Moedim Bible, Hebrew and English side by side, and The Story of Hanukkah picture book.]]></description>
+            <link>https://moedim.dev/posts/moedim-companion-apps</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/moedim-companion-apps</guid>
+            <category><![CDATA[Companion Apps]]></category>
+            <category><![CDATA[Moedim Bible]]></category>
+            <category><![CDATA[Bible Study]]></category>
+            <category><![CDATA[Messianic Perspectives]]></category>
+            <dc:creator><![CDATA[Moedim.dev]]></dc:creator>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Hanukkah: The Feast That Waited for a Prophet]]></title>
             <description><![CDATA[Hanukkah is the eight-day feast of the Temple's rededication. Read from 1 and 2 Maccabees and John 10, it points to Yeshua, whom the Father consecrated.]]></description>

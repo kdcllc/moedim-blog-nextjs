@@ -13,8 +13,8 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation; post URLs in the sitemap carry the post's date as `<lastmod>`; `robots.txt` explicitly allows 16 AI crawlers; a generated `/llms.txt` indexes the site for AI tools; unknown URLs return a real 404; search-console verification tags and IndexNow submission are wired into the build and deploy (see [Search engines and AI crawlers](#search-engines-and-ai-crawlers))
-- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages and the home page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
-- **Offline Full-Text Search**: `/search` searches every post, tag and page in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
+- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Apps, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages, the home page and the Apps page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`; the Apps page: an `ItemList` of `WebApplication` entries). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
+- **Offline Full-Text Search**: `/search` searches every post (with its tags) and the About and Photos pages in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
 - **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
 - **Series**: posts that set `series` in their frontmatter show a series box under the header ("Part N of M", a link to the series page, an "All parts" list and previous/next part). `/series/<slug>` lists a series' parts in reading order, and the bottom previous/next links on a series post follow the series ("Previous part" / "Next part"), falling back to the chronological neighbour at the first and last part. Parts are ordered by post date
@@ -26,6 +26,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Word studies**: `/words` lists every Strong's number cited in the posts (Hebrew, then Greek, each sorted by number), and `/words/<id>` (for example `/words/h1285`) shows the lemma, transliteration, gloss, a Blue Letter Bible lexicon link and the posts that cite it. Strong's numbers in post text (such as `H6944`) link to their page; nothing inside headings, links or code is linked. The pages are built from the posts at build time, so a number in a new post gets a page on the next build; a number without a curated entry shows "No definition yet". It is linked as "Word studies" in the footer
 - **Print / save as PDF**: a "Print or save as PDF" button near a post's date and reading time opens the browser's print dialog (saving as PDF is the browser's own). The printed post omits the header, footer, table of contents, related posts, previous/next links, series navigation, tags, the buttons and the update notice; it prints black on white in the serif font with a "moedim.dev/posts/<slug>" line, and external links print with their URL after them
 - **Update notice**: when a new deploy's service worker takes control of a page that is already open, a notice "A new version of this site is available." with Reload and Dismiss buttons appears at the bottom left; it does not appear on a first visit
+- **Companion apps**: `/apps` (linked as "Apps" in the header nav) introduces the Moedim Bible (https://bible.moedim.dev) and The Story of Hanukkah (https://hanukkah.moedim.dev), one card each with an outbound link, and publishes `WebApplication` JSON-LD. The footer links both apps, the two Hanukkah posts show a "Companion app" box, and the Hanukkah card on `/feasts` links the picture book. The apps come from one registry, `app/lib/apps/apps.mjs`
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
@@ -177,13 +178,13 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js` and `scripts/reader-polish.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js` and `scripts/companion-apps.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Search engines and AI crawlers
 
 - **`robots.txt`**: generated by `next-sitemap` from `next-sitemap.config.js`. It has a `User-agent: *` / `Allow: /` group plus an explicit `Allow: /` group for each of the 16 AI crawlers listed in `AI_CRAWLERS` in that file.
 - **Sitemap**: post URLs get the post's frontmatter date as `<lastmod>`; every other URL gets the build time.
-- **`/llms.txt`**: generated at build time by `scripts/gen-llms.js` (before `next build`), gitignored and not committed. Its sections are Posts, Series, Pages and Optional.
+- **`/llms.txt`**: generated at build time by `scripts/gen-llms.js` (before `next build`), gitignored and not committed. Its sections are Posts, Series, Pages, Related sites (the companion apps) and Optional.
 - **Real 404s**: `staticwebapp.config.json` has no `navigationFallback`; `responseOverrides` maps 404 to `/404.html`, so unknown URLs return a 404 and not the home page.
 - **Search-console verification**: the verification meta tags render only when their build environment variable is set: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (rendered as `msvalidate.01`), `YANDEX_SITE_VERIFICATION` and `BAIDU_SITE_VERIFICATION`. The Deploy workflow passes them from GitHub repository **variables** (Settings → Secrets and variables → Actions → Variables; they are not secrets). `.env.example` lists them commented out.
 - **IndexNow**: the key file `public/71816331e9cc3f0057ea6f2d347b4f02.txt` is public by protocol design. `scripts/indexnow.js` submits every page URL listed in the `out/sitemap-*.xml` files (the `sitemap.xml` index is skipped; only URLs on the site's host, at most 10,000) in one POST to `api.indexnow.org`. The Deploy workflow's last step, `Notify IndexNow`, runs after a successful deploy with `continue-on-error: true`, so a failed submission only warns. Set `INDEXNOW_DRY_RUN=1` to log the payload without sending it.
@@ -270,6 +271,7 @@ moedim-blog-nextjs/
 │   │   ├── offline/        # Offline saving UI (OfflineSaver, SavedPosts, TryAgainButton)
 │   │   ├── feasts/         # Feast Calendar list (UpcomingFeasts.tsx)
 │   │   ├── RelatedPosts.tsx # "Read next" list above the previous/next links
+│   │   ├── CompanionApps.tsx # "Companion app" box on posts that have a companion app
 │   │   ├── PostMeta.tsx    # Post date and reading time
 │   │   ├── PageHero.tsx    # Page hero (eyebrow, title, description)
 │   │   ├── SeriesBox.tsx   # Series box under a series post's header
@@ -292,6 +294,7 @@ moedim-blog-nextjs/
 │   ├── search/             # Search page (/search)
 │   ├── offline/            # Offline fallback page (/offline, noindex)
 │   ├── feasts/             # Feast Calendar page (/feasts)
+│   ├── apps/               # Companion apps page (/apps)
 │   ├── feasts.ics/         # Feast calendar iCalendar route (/feasts.ics)
 │   ├── glossary/           # Glossary page (/glossary)
 │   ├── scripture/          # Scripture index page (/scripture)
@@ -301,6 +304,7 @@ moedim-blog-nextjs/
 │   ├── lib/offline/        # Shared offline-saving helpers (core.mjs)
 │   ├── lib/feasts/         # Dependency-free Hebrew-calendar module and feast list (calendar.mjs)
 │   ├── lib/feasts/ics.mjs  # iCalendar generation for the feast list
+│   ├── lib/apps/           # Companion-apps registry (apps.mjs)
 │   ├── lib/related/        # Related-posts ranking (related.mjs)
 │   ├── lib/series/         # Series grouping and navigation (series.mjs)
 │   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
@@ -347,6 +351,7 @@ moedim-blog-nextjs/
     ├── seo.test.js                 # Tests for page metadata and JSON-LD
     ├── toc.test.js                 # Tests for heading slugs and the table-of-contents module
     ├── words.test.js               # Tests for the word study data module
+    ├── companion-apps.test.js      # Tests for the companion apps registry, page, links and llms.txt section
     ├── content-rules.test.js       # Tests for post description length and author rules
     ├── reader-polish.test.js       # Tests for heading anchors, the table of contents, print, word pages, the share card route and print CSS
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
