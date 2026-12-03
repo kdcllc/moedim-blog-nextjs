@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
+    "ACS_CONNECTION_STRING": "",
+    "MAIL_FROM": "",
+    "CONTACT_TO": "",
+    "STORAGE_CONNECTION_STRING": "",
+    "SITE_URL": "",
+    "IP_HASH_SALT": "",
+    "UNSUB_SECRET_KEY": ""
+  }
+}

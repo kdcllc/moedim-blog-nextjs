@@ -32,11 +32,19 @@ jobs:
         id: install
         run: npm ci
 
+      - name: Install API dependencies
+        run: npm ci --prefix api --no-audit --no-fund
+
       - name: Typecheck
         run: npx tsc --noEmit
 
       - name: Test
         run: npm test
+
+      - name: Smoke-load API
+        run: |
+          node --input-type=module -e "await import('./api/src/index.mjs')"
+          node api/scripts/notify-subscribers.mjs --help
 
       - name: Build
         run: npm run build

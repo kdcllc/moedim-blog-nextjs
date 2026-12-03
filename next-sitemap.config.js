@@ -47,7 +47,7 @@ function postLastmod(slug, root = __dirname) {
 module.exports = {
     siteUrl: process.env.SITE_URL || 'https://example.com',
     generateRobotsTxt: true, // (optional)
-    exclude: ['/tags', '/tags/*', '/offline', '/feasts.ics', '/posts/*/og.png'],
+    exclude: ['/tags', '/tags/*', '/offline', '/feasts.ics', '/posts/*/og.png', '/contact/sent', '/contact/error', '/contact/check-email', '/contact/confirmed', '/contact/unsubscribed', '/contact/link-invalid'],
     robotsTxtOptions: {
         policies: [
             { userAgent: '*', allow: '/' },

@@ -41,10 +41,10 @@ describe('Generator: buildIndex', () => {
   const REQUIRED = ['id', 'kind', 'url', 'title', 'description', 'date', 'tags', 'body']
   const ALLOWED = new Set([...REQUIRED, 'coverImage', 'readingTime'])
 
-  test('version 1 and one doc per post plus About and Photos', () => {
+  test('version 1 and one doc per post plus About, Contact and Photos', () => {
     assert.equal(index.version, 1)
-    assert.equal(index.docs.length, postFiles().length + 2)
-    assert.deepEqual(index.docs.slice(-2).map((d) => d.id), ['page:about', 'page:photos'])
+    assert.equal(index.docs.length, postFiles().length + 3)
+    assert.deepEqual(index.docs.slice(-3).map((d) => d.id), ['page:about', 'page:contact', 'page:photos'])
   })
 
   test('every doc has exactly the contract keys', () => {
@@ -73,7 +73,7 @@ describe('Generator: buildIndex', () => {
       assert.ok(p.title.length > 0)
     }
     const pages = index.docs.filter((d) => d.kind === 'page')
-    assert.deepEqual(pages.map((p) => [p.url, p.date]), [['/about', null], ['/photos', null]])
+    assert.deepEqual(pages.map((p) => [p.url, p.date]), [['/about', null], ['/contact', null], ['/photos', null]])
   })
 
   test('posts are ordered by date descending then slug descending', () => {
@@ -120,7 +120,7 @@ describe('Generator: buildIndex', () => {
     assert.equal(ok.status, 0, ok.stderr)
     const out = path.join(dir, 'public/search-index.json')
     assert.ok(fs.existsSync(out))
-    assert.equal(JSON.parse(fs.readFileSync(out, 'utf8')).docs.length, postFiles().length + 2)
+    assert.equal(JSON.parse(fs.readFileSync(out, 'utf8')).docs.length, postFiles().length + 3)
     fs.rmSync(path.join(dir, 'public'), { recursive: true })
 
     fs.writeFileSync(path.join(dir, 'posts/zz-no-title.md'), '---\ndate: 2024/1/1\n---\nBody\n')

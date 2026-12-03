@@ -1,6 +1,6 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
-import { CacheFirst, ExpirationPlugin, NetworkFirst, Serwist, StaleWhileRevalidate } from "serwist";
+import { CacheFirst, ExpirationPlugin, NetworkFirst, NetworkOnly, Serwist, StaleWhileRevalidate } from "serwist";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import {
     OFFLINE_URL,
@@ -42,6 +42,11 @@ const serwist = new Serwist({
     clientsClaim: true,
     navigationPreload: false,
     runtimeCaching: [
+        {
+            // API calls and the /api/confirm and /api/unsubscribe link navigations are never cached or answered from cache.
+            matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/"),
+            handler: new NetworkOnly(),
+        },
         {
             matcher: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
             handler: new CacheFirst({ cacheName: "google-fonts", plugins: [expiration(4, 365 * DAY)] }),

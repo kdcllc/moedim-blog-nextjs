@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/apps', label: 'Apps' },
   { href: '/search', label: 'Search' },
   { href: '/photos', label: 'Photos' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const FOCUS =
@@ -67,7 +68,7 @@ export default function NavLinks() {
   return (
     <>
       {/* Desktop */}
-      <div className="hidden items-center gap-3 md:flex lg:gap-4">
+      <div className="hidden items-center gap-3 lg:flex lg:gap-4">
         <nav aria-label="Main">
           <ul className="flex items-center gap-2">
             {LINKS.filter((l) => l.href !== '/search').map(({ href, label }) => {
@@ -97,13 +98,13 @@ export default function NavLinks() {
       </div>
 
       {/* Mobile */}
-      <div id="mobile-nav" className="flex items-center md:hidden">
+      <div id="mobile-nav" className="flex items-center lg:hidden">
         {/* No-JS fallback: show the links statically, hide the inert controls. */}
         <noscript>
           <style
             dangerouslySetInnerHTML={{
               __html:
-                '#site-header button[data-search-trigger]{display:none!important}@media (max-width:767px){#mobile-menu[hidden]{display:block!important}button[aria-controls="mobile-menu"],#mobile-nav button[data-search-trigger],#mobile-menu [role="radiogroup"]{display:none!important}#site-header{position:static}#site-header-row{flex-wrap:wrap;height:auto;padding-block:.5rem}#mobile-nav{width:100%;display:block}#mobile-menu{position:static;box-shadow:none;border-bottom:0}#mobile-menu .site-container{padding-inline:0}}',
+                '#site-header button[data-search-trigger]{display:none!important}@media (max-width:1023px){#mobile-menu[hidden]{display:block!important}button[aria-controls="mobile-menu"],#mobile-nav button[data-search-trigger],#mobile-menu [role="radiogroup"]{display:none!important}#site-header{position:static}#site-header-row{flex-wrap:wrap;height:auto;padding-block:.5rem}#mobile-nav{width:100%;display:block}#mobile-menu{position:static;box-shadow:none;border-bottom:0}#mobile-menu .site-container{padding-inline:0}}',
             }}
           />
         </noscript>

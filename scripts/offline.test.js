@@ -382,7 +382,7 @@ function loadSw({ saveData = false, onLine, noNavigator = false, connection, ind
     },
     exports: {},
     require: (m) => {
-      if (m === 'serwist') return { Serwist, CacheFirst: rec, NetworkFirst: rec, StaleWhileRevalidate: rec, ExpirationPlugin }
+      if (m === 'serwist') return { Serwist, CacheFirst: rec, NetworkFirst: rec, StaleWhileRevalidate: rec, NetworkOnly: class NetworkOnly extends rec {}, ExpirationPlugin }
       if (m === './lib/offline/core.mjs') return core
       throw new Error(`unexpected require("${m}") from sw.ts`)
     },
@@ -777,8 +777,9 @@ describe('Service worker: static structure', () => {
   })
   test('still exactly 11 runtime cache names', () => {
     const h = loadSw()
-    const names = h.rules.map((r) => r.handler.cacheName)
+    const names = h.rules.filter((r) => r.handler.cacheName !== undefined).map((r) => r.handler.cacheName)
     assert.equal(names.length, 11)
+    assert.equal(h.rules[0].handler.constructor.name, 'NetworkOnly')
     assert.deepEqual([...names].sort(), [
       'cross-origin', 'google-fonts', 'next-data', 'others', 'pages', 'pages-rsc',
       'static-data-assets', 'static-font-assets', 'static-image-assets', 'static-js-assets', 'static-style-assets',

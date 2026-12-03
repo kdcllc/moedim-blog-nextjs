@@ -70,7 +70,8 @@ async function buildLlmsTxt(root, siteUrl) {
     `- [Scripture index](${base}/scripture): Every Bible passage cited in the posts, by book and chapter, with links to the posts that cite it.`,
     `- [Glossary](${base}/glossary): Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.`,
     `- [Search](${base}/search): Search every Moedim.dev post, tag and page.`,
-    `- [About](${base}/about): About Moedim.dev and its author.`
+    `- [About](${base}/about): About Moedim.dev and its author.`,
+    `- [Contact](${base}/contact): Write to the author with questions, prayer requests or speaking invitations, and get new articles by email.`
   )
   if (COMPANION_APPS.length) {
     lines.push('', '## Related sites', '')

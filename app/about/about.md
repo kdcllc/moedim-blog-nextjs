@@ -60,3 +60,7 @@ Messianic Judaism seeks to render first-century Jewish-Greek writings in their o
 Messianic Judaism confesses Yeshua as Israel's Messiah, holds that God's covenant with Israel stands, and welcomes the nations into the commonwealth of Israel through Him. Its hope is the one the prophets gave to Zion: "For out of Zion shall go the law, and the word of the LORD from Jerusalem" (Isa. 2:3).
 
 What would change in how we read the Scriptures if we read them as the Jewish book they are? *Baruch HaShem.*
+
+## Get in touch
+
+Have a question, a prayer request or an invitation to teach? Write through the [contact page](/contact), and [subscribe](/contact#subscribe) to get new articles by email.

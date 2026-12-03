@@ -13,8 +13,8 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation; post URLs in the sitemap carry the post's date as `<lastmod>`; `robots.txt` explicitly allows 16 AI crawlers; a generated `/llms.txt` indexes the site for AI tools; unknown URLs return a real 404; search-console verification tags and IndexNow submission are wired into the build and deploy (see [Search engines and AI crawlers](#search-engines-and-ai-crawlers))
-- **Search and sharing**: the home page, posts, series pages and the About, Feasts, Apps, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages, the home page and the Apps page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`; the Apps page: an `ItemList` of `WebApplication` entries). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
-- **Offline Full-Text Search**: `/search` searches every post (with its tags) and the About and Photos pages in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
+- **Search and sharing**: the home page, posts, series pages and the About, Contact, Feasts, Apps, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages, the home page and the Apps page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`; the Apps page: an `ItemList` of `WebApplication` entries). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
+- **Offline Full-Text Search**: `/search` searches every post (with its tags) and the About, Contact and Photos pages in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
 - **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
 - **Series**: posts that set `series` in their frontmatter show a series box under the header ("Part N of M", a link to the series page, an "All parts" list and previous/next part). `/series/<slug>` lists a series' parts in reading order, and the bottom previous/next links on a series post follow the series ("Previous part" / "Next part"), falling back to the chronological neighbour at the first and last part. Parts are ordered by post date
@@ -27,6 +27,7 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Print / save as PDF**: a "Print or save as PDF" button near a post's date and reading time opens the browser's print dialog (saving as PDF is the browser's own). The printed post omits the header, footer, table of contents, related posts, previous/next links, series navigation, tags, the buttons and the update notice; it prints black on white in the serif font with a "moedim.dev/posts/<slug>" line, and external links print with their URL after them
 - **Update notice**: when a new deploy's service worker takes control of a page that is already open, a notice "A new version of this site is available." with Reload and Dismiss buttons appears at the bottom left; it does not appear on a first visit
 - **Companion apps**: `/apps` (linked as "Apps" in the header nav) introduces the Moedim Bible (https://bible.moedim.dev) and The Story of Hanukkah (https://hanukkah.moedim.dev), one card each with an outbound link, and publishes `WebApplication` JSON-LD. The footer links both apps, the two Hanukkah posts show a "Companion app" box, and the Hanukkah card on `/feasts` links the picture book. The apps come from one registry, `app/lib/apps/apps.mjs`
+- **Contact & newsletter**: `/contact` (linked as "Contact" in the header nav and the footer, at the end of `/about`, and in a prompt under every post) has a contact form with a topic list, a newsletter subscribe form (`#subscribe`) and a privacy note; six `noindex` status pages at `/contact/<status>` (excluded from the sitemap) show the outcome of a submission or an email link. The forms post to an Azure Functions API in `api/` (`POST /api/contact`, `POST /api/subscribe`; the email links open `GET /api/confirm` and `GET /api/unsubscribe`, which also accepts a one-click `POST`) that sends email through Azure Communication Services, keeps data in Table Storage, and uses a honeypot and a rate limit. A scheduled workflow emails subscribers about new posts. Setup: [docs/contact-and-newsletter.md](docs/contact-and-newsletter.md)
 - **Typography**: Enhanced readability with 18px base font and prose styling; self-hosted Inter (sans) and Source Serif 4 (serif) fonts
 
 ## 📱 Offline Support
@@ -42,6 +43,7 @@ This blog is a **Progressive Web App** that works offline:
 - All posts are saved in the background: after a page load (when idle) the page asks the service worker to save every post in the search index (missing ones only, at most 4 downloads at a time, 15 s timeout each). Nothing is saved while the device is offline or Data Saver is on; saving is retried when the connection comes back. Saved posts that are no longer on the site are removed when saving runs and when the service worker activates after a deploy
 - Once `/offline` has been cached (it is cached when the service worker installs, best-effort), a page that is neither online nor cached shows the `/offline` page ("You're offline") at the requested URL, with "Try again", Home and Search links and a list of the posts saved on this device; it is `noindex` and excluded from the sitemap
 - Images are not pre-saved: only images you have already viewed are cached. The post licence badge is a text badge ("CC BY-NC-ND 4.0"), so it renders offline
+- Same-origin `/api/` requests (the contact and newsletter API) are never cached: the service worker sends them straight to the network
 - The service worker is generated at build time from `app/sw.ts`; `npm run dev` has no service worker
 
 For more details, see [docs/offline-support.md](docs/offline-support.md).
@@ -154,13 +156,15 @@ npm run clean
 **Pull request checks** (`.github/workflows/ci.yml`) run on every pull request to `master`, using the Node version from `.nvmrc` (22):
 
 1. `npm ci`
-2. `npx tsc --noEmit`
-3. `npm test`
-4. `npm run build`
-5. `node scripts/check-generated-feeds.js`
-6. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
+2. `npm ci --prefix api --no-audit --no-fund` (API dependencies)
+3. `npx tsc --noEmit`
+4. `npm test`
+5. Smoke-load the API: imports `api/src/index.mjs` and runs `node api/scripts/notify-subscribers.mjs --help`
+6. `npm run build`
+7. `node scripts/check-generated-feeds.js`
+8. `npm audit --audit-level=high` (advisory only: reported in the job summary and as a warning, it never fails the PR)
 
-**Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build (passing the search-console verification variables to the build, see below), copies `staticwebapp.config.json` into `out/`, uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1`, and then runs a last `Notify IndexNow` step. The job uses the GitHub environment `production` (<https://moedim.dev>).
+**Deployment** (`.github/workflows/deploy.yml`) runs on every push to `master` and can also be started manually from Actions → Deploy → Run workflow. It refuses to run from any ref other than `refs/heads/master`, runs the typecheck and build (passing the search-console verification variables to the build, see below), copies `staticwebapp.config.json` into `out/`, uploads `out/` to Azure Static Web Apps (Production) with `Azure/static-web-apps-deploy@v1` (`api_location: api`, so the Functions API in `api/` is deployed with the site), and then runs a last `Notify IndexNow` step. The job uses the GitHub environment `production` (<https://moedim.dev>).
 
 **Required secret**: `AZURE_STATIC_WEB_APPS_API_TOKEN`. Add it **before the first merge to `master`**, otherwise every Deploy run fails at the guard step. Get the token with:
 
@@ -178,7 +182,15 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js` and `scripts/companion-apps.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js` and `scripts/contact-pages.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+
+### Contact and newsletter
+
+The contact form and newsletter run on the SWA managed Functions API in `api/` (`staticwebapp.config.json` sets `platform.apiRuntime` to `node:22`; `swa-cli.config.json` sets `apiLocation` to `api`). The infrastructure is described in `infra/main.bicep` (parameters: `infra/main.parameters.example.json`).
+
+The **Newsletter** workflow (`.github/workflows/newsletter.yml`) runs `node api/scripts/notify-subscribers.mjs` after a successful Deploy run, hourly (cron `17 * * * *`) and on manual start, on `master` only, in the `production` environment. It signs in to Azure with OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` production environment secrets) and reads `ACS_CONNECTION_STRING`, `STORAGE_CONNECTION_STRING`, `UNSUB_SECRET_KEY` and `MAIL_FROM` from the Static Web App application settings (names from the optional variables `SWA_NAME` and `SWA_RESOURCE_GROUP`); when anything is missing it skips with a notice instead of failing.
+
+The **Infrastructure** workflow (`.github/workflows/infra.yml`) is started manually (Actions → Infrastructure → Run workflow, `master` only, `production` environment). It deploys `infra/main.bicep` and sets the Static Web App application settings, generating `IP_HASH_SALT` and `UNSUB_SECRET_KEY` only when absent; it never deploys site content. It needs the three `AZURE_*` secrets, and `CONTACT_TO` only when no `CONTACT_TO` app setting exists yet. Full setup, including these values: [docs/contact-and-newsletter.md](docs/contact-and-newsletter.md).
 
 ### Search engines and AI crawlers
 
@@ -254,8 +266,14 @@ moedim-blog-nextjs/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml          # Pull request checks
-│       └── deploy.yml      # Deploy to Azure Static Web Apps
+│       ├── deploy.yml      # Deploy to Azure Static Web Apps
+│       ├── infra.yml       # Manual: provision Azure infrastructure and app settings
+│       └── newsletter.yml  # Emails subscribers about new posts
 ├── .nvmrc                  # Node version (22)
+├── api/                    # Azure Functions API (contact, subscribe, confirm, unsubscribe) and scripts/notify-subscribers.mjs
+├── infra/                  # Bicep template (main.bicep) and example parameters
+├── docs/                   # Offline support, PWA, markdown, pages and build-fix notes, and:
+│   └── contact-and-newsletter.md # Contact and newsletter setup
 ├── app/
 │   ├── components/         # Reusable components
 │   │   ├── Header.tsx      # Navigation with theme toggle
@@ -270,6 +288,8 @@ moedim-blog-nextjs/
 │   │   ├── search/         # Search UI (header trigger, dialog, results view)
 │   │   ├── offline/        # Offline saving UI (OfflineSaver, SavedPosts, TryAgainButton)
 │   │   ├── feasts/         # Feast Calendar list (UpcomingFeasts.tsx)
+│   │   ├── contact/        # Contact and newsletter subscribe forms (ContactForm.tsx, SubscribeForm.tsx)
+│   │   ├── ContactPrompt.tsx # "Contact us" link under each post
 │   │   ├── RelatedPosts.tsx # "Read next" list above the previous/next links
 │   │   ├── CompanionApps.tsx # "Companion app" box on posts that have a companion app
 │   │   ├── PostMeta.tsx    # Post date and reading time
@@ -295,6 +315,7 @@ moedim-blog-nextjs/
 │   ├── offline/            # Offline fallback page (/offline, noindex)
 │   ├── feasts/             # Feast Calendar page (/feasts)
 │   ├── apps/               # Companion apps page (/apps)
+│   ├── contact/            # Contact page (/contact) and status pages (/contact/<status>, noindex)
 │   ├── feasts.ics/         # Feast calendar iCalendar route (/feasts.ics)
 │   ├── glossary/           # Glossary page (/glossary)
 │   ├── scripture/          # Scripture index page (/scripture)
@@ -355,6 +376,10 @@ moedim-blog-nextjs/
     ├── toc.test.js                 # Tests for heading slugs and the table-of-contents module
     ├── words.test.js               # Tests for the word study data module
     ├── companion-apps.test.js      # Tests for the companion apps registry, page, links and llms.txt section
+    ├── contact-contract.test.js    # Tests for the contact/newsletter contract
+    ├── contact-api.test.js         # Tests for the contact and newsletter API
+    ├── newsletter.test.js          # Tests for the newsletter notifier
+    ├── contact-pages.test.js       # Tests for the contact and status pages, Contact links, llms.txt and search index entries, sitemap exclusions, the service worker /api/ rule, and the workflow and SWA configuration
     ├── content-rules.test.js       # Tests for post description length and author rules
     ├── reader-polish.test.js       # Tests for heading anchors, the table of contents, print, word pages, the share card route and print CSS
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
@@ -366,11 +391,13 @@ moedim-blog-nextjs/
 - `tailwind.config.js`: Tailwind with dark mode class strategy; semantic color tokens and font families
 - `tsconfig.json`: TypeScript configuration
 - `next-sitemap.config.js`: Sitemap generation (post `<lastmod>` dates) and the `robots.txt` policy (AI crawler allow list)
-- `staticwebapp.config.json`: Azure SWA configuration (the `.ics` MIME type and the 404 override to `/404.html`)
-- `swa-cli.config.json`: SWA CLI settings
+- `staticwebapp.config.json`: Azure SWA configuration (the `.ics` MIME type, the 404 override to `/404.html` and `platform.apiRuntime` set to `node:22` for the Functions API)
+- `swa-cli.config.json`: SWA CLI settings (including `apiLocation: api`)
 - `.nvmrc`: Node version (`22`) used locally and by the CI/CD workflows
 - `.github/workflows/ci.yml`: Pull request checks
 - `.github/workflows/deploy.yml`: Production deployment to Azure Static Web Apps
+- `.github/workflows/infra.yml`: Manually started; provisions `infra/main.bicep` and configures the Static Web App settings
+- `.github/workflows/newsletter.yml`: Sends new-post emails to subscribers
 
 ## 📊 Analytics
 

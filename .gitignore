@@ -54,3 +54,7 @@ _memory/loop/attempts/
 /AGENTS.md
 public/search-index.json
 public/llms.txt
+
+# Azure Functions API
+api/node_modules/
+api/local.settings.json

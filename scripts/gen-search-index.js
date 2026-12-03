@@ -5,6 +5,7 @@ const fs = require('fs')
 const path = require('path')
 const matter = require('gray-matter')
 
+const CONTACT_DESCRIPTION = 'Write to the author with questions, prayer requests or speaking invitations, and get new articles by email.'
 const PHOTOS_DESCRIPTION = 'Photos from Israel: Jerusalem and the Red Sea.'
 
 // Local mirror of `tagToSlug` in app/components/PostsService.ts, which is the source of truth for the slug
@@ -183,6 +184,16 @@ function buildIndex(rootDir) {
     date: null,
     tags: [],
     body: aboutBody,
+  })
+  docs.push({
+    id: 'page:contact',
+    kind: 'page',
+    url: '/contact',
+    title: 'Contact',
+    description: CONTACT_DESCRIPTION,
+    date: null,
+    tags: [],
+    body: 'Write to the author with questions, prayer requests or speaking invitations. Subscribe to get new articles by email.',
   })
   docs.push({
     id: 'page:photos',
