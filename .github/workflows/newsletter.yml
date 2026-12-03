@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  id-token: write
   contents: read
 
 # The only place newsletter mail is sent: one sender at a time, never cancelled.
@@ -34,22 +35,54 @@ jobs:
           cache: npm
           cache-dependency-path: api/package-lock.json
 
-      - name: Check newsletter secrets
-        id: guard
+      - name: Check Azure sign-in secrets
+        id: azure
         env:
-          ACS_CONNECTION_STRING: ${{ secrets.ACS_CONNECTION_STRING }}
-          STORAGE_CONNECTION_STRING: ${{ secrets.STORAGE_CONNECTION_STRING }}
-          UNSUB_SECRET_KEY: ${{ secrets.UNSUB_SECRET_KEY }}
-          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
         run: |
           missing=""
-          for name in ACS_CONNECTION_STRING STORAGE_CONNECTION_STRING UNSUB_SECRET_KEY MAIL_FROM; do
+          for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID; do
             if [ -z "${!name}" ]; then
               missing="${missing:+$missing, }$name"
             fi
           done
           if [ -n "$missing" ]; then
             echo "::notice::Newsletter skipped: not configured yet (missing: $missing). See docs/contact-and-newsletter.md."
+            echo "ready=false" >> "${GITHUB_OUTPUT:-/dev/null}"
+          else
+            echo "ready=true" >> "${GITHUB_OUTPUT:-/dev/null}"
+          fi
+
+      - name: Azure login (OIDC)
+        if: steps.azure.outputs.ready == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Read newsletter settings
+        id: guard
+        if: steps.azure.outputs.ready == 'true'
+        env:
+          SWA_NAME: ${{ vars.SWA_NAME || 'moedim-blog' }}
+          SWA_RESOURCE_GROUP: ${{ vars.SWA_RESOURCE_GROUP || 'moedim-blog-rg' }}
+        run: |
+          missing=""
+          for name in ACS_CONNECTION_STRING STORAGE_CONNECTION_STRING UNSUB_SECRET_KEY MAIL_FROM; do
+            value=$(az staticwebapp appsettings list --name "$SWA_NAME" --resource-group "$SWA_RESOURCE_GROUP" --query "properties.$name" --output tsv)
+            if [ "$value" = "None" ]; then value=""; fi
+            if [ -z "$value" ]; then
+              missing="${missing:+$missing, }$name"
+            else
+              echo "::add-mask::$value"
+              echo "$name=$value" >> "${GITHUB_ENV:-/dev/null}"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::Newsletter skipped: not configured yet (missing app settings: $missing). Run the Infrastructure workflow, see docs/contact-and-newsletter.md."
             echo "ready=false" >> "${GITHUB_OUTPUT:-/dev/null}"
           else
             echo "ready=true" >> "${GITHUB_OUTPUT:-/dev/null}"
@@ -62,9 +95,5 @@ jobs:
       - name: Send newsletter
         if: steps.guard.outputs.ready == 'true'
         env:
-          ACS_CONNECTION_STRING: ${{ secrets.ACS_CONNECTION_STRING }}
-          STORAGE_CONNECTION_STRING: ${{ secrets.STORAGE_CONNECTION_STRING }}
-          UNSUB_SECRET_KEY: ${{ secrets.UNSUB_SECRET_KEY }}
-          MAIL_FROM: ${{ vars.MAIL_FROM }}
           SITE_URL: https://moedim.dev
         run: node api/scripts/notify-subscribers.mjs

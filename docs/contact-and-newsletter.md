@@ -1,6 +1,6 @@
 # Contact form and newsletter
 
-Setup guide for the `/contact` form and the new-post email newsletter. Nothing here is provisioned automatically: you run the commands below once.
+Setup guide for the `/contact` form and the new-post email newsletter. The infrastructure is provisioned by the manually started `Infrastructure` workflow (`.github/workflows/infra.yml`). You do one thing by hand: the one-time Azure sign-in trust below.
 
 ## How it works
 
@@ -12,43 +12,61 @@ Setup guide for the `/contact` form and the new-post email newsletter. Nothing h
 
 ## One-time setup
 
-1. Provision the resources (resource group must exist):
+### 1. One-time Azure trust
 
-   ```bash
-   az deployment group create -g <rg> -f infra/main.bicep -p @infra/main.parameters.example.json
-   ```
+The Infrastructure and Newsletter workflows sign in to Azure with OIDC (no client secret). Create an app registration with a federated credential for the `production` environment, and let it manage one resource group. The infra workflow creates the resources in that group and reads keys and app settings there, so `Contributor` on the group is enough.
 
-   The outputs give `communicationServiceName`, `storageAccountName` and `mailFrom` (an Azure-managed sender address).
+```bash
+az login
+SUB=$(az account show --query id -o tsv)
+az group create --name moedim-blog-rg --location westus2   # skip if it already exists; the workflow cannot create it
+APP_ID=$(az ad app create --display-name moedim-blog-github --query appId -o tsv)
+az ad sp create --id "$APP_ID"
+az ad app federated-credential create --id "$APP_ID" --parameters '{
+  "name": "github-production",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "subject": "repo:<owner>/<repo>:environment:production",
+  "audiences": ["api://AzureADTokenExchange"]
+}'
+az role assignment create --assignee "$APP_ID" --role Contributor \
+  --scope "/subscriptions/$SUB/resourceGroups/moedim-blog-rg"
+az account show --query tenantId -o tsv   # tenant ID
+```
 
-2. Fetch the connection strings (keep them out of files and chat). `az communication list-key` needs the `communication` Azure CLI extension (`az extension add --name communication`):
+In GitHub, under Settings -> Environments -> `production`, add these environment secrets (not repository secrets):
 
-   ```bash
-   az communication list-key --name <communicationServiceName> -g <rg> --query primaryConnectionString -o tsv
-   az storage account show-connection-string --name <storageAccountName> -g <rg> -o tsv
-   ```
+- `AZURE_CLIENT_ID`: `$APP_ID`
+- `AZURE_TENANT_ID`: the tenant ID printed above
+- `AZURE_SUBSCRIPTION_ID`: `$SUB`
+- `CONTACT_TO`: the inbox that receives contact messages
 
-3. Generate random values:
+Optional repository or environment variables `SWA_NAME` and `SWA_RESOURCE_GROUP` (defaults `moedim-blog` and `moedim-blog-rg`) tell the Newsletter workflow where the app settings live. If you change the resource group, use the same name in the workflow inputs and in the role assignment scope.
 
-   ```bash
-   openssl rand -base64 32   # run once for IP_HASH_SALT, once for UNSUB_SECRET_KEY
-   ```
+### 2. Run the Infrastructure workflow
 
-4. Set the Static Web App application settings:
+Actions -> Infrastructure -> Run workflow (from `master`). It requires the resource group to exist already (created in step 1, because a Contributor-on-group identity cannot create groups; it fails with an error otherwise). The `location` input (default `westus2`) is used for the resources and overrides the parameters file. It then deploys `infra/main.bicep`, and sets the Static Web App application settings (`ACS_CONNECTION_STRING`, `STORAGE_CONNECTION_STRING`, `MAIL_FROM`, `SITE_URL`, `CONTACT_TO`, `IP_HASH_SALT`, `UNSUB_SECRET_KEY`). All secret values are masked and never printed. It is safe to re-run: it never overwrites an existing `IP_HASH_SALT` or `UNSUB_SECRET_KEY`, and keeps an existing `CONTACT_TO` when the secret is empty. It never deploys site content. The Static Web App (`moedim-blog` by default) must already exist, as deployment to it already requires.
 
-   ```bash
-   az staticwebapp appsettings set --name <app> --setting-names \
-     ACS_CONNECTION_STRING=<acs-connection-string> \
-     MAIL_FROM=<mailFrom output> \
-     CONTACT_TO=<your inbox> \
-     STORAGE_CONNECTION_STRING=<storage-connection-string> \
-     SITE_URL=https://moedim.dev \
-     IP_HASH_SALT=<random> \
-     UNSUB_SECRET_KEY=<random>
-   ```
+### 3. Deploy
 
-5. In GitHub, under the `production` environment, add secrets `ACS_CONNECTION_STRING`, `STORAGE_CONNECTION_STRING` and `UNSUB_SECRET_KEY` (it must equal the app setting) and the variable `MAIL_FROM`. They must be environment secrets, not repository secrets. Until all four are set, the Newsletter workflow prints a notice and skips, so deploys keep working. `environment: production` in `newsletter.yml` gives the job the production secrets, and GitHub records a deployment for each run (about 24 a day). Do not add required reviewers to that environment, or the hourly runs will wait for approval.
+Deploy (push to master). The first Newsletter run seeds existing posts. The Newsletter workflow reads its secrets from the Static Web App application settings by OIDC login, so the Functions and the workflow share the only copy. Until the Azure secrets and settings exist, it prints a notice and skips, so deploys keep working. `environment: production` gives the job the production secrets, and GitHub records a deployment for each run (about 24 a day). Do not add required reviewers to that environment, or the hourly runs will wait for approval.
 
-6. Deploy (push to master). The first Newsletter run seeds existing posts.
+### Without the workflow
+
+The same result by hand (keep values out of files and chat):
+
+```bash
+az deployment group create -g <rg> -f infra/main.bicep -p @infra/main.parameters.example.json
+az extension add --name communication
+az communication list-key --name <communicationServiceName> -g <rg> --query primaryConnectionString -o tsv
+az storage account show-connection-string --name <storageAccountName> -g <rg> -o tsv
+openssl rand -base64 32   # once for IP_HASH_SALT, once for UNSUB_SECRET_KEY
+az staticwebapp appsettings set --name <app> --setting-names \
+  ACS_CONNECTION_STRING=<acs-connection-string> MAIL_FROM=<mailFrom output> CONTACT_TO=<your inbox> \
+  STORAGE_CONNECTION_STRING=<storage-connection-string> SITE_URL=https://moedim.dev \
+  IP_HASH_SALT=<random> UNSUB_SECRET_KEY=<random>
+```
+
+The Newsletter workflow still needs the three `AZURE_*` secrets, since it reads the settings from the app.
 
 ## Limits
 
@@ -56,11 +74,11 @@ The Azure-managed sender allows 10 emails per hour and 5 per minute per subscrip
 
 ### Upgrade path
 
-Add a custom domain (for example `moedim.dev`) to the Email service, verify the SPF and DKIM DNS records, switch `MAIL_FROM` (app setting and GitHub variable), then request a quota increase and raise `--max`. The hourly workflow runs the CLI with the default of 6. To raise it, add `--max <n>` to the run line in `.github/workflows/newsletter.yml`; the CLI caps it at 10, and higher values need a code change.
+Add a custom domain (for example `moedim.dev`) to the Email service, verify the SPF and DKIM DNS records, switch the `MAIL_FROM` app setting (the only copy; the Newsletter workflow reads it from the Static Web App), then request a quota increase and raise `--max`. The hourly workflow runs the CLI with the default of 6. To raise it, add `--max <n>` to the run line in `.github/workflows/newsletter.yml`; the CLI caps it at 10, and higher values need a code change.
 
 ## Never rotate `UNSUB_SECRET_KEY`
 
-It signs unsubscribe links and also derives subscriber keys. Rotating it orphans every subscriber and voids every unsubscribe link already sent. Keep the app setting and the GitHub secret identical, forever.
+It signs unsubscribe links and also derives subscriber keys. Rotating it orphans every subscriber and voids every unsubscribe link already sent. Never change the app setting. The Infrastructure workflow keeps an existing value, and the Newsletter workflow reads it from the app, so there is only one copy.
 
 ## Local development
 
@@ -88,5 +106,6 @@ After the first deploy, submit the contact form once and confirm the `ratelimits
 
 - Confirmation email missing: check spam; the Azure-managed sender is often filtered.
 - Missing app settings make the API return 500 JSON (`server`), or a 303 to `/contact/error` for form posts. Check the Function log for `missing app setting(s)`.
-- The Newsletter run shows a notice "not configured yet": add the missing `production` environment secrets or variable.
+- The Newsletter run shows a notice "not configured yet": add the missing `AZURE_*` production environment secrets, or run the Infrastructure workflow to set the missing Static Web App application settings.
+- The Infrastructure run fails with `Missing production environment secret(s)` or `CONTACT_TO is not set`: add them under the `production` environment, then re-run. A login or role error means the federated credential subject or the `Contributor` assignment is wrong (see One-time Azure trust).
 - The newsletter CLI prints only an error code on unexpected failures (no message, so secrets stay out of the logs). To diagnose, check the format of the secrets and run `node api/scripts/notify-subscribers.mjs --dry-run` locally with the same values. Exit codes: 0 ok or throttled, 1 a send failure or an unexpected error (only the error code is printed), 2 usage or config.

@@ -1,0 +1,158 @@
+name: Infrastructure
+
+# Provisions infra/main.bicep and configures the Static Web App application settings.
+# Manual only, and never deploys site content. Safe to re-run. Setup: docs/contact-and-newsletter.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      resource_group:
+        description: Existing resource group (created by the one-time Azure trust step)
+        default: moedim-blog-rg
+      location:
+        description: Azure region
+        default: westus2
+      static_web_app:
+        description: Static Web App name
+        default: moedim-blog
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: infra
+  cancel-in-progress: false
+
+jobs:
+  provision:
+    name: Provision and configure
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    if: github.ref == 'refs/heads/master'
+    env:
+      RG: ${{ inputs.resource_group }}
+      LOCATION: ${{ inputs.location }}
+      SWA: ${{ inputs.static_web_app }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check Azure sign-in secrets
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          missing=""
+          for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID; do
+            if [ -z "${!name}" ]; then
+              missing="${missing:+$missing, }$name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing production environment secret(s): $missing. See docs/contact-and-newsletter.md (One-time setup)."
+            exit 1
+          fi
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Check resource group
+        run: |
+          if ! exists=$(az group exists --name "$RG"); then
+            echo "::error::Could not check whether resource group $RG exists (az group exists failed). Check the sign-in and the Contributor role assignment."
+            exit 1
+          fi
+          if [ "$exists" != "true" ]; then
+            echo "::error::Resource group $RG does not exist. Create it in the one-time Azure trust step (docs/contact-and-newsletter.md); the workflow identity cannot create groups."
+            exit 1
+          fi
+
+      - name: Deploy infra/main.bicep
+        id: deploy
+        run: |
+          out=$(az deployment group create --resource-group "$RG" --template-file infra/main.bicep --parameters @infra/main.parameters.example.json --parameters location="$LOCATION" --query properties.outputs --output json)
+          {
+            echo "acs_name=$(jq -r '.communicationServiceName.value' <<< "$out")"
+            echo "storage_name=$(jq -r '.storageAccountName.value' <<< "$out")"
+            echo "mail_from=$(jq -r '.mailFrom.value' <<< "$out")"
+          } >> "${GITHUB_OUTPUT:-/dev/null}"
+
+      - name: Fetch connection strings
+        env:
+          ACS_NAME: ${{ steps.deploy.outputs.acs_name }}
+          STORAGE_NAME: ${{ steps.deploy.outputs.storage_name }}
+        run: |
+          az extension add --name communication --upgrade --yes --only-show-errors
+          acs=$(az communication list-key --name "$ACS_NAME" --resource-group "$RG" --query primaryConnectionString --output tsv)
+          echo "::add-mask::$acs"
+          storage=$(az storage account show-connection-string --name "$STORAGE_NAME" --resource-group "$RG" --query connectionString --output tsv)
+          echo "::add-mask::$storage"
+          {
+            echo "ACS_CONNECTION_STRING=$acs"
+            echo "STORAGE_CONNECTION_STRING=$storage"
+          } >> "${GITHUB_ENV:-/dev/null}"
+
+      - name: Configure Static Web App settings
+        env:
+          MAIL_FROM: ${{ steps.deploy.outputs.mail_from }}
+          ACS_NAME: ${{ steps.deploy.outputs.acs_name }}
+          STORAGE_NAME: ${{ steps.deploy.outputs.storage_name }}
+          CONTACT_TO_SECRET: ${{ secrets.CONTACT_TO }}
+        run: |
+          set -eu
+          [ -n "$CONTACT_TO_SECRET" ] && echo "::add-mask::$CONTACT_TO_SECRET"
+
+          # Read one existing app setting into $current (empty when absent); mask it at once.
+          # Not run in a subshell, so the ::add-mask:: line reaches the runner.
+          read_setting() {
+            current=$(az staticwebapp appsettings list --name "$SWA" --resource-group "$RG" --query "properties.$1" --output tsv)
+            if [ "$current" = "None" ]; then current=""; fi
+            if [ -n "$current" ]; then echo "::add-mask::$current"; fi
+          }
+
+          settings=("ACS_CONNECTION_STRING=$ACS_CONNECTION_STRING" "STORAGE_CONNECTION_STRING=$STORAGE_CONNECTION_STRING" "MAIL_FROM=$MAIL_FROM" "SITE_URL=https://moedim.dev")
+          summary=""
+
+          # Generated only when absent. Never overwrite: rotating UNSUB_SECRET_KEY orphans subscribers.
+          for name in IP_HASH_SALT UNSUB_SECRET_KEY; do
+            read_setting "$name"
+            if [ -n "$current" ]; then
+              summary="$summary- $name: kept (already set)"$'\n'
+            else
+              generated=$(openssl rand -base64 32)
+              echo "::add-mask::$generated"
+              settings+=("$name=$generated")
+              summary="$summary- $name: generated"$'\n'
+            fi
+          done
+
+          if [ -n "$CONTACT_TO_SECRET" ]; then
+            settings+=("CONTACT_TO=$CONTACT_TO_SECRET")
+            summary="$summary- CONTACT_TO: set from the production secret"$'\n'
+          elif read_setting CONTACT_TO && [ -n "$current" ]; then
+            summary="$summary- CONTACT_TO: kept (already set)"$'\n'
+          else
+            echo "::error::CONTACT_TO is not set. Add it as a production environment secret (inbox for contact messages). See docs/contact-and-newsletter.md."
+            exit 1
+          fi
+
+          az staticwebapp appsettings set --name "$SWA" --resource-group "$RG" --setting-names "${settings[@]}" --output none
+
+          {
+            echo "## Infrastructure"
+            echo "- Resource group: $RG"
+            echo "- Static Web App: $SWA"
+            echo "- Communication Service: $ACS_NAME"
+            echo "- Storage account: $STORAGE_NAME"
+            echo "- MAIL_FROM: $MAIL_FROM"
+            echo "- SITE_URL: https://moedim.dev"
+            echo "- ACS_CONNECTION_STRING, STORAGE_CONNECTION_STRING: set"
+            printf '%s' "$summary"
+          } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

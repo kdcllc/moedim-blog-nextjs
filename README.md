@@ -188,7 +188,9 @@ Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build`
 
 The contact form and newsletter run on the SWA managed Functions API in `api/` (`staticwebapp.config.json` sets `platform.apiRuntime` to `node:22`; `swa-cli.config.json` sets `apiLocation` to `api`). The infrastructure is described in `infra/main.bicep` (parameters: `infra/main.parameters.example.json`).
 
-The **Newsletter** workflow (`.github/workflows/newsletter.yml`) runs `node api/scripts/notify-subscribers.mjs` after a successful Deploy run, hourly (cron `17 * * * *`) and on manual start, on `master` only, in the `production` environment. It needs the secrets `ACS_CONNECTION_STRING`, `STORAGE_CONNECTION_STRING` and `UNSUB_SECRET_KEY` and the variable `MAIL_FROM`; when any is missing it skips with a notice instead of failing. Full setup, including these values: [docs/contact-and-newsletter.md](docs/contact-and-newsletter.md).
+The **Newsletter** workflow (`.github/workflows/newsletter.yml`) runs `node api/scripts/notify-subscribers.mjs` after a successful Deploy run, hourly (cron `17 * * * *`) and on manual start, on `master` only, in the `production` environment. It signs in to Azure with OIDC (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` production environment secrets) and reads `ACS_CONNECTION_STRING`, `STORAGE_CONNECTION_STRING`, `UNSUB_SECRET_KEY` and `MAIL_FROM` from the Static Web App application settings (names from the optional variables `SWA_NAME` and `SWA_RESOURCE_GROUP`); when anything is missing it skips with a notice instead of failing.
+
+The **Infrastructure** workflow (`.github/workflows/infra.yml`) is started manually (Actions → Infrastructure → Run workflow, `master` only, `production` environment). It deploys `infra/main.bicep` and sets the Static Web App application settings, generating `IP_HASH_SALT` and `UNSUB_SECRET_KEY` only when absent; it never deploys site content. It needs the three `AZURE_*` secrets, and `CONTACT_TO` only when no `CONTACT_TO` app setting exists yet. Full setup, including these values: [docs/contact-and-newsletter.md](docs/contact-and-newsletter.md).
 
 ### Search engines and AI crawlers
 
@@ -265,6 +267,7 @@ moedim-blog-nextjs/
 │   └── workflows/
 │       ├── ci.yml          # Pull request checks
 │       ├── deploy.yml      # Deploy to Azure Static Web Apps
+│       ├── infra.yml       # Manual: provision Azure infrastructure and app settings
 │       └── newsletter.yml  # Emails subscribers about new posts
 ├── .nvmrc                  # Node version (22)
 ├── api/                    # Azure Functions API (contact, subscribe, confirm, unsubscribe) and scripts/notify-subscribers.mjs
@@ -393,6 +396,7 @@ moedim-blog-nextjs/
 - `.nvmrc`: Node version (`22`) used locally and by the CI/CD workflows
 - `.github/workflows/ci.yml`: Pull request checks
 - `.github/workflows/deploy.yml`: Production deployment to Azure Static Web Apps
+- `.github/workflows/infra.yml`: Manually started; provisions `infra/main.bicep` and configures the Static Web App settings
 - `.github/workflows/newsletter.yml`: Sends new-post emails to subscribers
 
 ## 📊 Analytics
