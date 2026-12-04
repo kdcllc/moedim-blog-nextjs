@@ -8,12 +8,13 @@ A modern Next.js blog focused on perspectives on Faith, History, and Life, with 
 - **Light / Dark / System Theme**: Jerusalem stone-inspired color palette with warm amber accents; a three-way toggle saves the choice in `localStorage` (key `theme`), System follows the OS live, and a pre-paint script avoids a flash
 - **Cover Images**: Support for article cover images in post cards and article pages
 - **Reading Time**: Automatic calculation of estimated reading time (based on 200 WPM)
+- **Latest posts on the home page**: four layouts (Magazine as the default, Grid, List and Compact) chosen with a switcher; the choice is saved in `localStorage` under `post-view` and applied before paint through the `data-post-view` attribute on `<html>`. Posts are listed 5 per page with a numbered pager (Previous / Next); pages `/page/2` … `/page/N` are static, each with its own title and canonical URL, and `/page/1` redirects (301) to `/`. The hero shows the article count and the last-updated date
 - **Responsive Design**: Mobile-first design with Tailwind CSS
 - **MDX Support**: Write articles in Markdown with frontmatter metadata
 - **Static Export**: Fully static site generation for optimal performance
 - **Analytics**: Integrated Microsoft Clarity for visitor tracking
 - **SEO Optimized**: Automatic sitemap and RSS feed generation; post URLs in the sitemap carry the post's date as `<lastmod>`; `robots.txt` explicitly allows 16 AI crawlers; a generated `/llms.txt` indexes the site for AI tools; unknown URLs return a real 404; search-console verification tags and IndexNow submission are wired into the build and deploy (see [Search engines and AI crawlers](#search-engines-and-ai-crawlers))
-- **Search and sharing**: the home page, posts, series pages and the About, Contact, Feasts, Apps, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages, the home page and the Apps page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`; the Apps page: an `ItemList` of `WebApplication` entries). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
+- **Search and sharing**: the home page, the `/page/N` pages, posts, series pages and the About, Contact, Feasts, Apps, Glossary, Photos, Scripture and Search pages publish a canonical URL and Open Graph and Twitter card metadata; posts, series pages, the home page and the Apps page also publish schema.org JSON-LD (posts: `BlogPosting` and breadcrumbs; series pages: breadcrumbs; the home page: `WebSite`; the Apps page: an `ItemList` of `WebApplication` entries). A post's share image is its generated card (`/posts/<slug>/og.png`, 1200×630, shown as a large card) and its `description` the share text; the post's `coverImage` is listed in the structured data after the card. The site origin is `https://moedim.dev`, or `SITE_URL` when set at build time
 - **Offline Full-Text Search**: `/search` searches every post (with its tags) and the About, Contact and Photos pages in the browser using a prebuilt index; open it from the header with Ctrl/⌘+K or `/`. Typo tolerance applies to words of 5+ characters
 - **Feast Calendar**: `/feasts` lists the next 12 feast occurrences (the Leviticus 23 appointed times plus Hanukkah and Purim) in one chronological list, with Israel dates, the sundown start (the Passover Seder is the evening of Passover's date), Scripture and links to related posts. Dates are computed in the browser from today's date, so the page works offline once visited; it is linked as "Feasts" in the header and is in the sitemap. It links to `/feasts.ics`, an iCalendar file generated at build time with every feast from the build year −1 to +10 as all-day events on the Israel dates ("Begins at sundown on …"; Passover: "Seder at sundown on …"); it is served as `text/calendar` and excluded from the sitemap
 - **Read next**: each post shows up to three related posts above its previous/next links, ranked by shared tags (rarer tags count more), then nearest date, and filled with the newest posts when too few share a tag; the post and the previous/next links shown on the page are excluded
@@ -182,7 +183,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js` and `scripts/contact-pages.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js`, `scripts/contact-pages.test.js`, `scripts/home-latest-lib.test.js` and `scripts/home-latest.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Contact and newsletter
 
@@ -285,6 +286,7 @@ moedim-blog-nextjs/
 │   │   ├── ShofarMark.tsx  # Inline SVG shofar mark
 │   │   ├── TagChip.tsx     # Tag chip, links to /search?tag=<slug>
 │   │   ├── ClientRedirect.tsx # Client-side redirect used by the /tags stubs
+│   │   ├── latest/         # Home latest posts: LatestPosts, PostViews (four layouts), ViewSwitcher, Pager
 │   │   ├── search/         # Search UI (header trigger, dialog, results view)
 │   │   ├── offline/        # Offline saving UI (OfflineSaver, SavedPosts, TryAgainButton)
 │   │   ├── feasts/         # Feast Calendar list (UpcomingFeasts.tsx)
@@ -301,7 +303,6 @@ moedim-blog-nextjs/
 │   │   ├── UpdateNotice.tsx # "New version available" notice
 │   │   ├── JsonLd.tsx      # JSON-LD script tag
 │   │   ├── PostNav.tsx     # Previous / next post links
-│   │   ├── PostPreview.tsx # Post card component
 │   │   ├── PostsService.ts # Post data fetching
 │   │   ├── PostMetadata.ts # TypeScript interface
 │   │   ├── formatDate.ts   # Date formatting utility
@@ -309,6 +310,7 @@ moedim-blog-nextjs/
 │   │   └── ClarityAnalytics.tsx # Microsoft Clarity
 │   ├── posts/[slug]/       # Dynamic post pages
 │   │   └── og.png/route.tsx # Generated share card (/posts/<slug>/og.png)
+│   ├── page/[page]/        # Paged latest posts (/page/2 … /page/N)
 │   ├── words/              # Word studies index (/words) and word pages (/words/<id>)
 │   ├── about/              # About page (text in about/about.md)
 │   ├── search/             # Search page (/search)
@@ -321,6 +323,8 @@ moedim-blog-nextjs/
 │   ├── scripture/          # Scripture index page (/scripture)
 │   ├── series/[slug]/      # Series page (/series/<slug>)
 │   ├── tags/               # Redirect stubs to /search (noindex)
+│   ├── lib/pagination/     # Paging helpers (pagination.mjs)
+│   ├── lib/post-views/     # Post layout ids, labels and pre-paint script (post-views.mjs)
 │   ├── lib/search/         # Search engine core (MiniSearch)
 │   ├── lib/offline/        # Shared offline-saving helpers (core.mjs)
 │   ├── lib/feasts/         # Dependency-free Hebrew-calendar module and feast list (calendar.mjs)
@@ -339,7 +343,7 @@ moedim-blog-nextjs/
 │   ├── fonts.ts            # next/font setup (Inter, Source Serif 4)
 │   ├── sw.ts               # Serwist service worker source (runtime caching, background post saving, offline fallback)
 │   ├── layout.tsx          # Root layout
-│   └── page.tsx            # Homepage
+│   └── page.tsx            # Homepage (hero and page 1 of the latest posts)
 ├── posts/                  # Markdown blog posts
 ├── public/
 │   ├── images/             # Images for posts, PWA icons, logo-mark.svg
@@ -381,6 +385,8 @@ moedim-blog-nextjs/
     ├── newsletter.test.js          # Tests for the newsletter notifier
     ├── contact-pages.test.js       # Tests for the contact and status pages, Contact links, llms.txt and search index entries, sitemap exclusions, the service worker /api/ rule, and the workflow and SWA configuration
     ├── content-rules.test.js       # Tests for post description length and author rules
+    ├── home-latest-lib.test.js     # Tests for the pagination and post-views modules
+    ├── home-latest.test.js         # Tests for the paged homepage: routes, switcher, pager, panel CSS and the /page/1 redirect
     ├── reader-polish.test.js       # Tests for heading anchors, the table of contents, print, word pages, the share card route and print CSS
     └── ui-theme.test.js            # Tests for theme tokens, theme script, palette hygiene, logo, metadata, icons, manifest, tag-slug single source, PostsService, fonts, offline caching, nav and content pages
 ```
@@ -391,7 +397,7 @@ moedim-blog-nextjs/
 - `tailwind.config.js`: Tailwind with dark mode class strategy; semantic color tokens and font families
 - `tsconfig.json`: TypeScript configuration
 - `next-sitemap.config.js`: Sitemap generation (post `<lastmod>` dates) and the `robots.txt` policy (AI crawler allow list)
-- `staticwebapp.config.json`: Azure SWA configuration (the `.ics` MIME type, the 404 override to `/404.html` and `platform.apiRuntime` set to `node:22` for the Functions API)
+- `staticwebapp.config.json`: Azure SWA configuration (the `.ics` MIME type, a 301 redirect from `/page/1` to `/`, the 404 override to `/404.html` and `platform.apiRuntime` set to `node:22` for the Functions API)
 - `swa-cli.config.json`: SWA CLI settings (including `apiLocation: api`)
 - `.nvmrc`: Node version (`22`) used locally and by the CI/CD workflows
 - `.github/workflows/ci.yml`: Pull request checks

@@ -1,4 +1,11 @@
 {
+    "routes": [
+        {
+            "route": "/page/1",
+            "redirect": "/",
+            "statusCode": 301
+        }
+    ],
     "platform": {
         "apiRuntime": "node:22"
     },

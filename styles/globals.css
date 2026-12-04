@@ -118,6 +118,27 @@
 		@apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-on-accent;
 	}
 
+	/* Home post layouts: exactly one [data-view-panel] is visible. Magazine is the default for an absent or invalid attribute. */
+	[data-view-panel] {
+		@apply hidden;
+	}
+
+	:root:not([data-post-view="grid"]):not([data-post-view="list"]):not([data-post-view="compact"]) [data-view-panel="magazine"] {
+		@apply block;
+	}
+
+	:root[data-post-view="grid"] [data-view-panel="grid"] {
+		@apply block;
+	}
+
+	:root[data-post-view="list"] [data-view-panel="list"] {
+		@apply block;
+	}
+
+	:root[data-post-view="compact"] [data-view-panel="compact"] {
+		@apply block;
+	}
+
 	/* Prose theming: maps typography plugin variables to tokens (no prose-invert needed) */
 	.prose {
 		--tw-prose-body: rgb(var(--ink-muted));
