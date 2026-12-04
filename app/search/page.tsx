@@ -20,7 +20,7 @@ export default function SearchPage() {
             <noscript>
                 <style dangerouslySetInnerHTML={{ __html: "#search-loading{display:none!important}" }} />
                 <p className="text-ink">
-                    Search needs JavaScript. You can <a href="/" className="underline">browse all posts on the home page</a>.
+                    Search needs JavaScript. You can <a href="/" className="underline">browse the latest posts on the home page</a>.
                 </p>
             </noscript>
         </>
