@@ -151,12 +151,12 @@ describe('real posts: Discovering Moses', () => {
     all = loadPosts()
     moses = getSeries(all).find((s) => s.slug === 'discovering-moses')
   })
-  test('the series has 14 parts; Session 1 is first and the Fifth Excuse is last', () => {
+  test('the series has 15 parts; Session 1 is first and the Fifth Excuse is last', () => {
     assert.ok(moses, 'series found')
     assert.equal(moses.name, 'Discovering Moses')
-    assert.equal(moses.posts.length, 14)
+    assert.equal(moses.posts.length, 15)
     assert.equal(moses.posts[0].slug, 'discovering-moses-session-1')
-    assert.equal(moses.posts[13].slug, 'discovering-moses-fifth-excuse-moses')
+    assert.equal(moses.posts[14].slug, 'discovering-moses-fifth-excuse-moses')
   })
   test('every part is dated ascending', () => {
     const times = moses.posts.map((p) => new Date(p.date).getTime())
@@ -166,10 +166,10 @@ describe('real posts: Discovering Moses', () => {
     const first = seriesContext(all, 'discovering-moses-session-1')
     assert.equal(first.prev, undefined)
     assert.equal(first.next.slug, 'discovering-moses-session-2')
-    assert.equal(first.total, 14)
+    assert.equal(first.total, 15)
     const last = seriesContext(all, 'discovering-moses-fifth-excuse-moses')
     assert.equal(last.next, undefined)
-    assert.equal(last.index, 13)
+    assert.equal(last.index, 14)
   })
   test('a post outside every series has no context', () => {
     const outside = all.find((p) => !p.series)

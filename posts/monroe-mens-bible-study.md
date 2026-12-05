@@ -21,26 +21,32 @@ If you do a simple word search for Moses’ name you will discover that there ar
 
 Outline of the Study
 
-[Session 1](/posts/discovering-moses-session-1/) - Intro to the method of this study: God’s Leadership Manual
+[G-d's Leadership Manual](/posts/discovering-moses-session-1/) - Intro to the method of this study: God’s Leadership Manual
 
-[Session 2](/posts/discovering-moses-session-2/) - Understand the context of the text
+[Sh'mot: Names, Exodus and Stephen's Defense](/posts/discovering-moses-session-2/) - Understand the context of the text
 
-[Session 3](/posts/discovering-moses-session-3/) \- Setting for the Book of Exodus: God's promises to Abraham's descendants
+[As the Time of the Promise Drew Near](/posts/discovering-moses-session-3/) - Setting for the Book of Exodus: God's promises to Abraham's descendants
 
-[Session 4](/posts/discovering-moses-session-4/) - Jacob's family in Egypt
+[These Are the Names of the Sons of Israel](/posts/discovering-moses-session-4/) - Jacob's family in Egypt
 
-[Session 5](/posts/discovering-moses-session-5/) - Pharaoh's plan to oppress the children of Israel
+[A New King Who Did Not Know Joseph](/posts/discovering-moses-session-5/) - Pharaoh's plan to oppress the children of Israel
 
-[Session 6](/posts/discovering-moses-session-6/) - Pharaoh's plan to destroy the children of Israel: The Stage is set for Moses to be born
+[The Midwives Who Feared G-d](/posts/discovering-moses-session-6/) - Pharaoh's plan to destroy the children of Israel: The Stage is set for Moses to be born
 
-[Session 7](/posts/discovering-moses-rescue-of-the-deliverer/) - Preparation of Moses through his family:  The Rescue of the Deliverer from death
+[Rescue of the Deliverer](/posts/discovering-moses-rescue-of-the-deliverer/) - Preparation of Moses through his family: The Rescue of the Deliverer from death
 
-[Session 8](/posts/discovering-moses-fail-attempt-rescue-children-israel/) - Preparation of Moses through the Failure
+[Preparation of Moses through the Failure](/posts/discovering-moses-fail-attempt-rescue-children-israel/) - Preparation of Moses through the Failure
 
-[Session 9](/posts/discovering-moses-from-wealth-to-wastland/) - From Wealth to Wasteland Session
+[From Wealth to Wasteland](/posts/discovering-moses-from-wealth-to-wastland/) - From Wealth to Wasteland
 
-[Session 10](/posts/discovering-moses-burning-bush) - Moses at the Burning Bush
+[Burning Bush](/posts/discovering-moses-burning-bush/) - Moses at the Burning Bush
 
-[Session 11](/posts/discovering-moses-first-excuse-of-moses) - God’s Heart of Compassion and First Excuse Of Moses 
+[First Excuse of Moses](/posts/discovering-moses-first-excuse-of-moses/) - God’s Heart of Compassion and First Excuse Of Moses
 
-[Session 13](/posts/discovering-moses-third-excuse-moses) - Third Excuse Of Moses
+[Second Excuse of Moses](/posts/discovering-moses-second-excuse-moses/) - What is His name?
+
+[Third Excuse of Moses](/posts/discovering-moses-third-excuse-moses/) - Third Excuse Of Moses
+
+[Fourth Excuse of Moses](/posts/discovering-moses-fourth-excuse-moses/) - Moses' inability to speak
+
+[Fifth Excuse of Moses](/posts/discovering-moses-fifth-excuse-moses/) - Moses' unwillingness: send someone else
