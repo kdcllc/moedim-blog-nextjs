@@ -163,8 +163,8 @@ title: "Title in Title Case"
 date: YYYY/M/D
 description: "One sentence stating the thesis, 50–160 characters, e.g. 'Understanding X as Y'."
 author: Moedim.dev
-tags: [Tag, Tag, Tag, Tag]   # 4–6, capitalized
-image: "suggested-hero-image.jpg"   # plus a one-line description of the suggested image
+tag: "tag one, tag two, tag three, tag four"   # 4–7 lowercase tags, one comma-separated string (README Frontmatter Fields; a YAML list yields no tags)
+coverImage: "/images/suggested-hero-image.jpg"   # optional; only when the file exists in public/images, otherwise omit it and give the hero-image suggestion in your notes
 series: "Series Name"        # omit if standalone
 draft: true                  # optional; keeps the post unpublished until removed
 ---
@@ -200,7 +200,7 @@ Check the draft against every item and fix misses before delivering:
 13. Paragraphs are 2–5 sentences, and block quotes are used only for long passages.
 14. The word count is in the target range for the post type.
 15. The ending has a Scripture of hope, one or two reflective questions, a series pointer if relevant, and a Hebrew blessing.
-16. The front matter is complete: title, date, author (Moedim.dev), a one-sentence description of 50–160 characters, 4–6 capitalized tags, and a hero-image suggestion.
+16. The front matter is complete: title, date, author (Moedim.dev), a one-sentence description of 50–160 characters, 4–7 lowercase tags in a comma-separated `tag:` string, and a hero-image suggestion.
 
 ## Note on the style source
 

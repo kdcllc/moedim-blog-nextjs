@@ -55,8 +55,6 @@ Zechariah ties the trumpet to the King. In chapter 9 the LORD's king comes to Zi
 
 The trumpet is the sound of a deliverer coming for Judah and Ephraim. The prophets do not name Yom Teruah when they use this image. What they do is supply the meaning that the Torah left open, and the meaning is gathering, deliverance and the presence of the King.
 
-Even the Jubilee follows the same sound. The loud shofar of liberty is sounded in the Jubilee year on the tenth day of the seventh month, the Day of Atonement (Lev. 25:9). That ties the opening of the month to the days that follow it.
-
 ## Messiah and the last trumpet
 
 The Messianic Writings pick up this sound and place it at the coming of Yeshua. Speaking of the end of the age, Yeshua says the Son of Man will come on the clouds of heaven, "and he will send out his angels with a loud trumpet call" to gather His elect from the four winds (Mt. 24:31). The language echoes Isaiah 27:13.
@@ -89,7 +87,9 @@ Yom Teruah is the first of the three fall appointed times in Leviticus 23: the s
 
 A day of fasting and atonement follows. Then comes a feast of joy in which, as the Prophets promise, the nations come up to keep the feast with Israel (Zech. 14:16). For the two later feasts, see [Yom Kippur (Day of Atonement)](/posts/yom_kippur_and_messiah_of_israel) and [Chag Sukkot – The Final Destination](/posts/sukkot), and for the larger pattern of the year, [Messianic Perspectives: The Lord's Appointed Times](/posts/messianic-perspectives-the-lords-appointed-times).
 
-It would be a mistake to turn this into a story in which the feast was a shadow that has now disappeared. Israel keeps the day, and the Torah gives no sign of an end date for it. The nations are not invited to take the day from Israel.
+The shofar does not fall silent after the first of the month. In the Jubilee year the loud shofar of liberty is sounded on the tenth day of the seventh month, the Day of Atonement (Lev. 25:9). That ties the opening of the month to the days that follow it.
+
+It would be a mistake to turn the season's shape into a story in which the feast was a shadow that has now disappeared. Israel keeps the day, and the Torah gives no sign of an end date for it. The nations are not invited to take the day from Israel.
 
 They are invited to join the people to whom it was given, as Gentiles who recognize the King of the Jews as Lord and are grafted in (Rom. 11:17–18; Eph. 2:12–19). A Gentile believer who listens to the shofar on this day is not borrowing a holiday. That believer is learning to hear the sound that announces the King.
 

@@ -215,6 +215,22 @@ describe('producers over a scratch root', () => {
     assert.throws(() => buildIndex(root), /missing or empty title/)
   })
 
+  test('buildFeedXml with no published posts has no item and a fixed epoch lastBuildDate', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'drafts-empty-feed-'))
+    tmpDirs.push(root)
+    try {
+      fs.mkdirSync(path.join(root, 'posts'))
+      fs.writeFileSync(path.join(root, 'posts', 'a-draft.md'), probeSource({ draft: 'draft: true' }))
+      fs.writeFileSync(path.join(root, 'posts', 'b-draft.md'), probeSource({ draft: 'draft: "true"' }))
+      const xml = await buildFeedXml(root)
+      assert.ok(xml.includes('<rss'), 'precondition: a real feed was produced')
+      assert.ok(!xml.includes('<item>'), 'no item for all-draft posts')
+      assert.ok(xml.includes('<lastBuildDate>Thu, 01 Jan 1970 00:00:00 GMT</lastBuildDate>'), 'lastBuildDate is pinned to the epoch')
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   test('true positive: without the draft line the probe is in the feed, llms.txt and the index', async () => {
     assert.ok((await buildFeedXml(liveRoot)).includes(PROBE))
     assert.ok((await buildLlmsTxt(liveRoot, SITE)).includes(`${SITE}/posts/${PROBE}`))

@@ -2,7 +2,7 @@
 title: A Jewish Kingdom
 date: 2024/12/05
 description: Understanding God's covenant with Israel and the Jewish people as the foundation of biblical faith
-tag: "Israel, Jewish people, Kingdom, Covenant, Bible"
+tag: "israel, jewish people, kingdom, covenant, bible"
 author: Moedim.dev
 coverImage: /images/jerusalem-temple-mount.jpg
 ---

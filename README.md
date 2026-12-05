@@ -187,7 +187,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js`, `scripts/contact-pages.test.js`, `scripts/home-latest-lib.test.js`, `scripts/home-latest.test.js` and `scripts/drafts.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (`scripts/check-generated-feeds.test.js`, together with `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js`, `scripts/contact-pages.test.js`, `scripts/home-latest-lib.test.js`, `scripts/home-latest.test.js`, `scripts/about.test.js`, `scripts/apocrypha.test.js`, `scripts/scripture-links.test.js`, `scripts/discovering-moses.test.js`, `scripts/platform-maintenance.test.js` and `scripts/drafts.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Contact and newsletter
 
@@ -390,6 +390,9 @@ moedim-blog-nextjs/
     ├── contact-api.test.js         # Tests for the contact and newsletter API
     ├── newsletter.test.js          # Tests for the newsletter notifier
     ├── contact-pages.test.js       # Tests for the contact and status pages, Contact links, llms.txt and search index entries, sitemap exclusions, the service worker /api/ rule, and the workflow and SWA configuration
+    ├── about.test.js               # Tests that the About page text lives in app/about/about.md and is rendered from it
+    ├── discovering-moses.test.js   # Tests for the Discovering Moses series style contract and its index post
+    ├── platform-maintenance.test.js # Tests for current workflow actions, the deploy input, Node types, Serwist pins, dependency advisories and lockfile-matching docs
     ├── drafts.test.js              # Tests that draft posts stay out of every output
     ├── content-rules.test.js       # Tests for post description length and author rules
     ├── home-latest-lib.test.js     # Tests for the pagination and post-views modules

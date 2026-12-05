@@ -64,13 +64,10 @@ async function buildFeedXml(root) {
   }
 
   let xml = feed.xml({ indent: true })
-  if (entries.length) {
-    // rss hard-codes new Date() for lastBuildDate; pin it to the newest post for deterministic output.
-    xml = xml.replace(
-      /<lastBuildDate>[^<]*<\/lastBuildDate>/,
-      '<lastBuildDate>' + entries[0].date.toUTCString() + '</lastBuildDate>'
-    )
-  }
+  // rss hard-codes new Date() for lastBuildDate; pin it for deterministic output: the newest post, or the epoch when
+  // there are no published posts (for example every post is a draft), so the output never depends on the current time.
+  const lastBuild = entries.length ? entries[0].date : new Date(0)
+  xml = xml.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/, '<lastBuildDate>' + lastBuild.toUTCString() + '</lastBuildDate>')
 
   return xml
 }

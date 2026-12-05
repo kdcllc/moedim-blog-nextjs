@@ -307,7 +307,7 @@ describe('intro post', () => {
   test('frontmatter has the required title, date, tags and author, and no cover image or series', () => {
     assert.equal(fm.title, 'Two Companion Apps: the Moedim Bible and The Story of Hanukkah')
     assert.equal(fm.date, '2026/12/2')
-    assert.equal(fm.tag, 'Companion Apps, Moedim Bible, Bible Study, Messianic Perspectives')
+    assert.equal(fm.tag, 'companion apps, moedim bible, bible study, messianic perspectives')
     assert.equal(fm.author, 'Moedim.dev')
     assert.equal(fm.coverImage, undefined)
     assert.equal(fm.series, undefined)

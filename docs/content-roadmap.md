@@ -1,6 +1,6 @@
 # Content Roadmap
 
-**Method.** This roadmap records a review of all 30 posts in `posts/` at the goal's base commit (`0d0b9f7`), made on 2026-12-05 with the `/blog-post` skill (`.claude/skills/blog-post/SKILL.md`) as the lens: its six-point theological frame, its interpretive method, its four post types and its house voice. Each post's front matter and structure were read, and its thesis was taken from the text and its closing section, not from the title. The review looks at three gaps: Moedim coverage, series continuity and the theological frame. It also flags issues in existing posts (no post was edited) and ranks suggested articles by seasonal priority, with dates counted from 2026-12-05. Ranks 1-5 are drafted in this goal as unpublished (`draft: true`) posts; the rest is backlog for later `/blog-post` runs.
+**Method.** This roadmap records a review of all 30 posts in `posts/` at the goal's base commit (`0d0b9f7`), made on 2026-12-05 with the `/blog-post` skill (`.claude/skills/blog-post/SKILL.md`) as the lens: its six-point theological frame, its interpretive method, its four post types and its house voice. Each post's front matter and structure were read, and its thesis was taken from the text and its closing section, not from the title. The review looks at three gaps: Moedim coverage, series continuity and the theological frame. It also flags issues in existing posts (the review edited no post; a later amendment lowercased the tags of three posts) and ranks suggested articles by seasonal priority, with dates counted from 2026-12-05. Ranks 1-5 are drafted in this goal as unpublished (`draft: true`) posts; the rest is backlog for later `/blog-post` runs.
 
 ## 1. Inventory of existing posts
 
@@ -77,13 +77,13 @@ Post type uses the skill's names: Doctrinal / flagship, Feast / moed, Study / se
 | 5. The nations join Israel: grafted in, not substitutes | `yom_kippur_and_messiah_of_israel`; `unless-you-are-circumcised-you-cannot-be-saved` | Covered; no post works through Romans 11. Backlog rank 13. |
 | 6. The moedim belong to the LORD; Messiah's work is read through them | `messianic-perspectives-the-lords-appointed-times`; `sukkot`; `yom_kippur_and_messiah_of_israel`; `messianic-perspectives-passover-2017`; `hanukkah-feast-of-dedication` (a non-Leviticus 23 feast) | Covered for Passover, Yom Kippur and Sukkot; the other appointed times are the Lens 1 gaps. |
 
-## 5. Existing-post issues (flag only; no post was edited)
+## 5. Existing-post issues (flagged only; a later amendment lowercased the tags of three posts)
 
 Each item names the post and the issue. The `discovering-moses-*` posts use "G-d" by the author's request, and the skill default is "God". An item below is a mix within one post, a convention that differs from a linked sister post, or another issue.
 
-- `land-of-israel`: encyclopedic, generic voice; no Scripture is cited at all, so its claims about the land are not read from the text; no Messiah, no covenantal argument; all lowercase tags (`israel, land, people of israel`).
+- `land-of-israel`: encyclopedic, generic voice; no Scripture is cited at all, so its claims about the land are not read from the text; no Messiah, no covenantal argument.
 - `what-is-judaism`: the title asks "What is Messianic Judaism?" but the slug says `what-is-judaism`; generic voice with one passage (Gen. 22) behind it; the description is ungrammatical ("the part of the Jewish History"); malformed tags (`israel, judaism messianic`); uses "G-d" while the skill default is "God".
-- `violins-of-hope`: a news item about an event on April 4-5, 2020 (now past) with no Scripture and no teaching; lowercase tags, including `auschwitz gas chambers`.
+- `violins-of-hope`: a news item about an event on April 4-5, 2020 (now past) with no Scripture and no teaching; tags include `auschwitz gas chambers`.
 - `principles-for-the-study-of-the-bible`: tags are copied from Discovering Moses (`moses, discovering moses`) although the post is a general method; no `series` field; title capitalization ("Study Of"); the description is the post's own sentence, not a thesis; relies on named tools and links (e-Sword, studyBible.info) that can go stale.
 - `principles-for-the-study-of-the-bible-word-study`: same copied tags; a thin description ("the Messianic way"); screenshots of e-Sword steps (stale if the tool changes); no `series` field and no link to the first part; uses "God" while its Discovering Moses companion pages use "G-d".
 - `monroe-mens-bible-study`: "God" in prose (lines 14 and 18) and "G-d" in the session link titles: the divine-name convention is mixed within one post; the session list is hand-written and will not update if parts are added.
@@ -96,10 +96,10 @@ Each item names the post and the issue. The `discovering-moses-*` posts use "G-d
 - `story_of_hanukkah`: underscored slug (`story_of_hanukkah`, like `yom_kippur_and_messiah_of_israel`; all other slugs use hyphens); the opening heading is a goo.gl short link that may no longer resolve; says "What would Jesus Do?" and "Jesus celebrated Hanukkah" where the skill says "Yeshua (Jesus)" at first use; uses "G-d" while its companion `hanukkah-feast-of-dedication` uses "God": two linked posts, two divine-name conventions.
 - `sukkot`: the claim that 71 bulls represent the seventy nations plus Israel is given as "believed significant" with no source (an unsourced claim; should be labelled rabbinic tradition and cited); the post ends on the details of building a sukkah and a bare "Chag Sukkot!" rather than the skill's ending (a Scripture of hope, reflective questions, blessing).
 - `yom_kippur_and_messiah_of_israel`: slug with underscores; the title is in capitals; sweeping institutional statements ("the history of the Gentile Church wanting nothing to do with the very purposes of G-d") that the skill asks to temper into charitable critique of ideas; only prose "G-d" with "God" inside quotation blocks (consistent under the prose rule).
-- `unless-you-are-circumcised-you-cannot-be-saved`: the title is a full sentence ending in a period; only two tags (`acts15, messianic perspective`) and neither is capitalized; 3,623 words; uses "God" while the other Messianic Perspectives posts use "G-d".
+- `unless-you-are-circumcised-you-cannot-be-saved`: the title is a full sentence ending in a period; it has only two tags (`acts15, messianic perspective`); 3,623 words; uses "God" while the other Messianic Perspectives posts use "G-d".
 - `a-jewish-kingdom`: 3,726 words, above the flagship range (3,000-3,400); sections 9 and 10 carry strong claims (later "Christians" intentionally altered the text; the Vulgate translators "did not know what the actual biblical text said") that should be source-checked before they are reused in new posts.
-- `hanukkah-feast-of-dedication`: tagged "Messianic Perspectives" with no `series`; 3,144 words, slightly above the 3,000-word feast ceiling (acceptable for its scope).
-- Tags overall: capitalization is inconsistent (the Discovering Moses and older posts use lowercase; the 2026 posts use Capitalized Tags). Tag pages are not split, because tags are lower-cased before slugging, but the displayed tag names are inconsistent.
+- `hanukkah-feast-of-dedication`: tagged "messianic perspectives" with no `series`; 3,144 words, slightly above the 3,000-word feast ceiling (acceptable for its scope).
+- Tags overall: the convention is lowercase tags, matching the other 27 reviewed posts and the five drafts. The three posts that used Capitalized Tags (`a-jewish-kingdom`, `hanukkah-feast-of-dedication`, `moedim-companion-apps`) were lowercased in this goal. Tag pages were never split, because tags are lower-cased before slugging.
 - Divine name overall: Discovering Moses, `story_of_hanukkah`, `what-is-judaism`, `messianic-perspectives-*` and `yom_kippur_and_messiah_of_israel` use "G-d"; `sukkot` (37 G-d, 0 God) uses "G-d" too; `a-jewish-kingdom`, `unless-you-are-circumcised-you-cannot-be-saved`, `hanukkah-feast-of-dedication`, `land-of-israel` and `principles-for-the-study-of-the-bible` use "God" (`principles-for-the-study-of-the-bible-word-study` has one occurrence). The new drafts follow the skill default ("God") and never mix the two. In the Discovering Moses series, only prose is "G-d"; text inside quotation marks stays verbatim.
 
 ## 6. Ranked suggestions
@@ -131,3 +131,15 @@ Ranking weights seasonal priority: a gap whose feast comes next on the calendar 
 5. Run `npm run build`, then commit the regenerated `public/feed.xml` and `public/sitemap*.xml` together with the post (the CI feeds check compares them).
 6. Run `npm test` before merging.
 7. Publish in rank order where one draft links another: `shavuot-torah-spirit-new-covenant` links `unleavened-bread-and-firstfruits`, so the Unleavened Bread post must be published first (or the link removed).
+
+## 8. Publishing schedule
+
+Each draft is published about 2-3 weeks before its feast, in this order. Feast dates are checked against `app/lib/feasts/calendar.mjs` (they match).
+
+1. `shabbat-first-of-the-appointed-times`: January 2027 (no feast date; it opens the cycle).
+2. `purim-hidden-face-of-god`: early March 2027 (Purim 23 March 2027).
+3. `unleavened-bread-and-firstfruits`: early April 2027 (Passover 21 April 2027; Unleavened Bread 22 April 2027).
+4. `shavuot-torah-spirit-new-covenant`: late May 2027 (Shavuot 11 June 2027).
+5. `yom-teruah-day-of-the-shofar`: mid-September 2027 (Yom Teruah 2 October 2027).
+
+Unleavened Bread must go out before Shavuot, because the Shavuot post links to it.

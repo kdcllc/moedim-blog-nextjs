@@ -2,7 +2,7 @@
 title: "Two Companion Apps: the Moedim Bible and The Story of Hanukkah"
 date: 2026/12/2
 description: "Meet the two companion apps to Moedim.dev: the Moedim Bible, Hebrew and English side by side, and The Story of Hanukkah picture book."
-tag: Companion Apps, Moedim Bible, Bible Study, Messianic Perspectives
+tag: companion apps, moedim bible, bible study, messianic perspectives
 author: Moedim.dev
 ---
 

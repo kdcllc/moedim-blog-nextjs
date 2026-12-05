@@ -132,7 +132,9 @@ function sectionAfterLastH2(post) {
 
 describe('Discovering Moses series style contract', () => {
   let findRefs
+  let isDraft
   before(async () => {
+    isDraft = (await import(pathToFileURL(path.join(REAL_ROOT, 'app', 'lib', 'posts', 'draft.mjs')).href)).isDraft
     const mod = await import(pathToFileURL(path.join(REAL_ROOT, 'app', 'lib', 'scripture', 'scripture.mjs')).href)
     findRefs = mod.findScriptureRefs
   })
@@ -141,7 +143,10 @@ describe('Discovering Moses series style contract', () => {
     const found = fs
       .readdirSync(postsDir)
       .filter((f) => f.endsWith('.md'))
-      .filter((f) => matter(fs.readFileSync(path.join(postsDir, f), 'utf8')).data.series === SERIES)
+      .filter((f) => {
+        const data = matter(fs.readFileSync(path.join(postsDir, f), 'utf8')).data
+        return data.series === SERIES && !isDraft(data)
+      })
       .map((f) => f.replace(/\.md$/, ''))
       .sort()
     const expected = SERIES_POSTS.map((p) => p.slug).sort()
