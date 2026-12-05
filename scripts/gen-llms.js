@@ -1,5 +1,5 @@
 // Build-time /llms.txt generator (llmstxt.org shape): writes public/llms.txt, a Markdown index of the site.
-// Depends only on Node built-ins, gray-matter, and the shared modules app/lib/series/series.mjs and app/lib/apps/apps.mjs. The file is generated and gitignored.
+// Depends only on Node built-ins, gray-matter, and the shared modules app/lib/series/series.mjs, app/lib/apps/apps.mjs and the draft contract app/lib/posts/draft.mjs. The file is generated and gitignored.
 const fs = require('fs')
 const path = require('path')
 const { pathToFileURL } = require('url')
@@ -18,16 +18,19 @@ function oneLine(text) {
 }
 
 async function readPosts(root) {
+  const { isDraft } = await import(pathToFileURL(path.join(__dirname, '..', 'app', 'lib', 'posts', 'draft.mjs')).href)
   const dir = path.join(root, 'posts')
   const names = (await fs.promises.readdir(dir)).filter(
     (name) => !name.startsWith('index.') && /\.mdx?$/.test(name)
   )
-  const entries = await Promise.all(
+  const all = await Promise.all(
     names.map(async (name) => {
       const data = matter(await fs.promises.readFile(path.join(dir, name))).data
+      if (isDraft(data)) return null
       return { slug: name.replace(/\.mdx?$/, ''), data, date: parseDate(data.date) }
     })
   )
+  const entries = all.filter(Boolean)
   // Date descending, then slug descending (same as the feed).
   entries.sort((a, b) => b.date - a.date || (a.slug > b.slug ? -1 : a.slug < b.slug ? 1 : 0))
   return entries

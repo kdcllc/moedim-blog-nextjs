@@ -1,5 +1,7 @@
+// Build-time RSS generator: writes public/feed.xml from posts/ frontmatter. Inputs: posts/, the draft contract app/lib/posts/draft.mjs; exports buildFeedXml(root).
 const { promises: fs } = require('fs')
 const path = require('path')
+const { pathToFileURL } = require('url')
 const RSS = require('rss')
 const matter = require('gray-matter')
 
@@ -14,7 +16,9 @@ function parseDate(value) {
   return new Date(value)
 }
 
-async function generate() {
+async function buildFeedXml(root) {
+  // Resolved from this script's location, not from root (fixture roots do not contain the contract).
+  const { isDraft } = await import(pathToFileURL(path.join(__dirname, '..', 'app', 'lib', 'posts', 'draft.mjs')).href)
 
   const feed = new RSS({
     title: 'Moedim.dev - Appointed Times',
@@ -23,7 +27,7 @@ async function generate() {
     feed_url: SITE_URL + '/feed.xml',
   })
 
-  const posts = await fs.readdir(path.join(__dirname, '..', 'posts'))
+  const posts = await fs.readdir(path.join(root, 'posts'))
 
   const entries = (
     await Promise.all(
@@ -31,9 +35,10 @@ async function generate() {
         if (name.startsWith('index.')) return null
 
         const content = await fs.readFile(
-          path.join(__dirname, '..', 'posts', name)
+          path.join(root, 'posts', name)
         )
         const frontmatter = matter(content)
+        if (isDraft(frontmatter.data)) return null
 
         return {
           slug: name.replace(/\.mdx?/, ''),
@@ -67,7 +72,16 @@ async function generate() {
     )
   }
 
+  return xml
+}
+
+async function generate() {
+  const xml = await buildFeedXml(path.join(__dirname, '..'))
   await fs.writeFile('./public/feed.xml', xml)
 }
 
-generate()
+module.exports = { buildFeedXml }
+
+if (require.main === module) {
+  generate()
+}

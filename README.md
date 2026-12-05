@@ -75,6 +75,7 @@ tag: tags, separated, by commas
 author: Moedim.dev
 coverImage: /images/your-image.jpg
 series: Optional Series Name
+draft: true # Optional; keeps the post unpublished, remove it to publish
 ---
 
 Your article content in markdown...
@@ -90,6 +91,9 @@ Your article content in markdown...
 - `author` (required): Author name; tests fail when it is blank or "You" or "Imported". Posts use `author: Moedim.dev`
 - `coverImage` (optional): Path to cover image (e.g., `/images/photo.jpg`); shown on the post page and listed in the post's structured data after the generated share card (it is no longer the share image)
 - `series` (optional): Series name; posts with the same name form a series, ordered by post date
+- `draft` (optional): `draft: true` (the YAML boolean, or the string "true" in any case) marks the post as an unpublished draft; absent or any other value means published. Drafts are left out of every output in every environment, including `next dev` (there is no preview mode): post pages, home and paging, tags, series, feasts, related posts, the RSS feed, `llms.txt`, the search index, the sitemap, share cards and the newsletter. To publish, remove `draft: true`, set the real `date`, add the slug to the feast's `postSlugs` in `app/lib/feasts/calendar.mjs` when it is a feast post, run `npm run build` and commit the regenerated `public/feed.xml` and `public/sitemap*.xml`. The full checklist is in [docs/content-roadmap.md](docs/content-roadmap.md).
+
+See [docs/content-roadmap.md](docs/content-roadmap.md) for the content gap review of the existing posts and the ranked list of suggested articles.
 
 ### Adding word studies
 
@@ -175,7 +179,7 @@ az staticwebapp secrets list --name moedim-blog --resource-group moedim-blog-rg 
 
 Recommended: store it as an **environment secret** on the `production` environment and restrict that environment's deployment branches to `master` (Settings → Environments), because a repository secret is readable by workflows running on any branch. A repository secret (Settings → Secrets and variables → Actions) also works.
 
-**Generated files**: the build always regenerates `public/feed.xml` and `public/llms.txt` (both before `next build`; `public/llms.txt` is gitignored and not committed) and `public/sitemap*.xml` and `robots.txt` (`next-sitemap` in `postbuild`, then `scripts/copy-sitemap.js` copies them into `out/`), so the deployed site always gets fresh copies. The committed copies are kept because tests read them and the check below compares against them.
+**Generated files**: the build always regenerates `public/feed.xml` and `public/llms.txt` (both before `next build`; `public/llms.txt` is gitignored and not committed) and `public/sitemap*.xml` and `robots.txt` (`next-sitemap` in `postbuild`, then `scripts/copy-sitemap.js` copies them into `out/`), so the deployed site always gets fresh copies (draft posts are left out of the feed, sitemap, `llms.txt` and search index). The committed copies are kept because tests read them and the check below compares against them.
 
 **Generated feed check**: after `npm run build`, compare the regenerated `public/feed.xml` and `public/sitemap*.xml` post URLs with the committed versions (timestamps and ordering are ignored):
 
@@ -183,7 +187,7 @@ Recommended: store it as an **environment secret** on the `production` environme
 node scripts/check-generated-feeds.js [--base <git-ref>]   # --help for usage
 ```
 
-Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js`, `scripts/contact-pages.test.js`, `scripts/home-latest-lib.test.js` and `scripts/home-latest.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
+Exit codes: `0` match, `1` differences (the URLs are listed; run `npm run build` and commit the regenerated files), `2` usage or setup error. Its tests (and `scripts/search.test.js`, `scripts/offline.test.js`, `scripts/ui-theme.test.js`, `scripts/feasts.test.js`, `scripts/related.test.js`, `scripts/series.test.js`, `scripts/feasts-ics.test.js`, `scripts/update-notice.test.js`, `scripts/scripture.test.js`, `scripts/scripture-index.test.js`, `scripts/glossary.test.js`, `scripts/seo.test.js`, `scripts/search-indexing.test.js`, `scripts/toc.test.js`, `scripts/words.test.js`, `scripts/content-rules.test.js`, `scripts/reader-polish.test.js`, `scripts/companion-apps.test.js`, `scripts/contact-contract.test.js`, `scripts/contact-api.test.js`, `scripts/newsletter.test.js`, `scripts/contact-pages.test.js`, `scripts/home-latest-lib.test.js`, `scripts/home-latest.test.js` and `scripts/drafts.test.js`) run with `npm test` (`node --test 'scripts/*.test.js'`), which CI runs on every pull request.
 
 ### Contact and newsletter
 
@@ -274,7 +278,8 @@ moedim-blog-nextjs/
 ├── api/                    # Azure Functions API (contact, subscribe, confirm, unsubscribe) and scripts/notify-subscribers.mjs
 ├── infra/                  # Bicep template (main.bicep) and example parameters
 ├── docs/                   # Offline support, PWA, markdown, pages and build-fix notes, and:
-│   └── contact-and-newsletter.md # Contact and newsletter setup
+│   ├── contact-and-newsletter.md # Contact and newsletter setup
+│   └── content-roadmap.md # Content gap review and ranked article suggestions
 ├── app/
 │   ├── components/         # Reusable components
 │   │   ├── Header.tsx      # Navigation with theme toggle
@@ -330,6 +335,7 @@ moedim-blog-nextjs/
 │   ├── lib/feasts/         # Dependency-free Hebrew-calendar module and feast list (calendar.mjs)
 │   ├── lib/feasts/ics.mjs  # iCalendar generation for the feast list
 │   ├── lib/apps/           # Companion-apps registry (apps.mjs)
+│   ├── lib/posts/          # Draft contract (draft.mjs)
 │   ├── lib/related/        # Related-posts ranking (related.mjs)
 │   ├── lib/series/         # Series grouping and navigation (series.mjs)
 │   ├── lib/scripture/      # Scripture reference linking (scripture.mjs)
@@ -356,7 +362,7 @@ moedim-blog-nextjs/
 ├── styles/
 │   └── globals.css         # Global styles & theme tokens
 └── scripts/
-    ├── gen-rss.js                  # RSS feed generation (runs as part of build)
+    ├── gen-rss.js                  # RSS feed generation (runs as part of build; exports buildFeedXml)
     ├── generate-pwa-icons.js       # PWA icon generation (npm run generate-icons)
     ├── check-generated-feeds.js    # CI check: feed/sitemap post URLs match committed files
     ├── check-generated-feeds.test.js # Tests for the feed check and gen-rss.js
@@ -384,6 +390,7 @@ moedim-blog-nextjs/
     ├── contact-api.test.js         # Tests for the contact and newsletter API
     ├── newsletter.test.js          # Tests for the newsletter notifier
     ├── contact-pages.test.js       # Tests for the contact and status pages, Contact links, llms.txt and search index entries, sitemap exclusions, the service worker /api/ rule, and the workflow and SWA configuration
+    ├── drafts.test.js              # Tests that draft posts stay out of every output
     ├── content-rules.test.js       # Tests for post description length and author rules
     ├── home-latest-lib.test.js     # Tests for the pagination and post-views modules
     ├── home-latest.test.js         # Tests for the paged homepage: routes, switcher, pager, panel CSS and the /page/1 redirect

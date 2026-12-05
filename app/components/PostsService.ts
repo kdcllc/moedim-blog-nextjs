@@ -17,22 +17,35 @@ export const tagToSlug = (tag: string): string => {
         .replace(/^-+|-+$/g, '');
 };
 
+// Local mirror of isDraft from app/lib/posts/draft.mjs (the source of truth). It is not imported because the vm test
+// loaders (for example scripts/ui-theme.test.js, scripts/search.test.js, and other vm-based loaders) throw on unlisted
+// modules. scripts/drafts.test.js holds the parity test between this function and draft.mjs.
+export const isDraftPost = (data: unknown): boolean => {
+    if (data === null || typeof data !== 'object') return false;
+    const value = (data as Record<string, unknown>).draft;
+    if (value === true) return true;
+    return typeof value === 'string' && value.trim().toLowerCase() === 'true';
+};
+
 export const getPostMetadata = cache((sortOrder: SortOrder = 'desc'): PostMetadata[] => {
     const files = fs.readdirSync(folder);
     const mdPosts = files.filter((file) => file.endsWith(".md"));
 
     // get gray-matter data from each file.
 
-    const posts = mdPosts.map((fileName) =>  {
+    const posts = mdPosts.flatMap((fileName) =>  {
         const content = fs.readFileSync(`posts/${fileName}`, "utf8");
         const metadata = matter(content);
+
+        // Drafts are excluded in every environment, including next dev.
+        if (isDraftPost(metadata.data)) return [];
 
         const tagString = metadata.data.tags || metadata.data.tag || '';
         const tagsArray = typeof tagString === 'string' 
             ? tagString.split(',').map((tag: string) => tag.trim()).filter((tag: string) => tag.length > 0)
             : [];
 
-        return {
+        return [{
             title: metadata.data.title,
             date: metadata.data.date,
             subtitle: metadata.data.subtitle,
@@ -44,7 +57,7 @@ export const getPostMetadata = cache((sortOrder: SortOrder = 'desc'): PostMetada
             coverImage: metadata.data.coverImage,
             readingTime: calculateReadingTime(metadata.content),
             series: typeof metadata.data.series === 'string' && metadata.data.series.trim() ? metadata.data.series.trim() : undefined,
-        };
+        }];
     });
 
     // Sort posts by date; ties broken by slug (asc), and desc is the exact reverse of asc

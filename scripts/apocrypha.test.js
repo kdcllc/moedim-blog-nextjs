@@ -90,6 +90,12 @@ before(async () => {
   idx = await imp('app/lib/scripture/scripture-index.mjs')
   svc = loadPostsService()
   posts = inRoot(() => svc.getPostMetadata('asc').map((p) => ({ file: `posts/${p.slug}.md`, slug: p.slug, title: p.title, date: p.date, content: svc.getPostContent(p.slug).content })))
+  // The service lists published posts only; drafts are held to the same Apocrypha rules, so add them from disk.
+  const { isDraft } = require(path.join(REAL_ROOT, 'app/lib/posts/draft.mjs'))
+  for (const f of fs.readdirSync(path.join(ROOT, 'posts')).filter((n) => n.endsWith('.md')).sort()) {
+    const { data, content } = matter(fs.readFileSync(path.join(ROOT, 'posts', f), 'utf8'))
+    if (isDraft(data)) posts.push({ file: `posts/${f}`, slug: f.replace(/\.md$/, ''), title: String(data.title), date: String(data.date), content })
+  }
   distinct = new Map()
   for (const p of posts) for (const r of apo.findApocryphaRefs(idx.citableText(p.content))) if (!distinct.has(r.text)) distinct.set(r.text, r)
 })

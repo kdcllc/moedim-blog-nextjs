@@ -21,6 +21,9 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel))
 
 // typescript always comes from the real repo so copies need nothing extra.
 const TS = require(path.join(REAL_ROOT, 'node_modules', 'typescript'))
+const matter = require(path.join(REAL_ROOT, 'node_modules', 'gray-matter'))
+// Draft rule: the one contract in app/lib/posts/draft.mjs (never hand-copied). Drafts are excluded from every published output.
+const { isDraft } = require(path.join(REAL_ROOT, 'app/lib/posts/draft.mjs'))
 
 const ORIGIN = 'https://x.test'
 let core
@@ -292,7 +295,9 @@ describe('Contract: real search index', () => {
     // B18: only the in-memory build, never a possibly stale on-disk public/search-index.json; nothing is written.
     const index = require(path.join(ROOT, 'scripts', 'gen-search-index.js')).buildIndex(ROOT)
     const posts = core.postsFromIndex(index)
-    const files = fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md'))
+    const files = fs
+      .readdirSync(path.join(ROOT, 'posts'))
+      .filter((f) => f.endsWith('.md') && !isDraft(matter(fs.readFileSync(path.join(ROOT, 'posts', f), 'utf8')).data))
     assert.ok(posts.length > 0)
     assert.equal(posts.length, files.length)
     for (const p of posts) {

@@ -17,6 +17,9 @@ const ROOT = process.env.SEARCH_INDEXING_TEST_ROOT
   : path.resolve(__dirname, '..')
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
+// Draft rule: the one contract in app/lib/posts/draft.mjs (never hand-copied). Drafts never reach the sitemap, feed or llms.txt.
+const { isDraft } = require(path.join(__dirname, '..', 'app/lib/posts/draft.mjs'))
+const isPublishedFile = (n) => !isDraft(require('gray-matter')(fs.readFileSync(path.join(ROOT, 'posts', n), 'utf8')).data)
 const readJson = (rel) => JSON.parse(read(rel))
 const loadFresh = (rel) => {
   const file = path.join(ROOT, rel)
@@ -126,7 +129,7 @@ describe('sitemap lastmod', () => {
 
   test('committed sitemap post lastmods equal postLastmod for every post file', () => {
     const xml = read('public/sitemap-0.xml')
-    const slugs = fs.readdirSync(path.join(ROOT, 'posts')).filter((n) => /\.md$/.test(n) && !n.startsWith('index.')).map((n) => n.replace(/\.md$/, ''))
+    const slugs = fs.readdirSync(path.join(ROOT, 'posts')).filter((n) => /\.md$/.test(n) && !n.startsWith('index.') && isPublishedFile(n)).map((n) => n.replace(/\.md$/, ''))
     assert.ok(slugs.length > 0)
     for (const slug of slugs) {
       const m = new RegExp(`<loc>https://moedim\\.dev/posts/${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>([^<]*)</lastmod>`).exec(xml)
@@ -170,7 +173,7 @@ describe('llms.txt', () => {
     const slugs = lines.map((l) => /\]\(https:\/\/moedim\.dev\/posts\/([^)]+)\)/.exec(l)[1])
     assert.ok(feedSlugs.length >= 28)
     assert.deepEqual(slugs, feedSlugs)
-    const postFiles = fs.readdirSync(path.join(ROOT, 'posts')).filter((n) => /\.md$/.test(n) && !n.startsWith('index.'))
+    const postFiles = fs.readdirSync(path.join(ROOT, 'posts')).filter((n) => /\.md$/.test(n) && !n.startsWith('index.') && isPublishedFile(n))
     assert.equal(lines.length, postFiles.length)
   })
 
@@ -181,8 +184,9 @@ describe('llms.txt', () => {
     const posts = fs
       .readdirSync(dir)
       .filter((n) => !n.startsWith('index.') && /\.mdx?$/.test(n))
-      .map((n) => {
-        const data = matter(fs.readFileSync(path.join(dir, n))).data
+      .map((n) => ({ n, data: matter(fs.readFileSync(path.join(dir, n))).data }))
+      .filter(({ data }) => !isDraft(data))
+      .map(({ n, data }) => {
         const m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(data.date).trim())
         return { slug: n.replace(/\.mdx?$/, ''), title: data.title, series: data.series, date: data.date instanceof Date ? data.date : new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) }
       })

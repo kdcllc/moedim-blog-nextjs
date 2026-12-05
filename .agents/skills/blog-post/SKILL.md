@@ -166,6 +166,7 @@ author: Moedim.dev
 tags: [Tag, Tag, Tag, Tag]   # 4–6, capitalized
 image: "suggested-hero-image.jpg"   # plus a one-line description of the suggested image
 series: "Series Name"        # omit if standalone
+draft: true                  # optional; keeps the post unpublished until removed
 ---
 
 Opening paragraph(s)...

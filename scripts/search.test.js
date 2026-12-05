@@ -33,7 +33,11 @@ after(() => {
   for (const d of tmpDirs) fs.rmSync(d, { recursive: true, force: true })
 })
 
-const postFiles = () => fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md'))
+// Draft rule: the one contract in app/lib/posts/draft.mjs (never hand-copied). Drafts are excluded from every published output.
+const { isDraft } = require(path.join(REAL_ROOT, 'app/lib/posts/draft.mjs'))
+// Published post files only: drafts never reach the search index.
+const postFiles = () =>
+  fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md') && !isDraft(MATTER(fs.readFileSync(path.join(ROOT, 'posts', f), 'utf8')).data))
 
 // ---------------------------------------------------------------- Generator
 describe('Generator: buildIndex', () => {
@@ -108,7 +112,7 @@ describe('Generator: buildIndex', () => {
     fs.mkdirSync(path.join(dir, 'scripts'))
     fs.copyFileSync(path.join(ROOT, 'scripts/gen-search-index.js'), path.join(dir, 'scripts/gen-search-index.js'))
     fs.cpSync(path.join(ROOT, 'posts'), path.join(dir, 'posts'), { recursive: true })
-    for (const rel of ['app/about/about.md', 'app/photos/page.tsx']) {
+    for (const rel of ['app/about/about.md', 'app/photos/page.tsx', 'app/lib/posts/draft.mjs']) {
       fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true })
       fs.copyFileSync(path.join(ROOT, rel), path.join(dir, rel))
     }
