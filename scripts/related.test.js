@@ -16,6 +16,10 @@ const ROOT = process.env.RELATED_TEST_ROOT ? path.resolve(process.env.RELATED_TE
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 // gray-matter always comes from the real repo so copies need nothing extra.
 const matter = require(path.join(REAL_ROOT, 'node_modules', 'gray-matter'))
+// Draft rule: the one contract in app/lib/posts/draft.mjs (never hand-copied). Drafts are excluded from every published output.
+const { isDraft } = require(path.join(REAL_ROOT, 'app/lib/posts/draft.mjs'))
+const publishedPostFiles = () =>
+  fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md') && !isDraft(matter(fs.readFileSync(path.join(ROOT, 'posts', f), 'utf8')).data))
 
 const gitStatus = () => {
   const r = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: REAL_ROOT, encoding: 'utf8' })
@@ -297,7 +301,7 @@ describe('relatedPosts on the real posts', () => {
   })
 
   test('the real posts are loaded from PostsService (newest first, one per file)', () => {
-    assert.equal(all.length, fs.readdirSync(path.join(ROOT, 'posts')).filter((f) => f.endsWith('.md')).length)
+    assert.equal(all.length, publishedPostFiles().length)
     const times = all.map((p) => new Date(p.date).getTime())
     assert.deepEqual(times, [...times].sort((x, y) => y - x))
     assert.ok(all.length >= 20)

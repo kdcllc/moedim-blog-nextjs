@@ -62,11 +62,13 @@ async function main({ dryRun, max }) {
 
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
   const matter = createRequire(import.meta.url)('gray-matter')
+  const { isDraft } = await import(new URL('../../app/lib/posts/draft.mjs', import.meta.url).href)
   const dir = path.join(root, 'posts')
   const posts = readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
-    .map((f) => {
-      const { data } = matter(readFileSync(path.join(dir, f), 'utf8'))
+    .map((f) => ({ f, data: matter(readFileSync(path.join(dir, f), 'utf8')).data }))
+    .filter(({ data }) => !isDraft(data))
+    .map(({ f, data }) => {
       return { slug: f.slice(0, -3), title: String(data.title ?? f.slice(0, -3)), description: data.description ?? '', date: data.date }
     })
 

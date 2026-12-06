@@ -1,9 +1,11 @@
 // Build-time search index generator: writes public/search-index.json (a SearchIndexFile, see
 // app/lib/search/core.d.mts) with one doc per post plus the About and Photos pages.
-// Runs from the repo root (paths resolve against process.cwd()). Depends only on Node built-ins and gray-matter.
+// Runs from the repo root (paths resolve against process.cwd()). Depends only on Node built-ins, gray-matter and the draft contract app/lib/posts/draft.mjs.
 const fs = require('fs')
 const path = require('path')
 const matter = require('gray-matter')
+// Draft contract (Node 22 require(esm)); resolved from this script's location, never from rootDir.
+const { isDraft } = require(path.join(__dirname, '..', 'app', 'lib', 'posts', 'draft.mjs'))
 
 const CONTACT_DESCRIPTION = 'Write to the author with questions, prayer requests or speaking invitations, and get new articles by email.'
 const PHOTOS_DESCRIPTION = 'Photos from Israel: Jerusalem and the Red Sea.'
@@ -142,6 +144,7 @@ function buildIndex(rootDir) {
     if (!name.endsWith('.md')) continue
     const rel = 'posts/' + name
     const { data, content } = matter(fs.readFileSync(path.join(postsDir, name), 'utf8'))
+    if (isDraft(data)) continue
     if (typeof data.title !== 'string' || !data.title.trim()) throw new Error(rel + ': missing or empty title')
     if (data.date === undefined || data.date === null || data.date === '') throw new Error(rel + ': missing date')
     const date = parseDate(data.date)

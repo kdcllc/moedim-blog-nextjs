@@ -2,7 +2,7 @@
 title: "Hanukkah: The Feast That Waited for a Prophet"
 date: 2026/12/01
 description: "Hanukkah is the eight-day feast of the Temple's rededication. Read from 1 and 2 Maccabees and John 10, it points to Yeshua, whom the Father consecrated."
-tag: "Hanukkah, Feast of Dedication, Maccabees, Messiah, Gospel of John, Messianic Perspectives"
+tag: "hanukkah, feast of dedication, maccabees, messiah, gospel of john, messianic perspectives"
 author: Moedim.dev
 coverImage: /images/dawn-builders-of-the-ancient-temple.png
 ---

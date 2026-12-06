@@ -19,6 +19,8 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const real = (name) => require(path.join(REAL_ROOT, 'node_modules', name))
 const TS = real('typescript')
 const matter = real('gray-matter')
+// Draft rule: the one contract in app/lib/posts/draft.mjs (never hand-copied). Drafts are excluded from every published output.
+const { isDraft } = require(path.join(REAL_ROOT, 'app/lib/posts/draft.mjs'))
 
 const gitStatus = () => {
   const r = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: REAL_ROOT, encoding: 'utf8' })
@@ -280,6 +282,8 @@ describe('FEASTS', () => {
 describe('post curation', () => {
   const postsDir = () => path.join(ROOT, 'posts')
   const postSlugsOnDisk = () => fs.readdirSync(postsDir()).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
+  // Drafts are not on any feast page, so the 'listed under that feast' rule applies to published posts only.
+  const publishedSlugsOnDisk = () => postSlugsOnDisk().filter((s) => !isDraft(matter(fs.readFileSync(path.join(postsDir(), `${s}.md`), 'utf8')).data))
 
   test('every postSlugs entry and APPOINTED_TIMES_POST exist in posts/', () => {
     const onDisk = new Set(postSlugsOnDisk())
@@ -299,7 +303,7 @@ describe('post curation', () => {
       ['yom-teruah', /rosh[ _-]hashanah|yom[ _-]teruah|trumpets/],
     ]
     const missing = []
-    for (const slug of postSlugsOnDisk()) {
+    for (const slug of publishedSlugsOnDisk()) {
       const data = matter(fs.readFileSync(path.join(postsDir(), `${slug}.md`), 'utf8')).data
       const raw = data.tags || data.tag || ''
       const tags = typeof raw === 'string' ? raw.split(',').map((t) => t.trim().toLowerCase()) : []
