@@ -56,3 +56,6 @@ export function lexiconUrl(strongs: string): string;
 
 /** One entry per distinct number cited in any post's content, Hebrew first then by number. Does not mutate `posts`. */
 export function buildWordIndex(posts: { slug: string; title: string; date?: string; content: string }[]): WordIndexEntry[];
+
+/** Meta description for a word page: name, Strong's number, meaning and citing-post count, at most 160 characters. */
+export function wordDescription(entry: WordIndexEntry): string;

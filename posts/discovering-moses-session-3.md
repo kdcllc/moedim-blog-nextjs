@@ -62,13 +62,13 @@ Can you relate to G-d's patience with you? Each day we take our breath, G-d give
 
 To learn how to do your own word study, refer to the following articles:
 
-* [Principles for the Study of the Bible: Word Study](/posts/principles-for-the-study-of-the-bible-word-study/)
-* [Principles for the study of the Bible: Context](/posts/principles-for-the-study-of-the-bible/)
+* [Principles for the Study of the Bible: Word Study](/posts/principles-for-the-study-of-the-bible-word-study)
+* [Principles for the study of the Bible: Context](/posts/principles-for-the-study-of-the-bible)
 
 ## Conclusion
 
 The promise of G-d is His word, and He invites us to search for it as for hidden treasure: if we call out for insight and seek understanding, we will find the knowledge of G-d (Prov. 2:1–5). Are we searching His word with that kind of hunger? And are we patient with others the way G-d has been patient with us?
 
-Next in this series: [These Are the Names of the Sons of Israel](/posts/discovering-moses-session-4/)
+Next in this series: [These Are the Names of the Sons of Israel](/posts/discovering-moses-session-4)
 
 *Shalom.*

@@ -130,6 +130,6 @@ Throughout the Bible, leprosy is a model for sin. In his gospel to the Jews, Mat
 
 Our hope rests in the promise Yeshua gave: “rejoice that your names are written in heaven” (Lk. 10:20). How are we doing as men with G-d’s promises to our lives? Are we applying our head knowledge in everyday situations? Let us strive to become lifelong learners in G-d’s school of the Holy Spirit.
 
-Next in this series: [Fourth Excuse of Moses](/posts/discovering-moses-fourth-excuse-moses/)
+Next in this series: [Fourth Excuse of Moses](/posts/discovering-moses-fourth-excuse-moses)
 
 *Shalom.*

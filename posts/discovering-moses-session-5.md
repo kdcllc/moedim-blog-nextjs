@@ -80,6 +80,6 @@ Knowledge that begins with ourselves ends in fear, while knowledge that begins w
 
 Where do we turn when we must discern good from evil? Who are the men beside us to whom we can turn for godly advice?
 
-Next in this series: [The Midwives Who Feared G-d](/posts/discovering-moses-session-6/)
+Next in this series: [The Midwives Who Feared G-d](/posts/discovering-moses-session-6)
 
 *Shalom.*

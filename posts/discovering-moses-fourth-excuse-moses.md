@@ -102,6 +102,6 @@ We observed that in G-d’s response to Moses He takes responsibility for His un
 
 Do we believe that His grace is sufficient? Where are we looking for our strength, to our own limitations or to the One who made the mouth? So as men, let us live our lives in such a way that we show where our sufficiency comes from.
 
-Next in this series: [Fifth Excuse of Moses](/posts/discovering-moses-fifth-excuse-moses/)
+Next in this series: [Fifth Excuse of Moses](/posts/discovering-moses-fifth-excuse-moses)
 
 *Baruch HaShem.*

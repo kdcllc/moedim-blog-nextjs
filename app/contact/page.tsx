@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "../lib/seo/seo.mjs";
+import { absoluteUrl, pageMetadata } from "../lib/seo/seo.mjs";
+import JsonLd from "../components/JsonLd";
 import PageHero from "../components/PageHero";
 import ContactForm from "../components/contact/ContactForm";
 import SubscribeForm from "../components/contact/SubscribeForm";
 import { TOPICS } from "../../api/src/shared/contract.mjs";
 
+const DESCRIPTION = "Write to Moedim.dev with a question, a prayer request or a speaking invitation, or subscribe to get new articles by email.";
+
 export const metadata: Metadata = {
     ...pageMetadata({ path: "/contact" }),
     title: "Contact",
-    description: "Write to Moedim.dev with a question, a prayer request or a speaking invitation, or subscribe to get new articles by email.",
+    description: DESCRIPTION,
 };
 
 export default function ContactPage() {
     return (
         <>
+            <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact", url: absoluteUrl("/contact"), description: DESCRIPTION }} />
             <PageHero
                 title="Contact"
                 description="Questions and feedback are welcome, as are prayer requests and invitations to speak or teach."

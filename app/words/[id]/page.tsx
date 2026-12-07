@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/seo/seo.mjs";
 import { getPostContent, getPostMetadata } from "../../components/PostsService";
 import { formatDate } from "../../components/formatDate";
-import { buildWordIndex, lexiconUrl } from "../../lib/words/words.mjs";
+import { buildWordIndex, lexiconUrl, wordDescription } from "../../lib/words/words.mjs";
 
 export const dynamicParams = false;
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return {
         ...pageMetadata({ path: `/words/${id}` }),
         title: `${entry.strongs} ${entry.translit ?? entry.lemma ?? ""}`.trim(),
-        description: entry.gloss ?? `Posts that cite Strong's ${entry.strongs}.`,
+        description: wordDescription(entry),
     };
 }
 
@@ -55,6 +55,9 @@ export default async function WordPage({ params }: { params: Promise<{ id: strin
                 <span className="font-medium text-ink">{entry.strongs}</span>
                 {" · "}
                 {entry.gloss ?? "No definition yet"}
+            </p>
+            <p className="mt-4 text-base text-ink-muted">
+                Strong&apos;s {entry.strongs} is cited in {entry.posts.length} {entry.posts.length === 1 ? "post" : "posts"} on Moedim.dev.
             </p>
             <p className="mt-6">
                 <a

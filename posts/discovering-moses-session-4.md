@@ -62,6 +62,6 @@ Man was made in G-d's image, and G-d's desire was for man to represent His image
 
 From seventy persons G-d made a people who were fruitful and exceedingly strong, so that the land was filled with them (Ex. 1:7). If we follow the Lord, we too can be changed. Where do you need to trust G-d with a small beginning, and what in your own household needs His refining?
 
-Next in this series: [A New King Who Did Not Know Joseph](/posts/discovering-moses-session-5/)
+Next in this series: [A New King Who Did Not Know Joseph](/posts/discovering-moses-session-5)
 
 *Shalom.*

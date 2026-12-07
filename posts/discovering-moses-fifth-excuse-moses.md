@@ -14,10 +14,10 @@ The fifth and final excuse of Moses (*Moshe*) must be viewed in light of his pri
 
 | Excuse | G-d’s response | Study |
 | --- | --- | --- |
-| 1st Excuse of Inadequacy: Who am I that I should go? (Ex. 3:11) | I will be with you, when you come out of Egypt, you will serve me on this mountain. (Ex. 3:12) | [First excuse](/posts/discovering-moses-first-excuse-of-moses/) |
-| 2nd Excuse of Illiteracy: Who are you? (Ex. 3:13) | I AM WHO I AM, the G-d of your fathers, Abraham, Isaac, and Jacob. (Ex. 3:14–15) | [Second excuse](/posts/discovering-moses-second-excuse-moses/) |
-| 3rd Excuse of Unbelief: How would the people that you send me to believe me? (Ex. 4:1) | 3 Miracles: 1. LORD turns Moses’ staff into a serpent and then back into staff (Ex. 4:2–4) 2. LORD makes Moses’ hand leprous, then heals it (Ex. 4:6–7) 3. LORD instructs Moses to turn water from the Nile into blood. (Ex. 4:9) | [Third excuse](/posts/discovering-moses-third-excuse-moses/) |
-| 4th Excuse of Inability: I cannot speak well. (Ex. 4:10–12) | Who has made man’s mouth? (Ex. 4:11) | [Fourth excuse](/posts/discovering-moses-fourth-excuse-moses/) |
+| 1st Excuse of Inadequacy: Who am I that I should go? (Ex. 3:11) | I will be with you, when you come out of Egypt, you will serve me on this mountain. (Ex. 3:12) | [First excuse](/posts/discovering-moses-first-excuse-of-moses) |
+| 2nd Excuse of Illiteracy: Who are you? (Ex. 3:13) | I AM WHO I AM, the G-d of your fathers, Abraham, Isaac, and Jacob. (Ex. 3:14–15) | [Second excuse](/posts/discovering-moses-second-excuse-moses) |
+| 3rd Excuse of Unbelief: How would the people that you send me to believe me? (Ex. 4:1) | 3 Miracles: 1. LORD turns Moses’ staff into a serpent and then back into staff (Ex. 4:2–4) 2. LORD makes Moses’ hand leprous, then heals it (Ex. 4:6–7) 3. LORD instructs Moses to turn water from the Nile into blood. (Ex. 4:9) | [Third excuse](/posts/discovering-moses-third-excuse-moses) |
+| 4th Excuse of Inability: I cannot speak well. (Ex. 4:10–12) | Who has made man’s mouth? (Ex. 4:11) | [Fourth excuse](/posts/discovering-moses-fourth-excuse-moses) |
 
 When we gathered this past week and before we began studying the scriptures at hand, we went through the previous excuses of Moses to set up the context for our study. It is crucial for us as believers to know what the Bible says and not what we feel or think about it. The application of the truths can occur once we understand G-d’s original intent of the Scripture.
 

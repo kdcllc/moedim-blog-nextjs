@@ -10,11 +10,11 @@ series: "Discovering Moses"
 
 Moses (*Moshe*) has already said “Who am I?” and heard G-d answer that He would be with him. Now he raises a second objection, and this one is about G-d rather than about himself: “Who are you?” When Moses stands before Israel's elders and says that the G-d of their fathers has sent him, what name will he give if they ask for it? The answer G-d gives, *Ehyeh asher ehyeh* ("I AM WHO I AM"), is one of the most studied statements in the Tanakh, and it turns out to be exactly what a reluctant messenger needs.
 
-In our [First Excuse of Moses](/posts/discovering-moses-first-excuse-of-moses/) we watched a man who had failed forty years earlier look at his own inadequacy and decide that the task was impossible. G-d did not argue with his weakness. He moved the question from Moses' ability to G-d's presence. The second excuse follows from the first: if the mission depends on who is sending him, then Moses needs to know who that is. We will observe the text, study the Hebrew and the Greek translation behind it, and then ask what it means for men who are called to lead.
+In our [First Excuse of Moses](/posts/discovering-moses-first-excuse-of-moses) we watched a man who had failed forty years earlier look at his own inadequacy and decide that the task was impossible. G-d did not argue with his weakness. He moved the question from Moses' ability to G-d's presence. The second excuse follows from the first: if the mission depends on who is sending him, then Moses needs to know who that is. We will observe the text, study the Hebrew and the Greek translation behind it, and then ask what it means for men who are called to lead.
 
 ## The second excuse in the series table
 
-In the [series table of Moses' five excuses](/posts/discovering-moses-fifth-excuse-moses/), the second is labeled “2nd Excuse of Illiteracy: Who are you? (Ex. 3:13)”, and G-d's answer is summarized as “I AM WHO I AM, the G-d of your fathers, Abraham, Isaac, and Jacob. (Ex. 3:14–15)”. The label "illiteracy" points to a gap in knowledge. Moses had grown up in Pharaoh's house and then spent forty years as a shepherd in Midian, and he did not have a ready answer for what Israel's G-d is called or who He is in the face of Egypt's many gods. He did not know enough to answer the questions he expected to be asked.
+In the [series table of Moses' five excuses](/posts/discovering-moses-fifth-excuse-moses), the second is labeled “2nd Excuse of Illiteracy: Who are you? (Ex. 3:13)”, and G-d's answer is summarized as “I AM WHO I AM, the G-d of your fathers, Abraham, Isaac, and Jacob. (Ex. 3:14–15)”. The label "illiteracy" points to a gap in knowledge. Moses had grown up in Pharaoh's house and then spent forty years as a shepherd in Midian, and he did not have a ready answer for what Israel's G-d is called or who He is in the face of Egypt's many gods. He did not know enough to answer the questions he expected to be asked.
 
 That is worth saying plainly, because it is easy to read the second excuse as a mere stalling tactic. Some of what Moses asks is sincere. A man sent to deliver a message ought to know the name of the One who sent him. The problem is not the question itself. The problem is that Moses asks it as a condition for obeying, when G-d has already told him who He is and what He will do.
 
@@ -126,6 +126,6 @@ The verse we can hold on to is the one G-d spoke to Moses and to Israel: “This
 
 Where do we hide behind a question that G-d has already answered? Are we ready to speak the name of the One who sent us, even when we do not yet see how the story will end?
 
-Next in this series: [Third Excuse of Moses](/posts/discovering-moses-third-excuse-moses/)
+Next in this series: [Third Excuse of Moses](/posts/discovering-moses-third-excuse-moses)
 
 *Baruch HaShem.*

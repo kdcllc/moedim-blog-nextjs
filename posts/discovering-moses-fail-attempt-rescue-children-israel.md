@@ -87,6 +87,6 @@ As men of G-d, do we have the same kind of faith that rejects the fleeting pleas
 
 In our next study, we are going to see the story shaping Moses into a leader in an unlikely place. Let us be encouraged in our hearts that what G-d has promised He is capable to fulfill.
 
-Next in this series: [From Wealth to Wasteland](/posts/discovering-moses-from-wealth-to-wastland/)
+Next in this series: [From Wealth to Wasteland](/posts/discovering-moses-from-wealth-to-wastland)
 
 *Shalom.*

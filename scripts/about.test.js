@@ -48,7 +48,8 @@ function loadPage(cwd) {
     if (id === 'react' || id === 'react/jsx-runtime') return real(id)
     if (id === 'fs' || id === 'path') return { __esModule: true, default: require(id) }
     if (id === 'gray-matter') return { __esModule: true, default: matter }
-    if (id.endsWith('lib/seo/seo.mjs')) return { pageMetadata: () => ({}) }
+    if (id.endsWith('lib/seo/seo.mjs')) return { pageMetadata: () => ({}), absoluteUrl: (p) => `https://moedim.dev${p}` }
+    if (id.endsWith('components/JsonLd')) return { __esModule: true, default: ({ data }) => React.createElement('script', { type: 'application/ld+json' }, JSON.stringify(data)) }
     if (id.endsWith('components/PageHero')) return { __esModule: true, default: PageHero }
     if (id.endsWith('components/AnnotatedMarkdown')) return Annotated
     throw new Error(`unexpected import ${id}`)

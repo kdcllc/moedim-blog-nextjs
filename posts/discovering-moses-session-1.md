@@ -28,6 +28,6 @@ The goal of our homework is to pay attention to what is written in the text itse
 
 Are we willing to slow down and let the text speak before we speak? What would change in our homes if we led as G-d leads?
 
-Next in this series: [Sh'mot: Names, Exodus and Stephen's Defense](/posts/discovering-moses-session-2/)
+Next in this series: [Sh'mot: Names, Exodus and Stephen's Defense](/posts/discovering-moses-session-2)
 
 *Shalom.*

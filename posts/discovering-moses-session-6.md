@@ -79,6 +79,6 @@ The themes and challenges the Israelites faced long ago in Egypt are as crucial 
 
 The word of hope is that G-d keeps what He has spoken: "Has he said, and will he not do it? Or has he spoken, and will he not fulfill it?" (Num. 23:19). The question still remains: who are we going to fear? Are we more afraid of man or of G-d? Let us, as men, continue to grow in His word so that we can be encouraged and strengthened, becoming encouragers to others.
 
-Next in this series: [Rescue of the Deliverer](/posts/discovering-moses-rescue-of-the-deliverer/)
+Next in this series: [Rescue of the Deliverer](/posts/discovering-moses-rescue-of-the-deliverer)
 
 *Shalom.*
