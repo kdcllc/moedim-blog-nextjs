@@ -10,6 +10,9 @@ const SOFT_BUDGET_BYTES = 19456
 
 const byteSize = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8')
 const redirect = (route, to) => ({ route, redirect: to, statusCode: 301 })
+// Azure SWA treats '/x' and '/x/' (and case variants) as the same route and rejects
+// the whole config on a duplicate, so dedupe on this normalized key.
+const routeKey = (route) => (route.length > 1 ? route.replace(/\/+$/, '') : route).toLowerCase()
 
 function buildRedirectRoutes({ postSlugs = [], tagSlugs = [], reserved = new Set() } = {}) {
   const posts = [...postSlugs].sort()
@@ -21,23 +24,20 @@ function buildRedirectRoutes({ postSlugs = [], tagSlugs = [], reserved = new Set
     if (!reserved.has(slug)) required.push(redirect('/' + slug + '/', to))
     required.push(redirect('/blog/' + slug + '/', to))
   }
+  // Slashless '/<slug>' forms are not emitted: SWA matches '/<slug>/' for both and
+  // rejects a config that lists both as duplicates.
   for (const tag of tags) optional.push(redirect('/tags/' + tag, '/search?tag=' + encodeURIComponent(tag)))
-  for (const slug of posts) {
-    const to = '/posts/' + slug
-    if (!reserved.has(slug)) optional.push(redirect('/' + slug, to))
-    optional.push(redirect('/blog/' + slug, to))
-  }
   return { required, optional }
 }
 
 function buildSwaConfig(base, { required = [], optional = [] } = {}, maxBytes = MAX_CONFIG_BYTES) {
   if (base.routes !== undefined && !Array.isArray(base.routes)) throw new Error('gen-swa-config: base.routes must be an array')
   const routes = [...(base.routes || [])]
-  const seen = new Set(routes.map((r) => r.route))
+  const seen = new Set(routes.map((r) => routeKey(r.route)))
   const config = { ...base, routes }
   for (const r of required) {
-    if (seen.has(r.route)) continue
-    seen.add(r.route)
+    if (seen.has(routeKey(r.route))) continue
+    seen.add(routeKey(r.route))
     routes.push(r)
   }
   const size = byteSize(config)
@@ -48,7 +48,7 @@ function buildSwaConfig(base, { required = [], optional = [] } = {}, maxBytes = 
   let full = false
   for (let i = 0; i < optional.length; i++) {
     const r = optional[i]
-    if (seen.has(r.route)) continue
+    if (seen.has(routeKey(r.route))) continue
     if (full) { dropped++; continue }
     routes.push(r)
     if (byteSize(config) > soft) {
@@ -57,7 +57,7 @@ function buildSwaConfig(base, { required = [], optional = [] } = {}, maxBytes = 
       dropped++
       continue
     }
-    seen.add(r.route)
+    seen.add(routeKey(r.route))
   }
   return { config, dropped }
 }
@@ -111,6 +111,6 @@ function main(root = process.cwd()) {
   }
 }
 
-module.exports = { MAX_CONFIG_BYTES, SOFT_BUDGET_BYTES, buildRedirectRoutes, buildSwaConfig, main }
+module.exports = { MAX_CONFIG_BYTES, SOFT_BUDGET_BYTES, routeKey, buildRedirectRoutes, buildSwaConfig, main }
 
 if (require.main === module) main()
