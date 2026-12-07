@@ -143,6 +143,6 @@ G-d reveals His heart and commands Moses to go, to which Moses comes up with his
 
 Our hope rests where Moses’ did, in the promise of presence that Yeshua repeats to His disciples: “behold, I am with you always, to the end of the age” (Mt. 28:20). Let us say “yes” to the Lord and seek out His will for our lives, redeeming our past failures, and looking to the plans and purposes we were created for today. How are we doing in these areas? Are we finding our sufficiency and fullness in Him?
 
-Next in this series: [Second Excuse of Moses](/posts/discovering-moses-second-excuse-moses/)
+Next in this series: [Second Excuse of Moses](/posts/discovering-moses-second-excuse-moses)
 
 *Shalom.*

@@ -286,7 +286,7 @@ describe('Discovering Moses series style contract', () => {
           assert.deepEqual(found, [], `${row.file}: part 15 must have no "Next in this series" line:\n${found.map((f) => `${row.file}:${f.line}`).join('\n')}`)
           return
         }
-        const expected = `Next in this series: [${next.title.slice(TITLE_PREFIX.length)}](/posts/${next.slug}/)`
+        const expected = `Next in this series: [${next.title.slice(TITLE_PREFIX.length)}](/posts/${next.slug})`
         assert.equal(found.length, 1, `${row.file}: the Conclusion needs exactly one "Next in this series" line, found ${found.length}; expected:\n${expected}`)
         assert.equal(found[0].text, expected, `${row.file}:${found[0].line}: the line must read exactly:\n${expected}`)
       })
@@ -311,7 +311,7 @@ describe('Discovering Moses series style contract', () => {
   })
 
   describe(`${INDEX_FILE} series links`, () => {
-    test('every link to a Discovering Moses post uses the table title, ends with "/", and is not a "Session N" label', () => {
+    test('every link to a Discovering Moses post uses the table title, has no trailing "/", and is not a "Session N" label', () => {
       const post = need(INDEX_FILE)
       const bad = []
       post.lines.forEach((line, i) => {
@@ -325,7 +325,7 @@ describe('Discovering Moses series style contract', () => {
             bad.push(`${where}: link to "${slugMatch[1]}" is not one of the 15 series slugs`)
             continue
           }
-          if (!href.endsWith('/')) bad.push(`${where}: href "${href}" must end with "/"`)
+          if (href.endsWith('/')) bad.push(`${where}: href "${href}" must not end with "/"`)
           if (/^Session/i.test(text)) bad.push(`${where}: link text "${text}" must not start with "Session"`)
           const want = row.title.slice(TITLE_PREFIX.length)
           if (text !== want) bad.push(`${where}: link text for ${row.slug} must be "${want}", found "${text}"`)
@@ -333,9 +333,9 @@ describe('Discovering Moses series style contract', () => {
       })
       assert.deepEqual(bad, [], `${INDEX_FILE}: fix the series outline links:\n${bad.join('\n')}`)
     })
-    test('every one of the 15 series slugs is linked as /posts/<slug>/', () => {
+    test('every one of the 15 series slugs is linked as /posts/<slug>', () => {
       const post = need(INDEX_FILE)
-      const missing = SERIES_POSTS.filter((p) => !post.raw.includes(`](/posts/${p.slug}/)`)).map((p) => p.slug)
+      const missing = SERIES_POSTS.filter((p) => !post.raw.includes(`](/posts/${p.slug})`)).map((p) => p.slug)
       assert.deepEqual(missing, [], `${INDEX_FILE}: series outline is missing links to: ${missing.join(', ')}`)
     })
   })

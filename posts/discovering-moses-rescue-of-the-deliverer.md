@@ -110,6 +110,6 @@ Our hope rests there: He who began a good work in us will bring it to completion
 
 Will we trust Him daily, even when the timing seems unlikely? What a joy it is to be a part of a group of men that desires to know G-d more!
 
-Next in this series: [Preparation of Moses through the Failure](/posts/discovering-moses-fail-attempt-rescue-children-israel/)
+Next in this series: [Preparation of Moses through the Failure](/posts/discovering-moses-fail-attempt-rescue-children-israel)
 
 *Shalom.*

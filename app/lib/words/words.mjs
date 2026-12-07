@@ -13,6 +13,7 @@ const raw = [
   { strongs: "H1285", lang: "hebrew", lemma: "בְּרִית", translit: "bᵉrîyth", gloss: "covenant, alliance, pledge" },
   { strongs: "H1431", lang: "hebrew", lemma: "גָּדַל", translit: "gâdal", gloss: "to grow up, become great or important" },
   { strongs: "H1696", lang: "hebrew", lemma: "דָּבַר", translit: "dâbar", gloss: "to speak, declare" },
+  { strongs: "H1961", lang: "hebrew", lemma: "הָיָה", translit: "hâyâh", gloss: "to be, become, come to pass, exist" },
   { strongs: "H2009", lang: "hebrew", lemma: "הִנֵּה", translit: "hinnêh", gloss: "behold, lo, see" },
   { strongs: "H2142", lang: "hebrew", lemma: "זָכַר", translit: "zâkar", gloss: "to remember, recall, call to mind" },
   { strongs: "H2449", lang: "hebrew", lemma: "חָכַם", translit: "châkam", gloss: "to be wise, to be made wise" },
@@ -22,6 +23,7 @@ const raw = [
   { strongs: "H2974", lang: "hebrew", lemma: "יָאַל", translit: "yâʼal", gloss: "to be willing, to begin, to be content" },
   { strongs: "H3027", lang: "hebrew", lemma: "יָד", translit: "yâd", gloss: "hand; power and direction" },
   { strongs: "H3045", lang: "hebrew", lemma: "יָדַע", translit: "yâdaʻ", gloss: "to know, to have knowledge of" },
+  { strongs: "H3068", lang: "hebrew", lemma: "יְהֹוָה", translit: "Yᵉhôvâh", gloss: "the LORD (YHWH), the proper name of the God of Israel" },
   { strongs: "H3381", lang: "hebrew", lemma: "יָרַד", translit: "yârad", gloss: "to come down, descend" },
   { strongs: "H3384", lang: "hebrew", lemma: "יָרָה", translit: "yârâh", gloss: "to throw, point out, teach" },
   { strongs: "H3444", lang: "hebrew", lemma: "יְשׁוּעָה", translit: "yᵉshûwʻâh", gloss: "salvation, deliverance" },
@@ -155,4 +157,22 @@ export function buildWordIndex(posts) {
     if (item.lemma !== undefined) entry.lemma = item.lemma;
     return entry;
   });
+}
+
+/**
+ * Builds the meta description for a word page: name, Strong's number, meaning and how many posts cite it, listing up to
+ * three post titles. Always ends in sentence punctuation and is at most 160 characters.
+ */
+export function wordDescription(entry) {
+  const head = entry.translit ?? entry.strongs;
+  const lemma = entry.lemma ? ` (${entry.lemma})` : "";
+  const meaning = entry.gloss ?? "a word studied on Moedim.dev";
+  const n = entry.posts.length;
+  let text = `${head}${lemma}, Strong's ${entry.strongs}: ${meaning}. Cited in ${n} Moedim.dev ${n === 1 ? "post" : "posts"}`;
+  if (n >= 1 && n <= 3) text += `: ${entry.posts.map((p, i) => (i < n - 1 ? p.title.replace(/\.$/, "") : p.title)).join("; ")}`;
+  if (!/[.?!]$/.test(text)) text += ".";
+  if (text.length <= 160) return text;
+  const cut = text.slice(0, 160).lastIndexOf(" ", 159);
+  const head160 = text.slice(0, cut > 0 ? cut : 159);
+  return head160.replace(/[\s.,;:!?\-–—]+$/, "") + "…";
 }

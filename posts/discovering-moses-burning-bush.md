@@ -176,6 +176,6 @@ G-d has revealed Himself to His creation, and His self-revelation is intended to
 
 Our hope rests on the same love: “See what kind of love the Father has given to us, that we should be called children of God; and so we are” (1 Jn. 3:1). Where in our own wilderness is G-d asking us to turn aside, and what must we remove in order to stand before Him on holy ground?
 
-Next in this series: [First Excuse of Moses](/posts/discovering-moses-first-excuse-of-moses/)
+Next in this series: [First Excuse of Moses](/posts/discovering-moses-first-excuse-of-moses)
 
 *Shalom.*

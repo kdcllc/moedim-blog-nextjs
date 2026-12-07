@@ -169,6 +169,6 @@ As we saw through the course of this study, G-d is concerned with humanity. He i
 
 Our hope is the same as theirs: in Egypt “God heard their groaning, and God remembered his covenant with Abraham, with Isaac, and with Jacob” (Ex. 2:24). Where in our own wasteland are we trying to find contentment apart from Him, and to whom do we cry out first when we are in bondage?
 
-Next in this series: [Burning Bush](/posts/discovering-moses-burning-bush/)
+Next in this series: [Burning Bush](/posts/discovering-moses-burning-bush)
 
 *Shalom.*

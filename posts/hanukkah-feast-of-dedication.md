@@ -11,7 +11,7 @@ When Judah Maccabee's men cleansed the Temple in the winter of 164 B.C.E., they 
 
 That sentence sits inside the founding account of Hanukkah, and it is the thread this article follows. Read from its oldest records rather than from later legend, Hanukkah is the eight-day feast of the rededication of God's altar, a real deliverance that its own historian knew was unfinished. Nearly two centuries later, at this same feast and in this same Temple, Yeshua (Jesus) was asked, "If you are the Christ, tell us plainly" (Jn. 10:24, ESV). He answered as the one "whom the Father consecrated and sent into the world" (Jn. 10:36).
 
-This is a companion to our earlier study, [The Story of Hanukkah – As Told In the Scriptures](/posts/story_of_hanukkah/), which traced Daniel's prophecy. Here the focus is the historical record itself and what John does with it.
+This is a companion to our earlier study, [The Story of Hanukkah – As Told In the Scriptures](/posts/story_of_hanukkah), which traced Daniel's prophecy. Here the focus is the historical record itself and what John does with it.
 
 ## Which Books Tell the Story
 

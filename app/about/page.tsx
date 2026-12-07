@@ -2,7 +2,8 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import type { Metadata } from "next";
-import { pageMetadata } from "../lib/seo/seo.mjs";
+import { absoluteUrl, pageMetadata } from "../lib/seo/seo.mjs";
+import JsonLd from "../components/JsonLd";
 import PageHero from "../components/PageHero";
 import AnnotatedMarkdown from "../components/AnnotatedMarkdown";
 
@@ -40,6 +41,7 @@ const AboutPage = () => {
   const about = loadAbout();
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About", url: absoluteUrl("/about"), description }} />
       <PageHero title={about.title} description={about.description} />
 
       <article className="prose prose-lg mx-auto max-w-[43rem]">

@@ -4,6 +4,18 @@
             "route": "/page/1",
             "redirect": "/",
             "statusCode": 301
+        },
+        {
+            "route": "/fonts/*",
+            "headers": {
+                "X-Robots-Tag": "noindex"
+            }
+        },
+        {
+            "route": "/_next/static/media/*",
+            "headers": {
+                "X-Robots-Tag": "noindex"
+            }
         }
     ],
     "platform": {

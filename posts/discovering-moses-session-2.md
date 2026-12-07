@@ -61,7 +61,7 @@ Stephen was brought before the council with the charges that he was teaching con
 
 ## Moses Was a Beautiful Child
 
-Using the method described in [Principles for the Study of the Bible](/posts/principles-for-the-study-of-the-bible/), we were able to trace the original meaning of the English word all the way back to Genesis 1:4 to the Hebrew word "tov" which means good. G-d doesn't make mistakes. He made everything in this world and it was good.
+Using the method described in [Principles for the Study of the Bible](/posts/principles-for-the-study-of-the-bible), we were able to trace the original meaning of the English word all the way back to Genesis 1:4 to the Hebrew word "tov" which means good. G-d doesn't make mistakes. He made everything in this world and it was good.
 
 Moses was born when the authority of this world condemned him to death, but G-d had a far greater plan for him. We are also G-d's creation, and we are challenged daily in whom we choose to believe: in G-d's words that He speaks over us, or in everything and everyone else?
 
@@ -71,6 +71,6 @@ I heard a wise person once say: "You get out of it what you put into it." So we 
 
 The hope of Acts 1:8 is that the same Spirit who came on the first disciples empowers us to be witnesses, to the ends of the earth. Are we believing the words that G-d speaks over us? What will we put into our homework over these two weeks?
 
-Next in this series: [As the Time of the Promise Drew Near](/posts/discovering-moses-session-3/)
+Next in this series: [As the Time of the Promise Drew Near](/posts/discovering-moses-session-3)
 
 *Shalom.*

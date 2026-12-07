@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node ./scripts/gen-search-index.js && next dev --webpack",
     "build": "node ./scripts/gen-rss.js && node ./scripts/gen-llms.js && node ./scripts/gen-search-index.js && next build --webpack",
-    "postbuild": "next-sitemap && node ./scripts/copy-sitemap.js",
+    "postbuild": "next-sitemap && node ./scripts/copy-sitemap.js && node ./scripts/gen-swa-config.js",
     "start": "npx serve@latest out",
     "debug": "node ./scripts/gen-search-index.js && NODE_OPTIONS='--inspect' next dev --webpack",
     "test": "node --test 'scripts/*.test.js'",

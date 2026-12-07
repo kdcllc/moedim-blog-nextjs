@@ -462,17 +462,21 @@ describe('Word pages (stubbed posts)', () => {
       await assert.rejects(() => page('h4'), (e) => e.notFound === true)
       await assert.rejects(() => page('nope'), (e) => e.notFound === true)
     })
-    test('metadata: title from the transliteration, description from the gloss, canonical per word', async () => {
+    test('metadata: title from the transliteration, description from wordDescription, canonical per word', async () => {
       const m = await mod.generateMetadata({ params: Promise.resolve({ id: 'h6944' }) })
       const w = words.getWord('H6944')
       assert.equal(m.title, `H6944 ${w.translit}`)
-      assert.equal(m.description, w.gloss)
+      assert.match(m.description, /Strong's H6944/)
+      assert.match(m.description, /Cited in/)
+      assert.ok(m.description.length <= 160)
       assert.equal(m.alternates.canonical, '/words/h6944')
     })
-    test('metadata: uncurated numbers fall back to the lemma or the number and a citing-posts description', async () => {
+    test('metadata: uncurated numbers fall back to the lemma or the number and a Strong\'s citation description', async () => {
       const withLemma = await mod.generateMetadata({ params: Promise.resolve({ id: 'h1' }) })
       assert.equal(withLemma.title, 'H1 אָב')
-      assert.equal(withLemma.description, "Posts that cite Strong's H1.")
+      assert.match(withLemma.description, /Strong's H1/)
+      assert.match(withLemma.description, /Cited in/)
+      assert.ok(withLemma.description.length <= 160)
       const bare = await mod.generateMetadata({ params: Promise.resolve({ id: 'h5' }) })
       assert.equal(bare.title, 'H5')
     })
