@@ -29,9 +29,6 @@ export default function Footer() {
                     {COMPANION_APPS.map((app) => (
                         <a key={app.id} className={linkClass} href={app.url} target="_blank" rel="noopener noreferrer">{app.name}</a>
                     ))}
-                    <a className={linkClass} href="https://kingdavidconsulting.com" target="_blank" rel="noopener noreferrer">
-                        King David Consulting LLC
-                    </a>
                 </nav>
             </div>
         </footer>

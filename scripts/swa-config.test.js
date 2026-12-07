@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, '..')
 const SCRIPT = path.join(ROOT, 'scripts', 'gen-swa-config.js')
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const gen = require(SCRIPT)
-const { buildRedirectRoutes, buildSwaConfig, MAX_CONFIG_BYTES, SOFT_BUDGET_BYTES } = gen
+const { buildRedirectRoutes, buildSwaConfig, routeKey, MAX_CONFIG_BYTES, SOFT_BUDGET_BYTES } = gen
 const size = (v) => Buffer.byteLength(JSON.stringify(v), 'utf8')
 
 describe('budget constants', () => {
@@ -36,14 +36,17 @@ describe('buildRedirectRoutes', () => {
       { route: '/blog/b/', redirect: '/posts/b', statusCode: 301 },
     ])
   })
-  test('optional tier lists tags (encoded) first, then slashless slug routes', () => {
+  test('optional tier lists tags (encoded) only; no slashless slug routes (SWA treats them as duplicates)', () => {
     const { optional } = buildRedirectRoutes({ postSlugs: ['p'], tagSlugs: ['a b', 'x&y'] })
     assert.deepEqual(optional, [
       { route: '/tags/a b', redirect: '/search?tag=a%20b', statusCode: 301 },
       { route: '/tags/x&y', redirect: '/search?tag=x%26y', statusCode: 301 },
-      { route: '/p', redirect: '/posts/p', statusCode: 301 },
-      { route: '/blog/p', redirect: '/posts/p', statusCode: 301 },
     ])
+  })
+  test('no two generated routes collide under SWA normalization (trailing slash, case)', () => {
+    const { required, optional } = buildRedirectRoutes({ postSlugs: ['a-jewish-kingdom', 'b'], tagSlugs: ['t'] })
+    const keys = [...required, ...optional].map((r) => routeKey(r.route))
+    assert.equal(new Set(keys).size, keys.length)
   })
   test('a reserved slug gets no root routes in either tier but keeps blog routes', () => {
     const { required, optional } = buildRedirectRoutes({ postSlugs: ['about', 'ok'], reserved: new Set(['about']) })
@@ -51,8 +54,7 @@ describe('buildRedirectRoutes', () => {
     assert.ok(!routes.includes('/about/'))
     assert.ok(!routes.includes('/about'))
     assert.ok(routes.includes('/blog/about/'))
-    assert.ok(routes.includes('/blog/about'))
-    assert.ok(routes.includes('/ok/') && routes.includes('/ok'))
+    assert.ok(routes.includes('/ok/'))
   })
   test('every route has statusCode 301', () => {
     const { required, optional } = buildRedirectRoutes({ postSlugs: ['a', 'b'], tagSlugs: ['t'] })
@@ -69,6 +71,14 @@ describe('buildSwaConfig', () => {
     assert.deepEqual(config.routes.map((r) => r.route), ['/one', '/two', '/three', '/four'])
     assert.deepEqual(config.platform, { apiRuntime: 'node:22' })
     assert.equal(dropped, 0)
+  })
+  test('routes differing only by trailing slash or case are duplicates (Azure SWA rejects them)', () => {
+    const base = { routes: [red('/page/1')] }
+    const { config } = buildSwaConfig(base, {
+      required: [red('/a-jewish-kingdom/'), red('/Page/1/')],
+      optional: [red('/a-jewish-kingdom'), red('/A-Jewish-Kingdom/'), red('/other')],
+    })
+    assert.deepEqual(config.routes.map((r) => r.route), ['/page/1', '/a-jewish-kingdom/', '/other'])
   })
   test('base is not mutated', () => {
     const base = { routes: [red('/one')], mimeTypes: { '.ics': 'text/calendar' } }
@@ -143,9 +153,9 @@ describe('main (child process against scratch roots)', () => {
     const text = fs.readFileSync(target(dir), 'utf8')
     assert.equal(text, JSON.stringify(JSON.parse(text)))
     const cfg = JSON.parse(text)
-    assert.deepEqual(cfg.routes.map((x) => x.route), ['/page/1', '/alpha/', '/blog/alpha/', '/tags/faith', '/alpha', '/blog/alpha'])
+    assert.deepEqual(cfg.routes.map((x) => x.route), ['/page/1', '/alpha/', '/blog/alpha/', '/tags/faith'])
     assert.deepEqual(cfg.platform, { apiRuntime: 'node:22' })
-    assert.match(r.stdout, /^gen-swa-config: 5 redirect route\(s\), \d+ bytes -> out\/staticwebapp\.config\.json$/m)
+    assert.match(r.stdout, /^gen-swa-config: 3 redirect route\(s\), \d+ bytes -> out\/staticwebapp\.config\.json$/m)
     assert.doesNotMatch(r.stdout, /::warning::/)
   })
   test('skips root routes for a slug that collides with a top-level out/ page', () => {
@@ -154,7 +164,7 @@ describe('main (child process against scratch roots)', () => {
     assert.equal(r.status, 0, r.stderr)
     const routes = JSON.parse(fs.readFileSync(target(dir), 'utf8')).routes.map((x) => x.route)
     assert.ok(!routes.includes('/about/') && !routes.includes('/about'))
-    assert.ok(routes.includes('/blog/about/') && routes.includes('/blog/about'))
+    assert.ok(routes.includes('/blog/about/'))
   })
   test('a missing out/tags is treated as no tags', () => {
     const dir = scratch({ posts: ['alpha'] })
@@ -188,7 +198,8 @@ describe('main (child process against scratch roots)', () => {
   })
   test('prints the ::warning:: line when optional routes are dropped, and stays within the soft budget', () => {
     const posts = Array.from({ length: 80 }, (_, i) => 'post-number-' + i)
-    const dir = scratch({ posts })
+    const tags = Array.from({ length: 200 }, (_, i) => 'tag-number-' + i)
+    const dir = scratch({ posts, tags })
     const r = run(dir)
     assert.equal(r.status, 0, r.stderr)
     assert.match(r.stdout, /^::warning::gen-swa-config: dropped \d+ optional route\(s\) to stay under 19456 bytes$/m)
