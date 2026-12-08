@@ -23,6 +23,7 @@ let GLOSSARY
 let findGlossaryTerms
 let scripture
 let cal
+let refLinks
 let seo
 let words
 let toc
@@ -30,6 +31,7 @@ before(async () => {
   ;({ GLOSSARY, findGlossaryTerms } = await imp('app/lib/glossary/glossary.mjs'))
   scripture = await imp('app/lib/scripture/scripture.mjs')
   cal = await imp('app/lib/feasts/calendar.mjs')
+  refLinks = await imp('app/lib/feasts/reference-links.mjs')
   seo = await imp('app/lib/seo/seo.mjs')
   words = await imp('app/lib/words/words.mjs')
   toc = await imp('app/lib/toc/toc.mjs')
@@ -281,7 +283,7 @@ describe('UpcomingFeasts reference line', () => {
   test('renders the feast reference as a Moedim Bible link', () => {
     const mod = load('app/components/feasts/UpcomingFeasts.tsx', { GLOSSARY, findGlossaryTerms })
     const html = renderToStaticMarkup(
-      React.createElement(mod.default, { initial: cal.upcomingFeasts(new Date(Date.UTC(2026, 0, 1)), 12), posts: {} }),
+      React.createElement(mod.default, { initial: cal.upcomingFeasts(new Date(Date.UTC(2026, 0, 1)), 12), posts: {}, references: refLinks.feastReferenceLinks(cal.FEASTS) }),
     )
     assert.match(html, /<a href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\/5" target="_blank" rel="noopener noreferrer" title="Read Leviticus 23:5 in the Moedim Bible"[^>]*>Leviticus 23:5<\/a>/)
     assert.match(html, /href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\/6-8"/)
