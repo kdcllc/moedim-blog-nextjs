@@ -6,8 +6,9 @@ Setup guide for the `/contact` form and the new-post email newsletter. The infra
 
 - **Contact:** the form on `/contact` posts to an Azure Function in `api/` (managed Functions of the Static Web App), which sends the message to `CONTACT_TO` through Azure Communication Services (ACS) email.
 - **Subscribe:** the form posts to a Function, which stores an unconfirmed sign-up in the `subscribers` table and emails a confirmation link. Following the link confirms it. Every newsletter email carries a signed unsubscribe link (confirmation emails do not need one).
-- **Newsletter:** after each successful Deploy, hourly, or on demand, the `Newsletter` workflow (`.github/workflows/newsletter.yml`) runs `node api/scripts/notify-subscribers.mjs`. It sends each new post to confirmed subscribers, once. All sending runs in the single `newsletter` concurrency group, so no reader gets a post twice.
-- **Rate limits:** contact and subscribe requests are limited per visitor using the `ratelimits` table (IP hashed with `IP_HASH_SALT`).
+- **Newsletter:** after each successful Deploy, hourly on Sundays only (cron `17 * * * 0`, UTC), or on demand, the `Newsletter` workflow (`.github/workflows/newsletter.yml`) runs `node api/scripts/notify-subscribers.mjs`. It sends each new post to confirmed subscribers, once. All sending runs in the single `newsletter` concurrency group, so no reader gets a post twice.
+- **Spam check:** the contact form needs JavaScript. It loads a question from `GET /api/challenge` (`{ ok, question: "a + b", token }`, operands 1-9, `Cache-Control: no-store`). The token is stateless and HMAC-signed with a key derived from `UNSUB_SECRET_KEY` (no extra app setting), is valid for 10 minutes and does not contain the answer. `POST /api/contact` sends mail only when the token is valid, unexpired and at least 3 seconds old, the answer is correct, and the message has at most 2 links. Otherwise it returns 400 `invalid` with a field code (JSON), or a 303 to `/contact/error` (form post). The form shows a "New question" button and refreshes the question after a wrong or expired answer and after a successful send.
+- **Rate limits:** contact and subscribe requests are limited per visitor using the `ratelimits` table (IP hashed with `IP_HASH_SALT`). On contact, the honeypot still answers with silent success first, then field validation and the challenge run before the message limiter, so submissions that fail validation or the challenge do not use the 5-per-window message quota. Wrong answers count against a separate limiter (30 failures per hour per IP hash, key prefix `cf:`); at that limit every submission that passes the honeypot and field validation is refused with 429 `rate_limited`, correct answers included.
 - **First deploy:** the first run seeds the `sentposts` table with the existing posts, so there is no email blast.
 
 ## One-time setup
@@ -48,7 +49,7 @@ Actions -> Infrastructure -> Run workflow (from `master`). It requires the resou
 
 ### 3. Deploy
 
-Deploy (push to master). The first Newsletter run seeds existing posts. The Newsletter workflow reads its secrets from the Static Web App application settings by OIDC login, so the Functions and the workflow share the only copy. Until the Azure secrets and settings exist, it prints a notice and skips, so deploys keep working. `environment: production` gives the job the production secrets, and GitHub records a deployment for each run (about 24 a day). Do not add required reviewers to that environment, or the hourly runs will wait for approval.
+Deploy (push to master). The first Newsletter run seeds existing posts. The Newsletter workflow reads its secrets from the Static Web App application settings by OIDC login, so the Functions and the workflow share the only copy. Until the Azure secrets and settings exist, it prints a notice and skips, so deploys keep working. `environment: production` gives the job the production secrets, and GitHub records a deployment for each run (about 24 each Sunday, plus one per successful Deploy and per manual start on `master`). Do not add required reviewers to that environment, or the Newsletter runs will wait for approval.
 
 ### Without the workflow
 
@@ -70,15 +71,15 @@ The Newsletter workflow still needs the three `AZURE_*` secrets, since it reads 
 
 ## Limits
 
-The Azure-managed sender allows 10 emails per hour and 5 per minute per subscription, shared by contact, confirmation and newsletter mail. Each newsletter run therefore sends at most 6, and the hourly Newsletter workflow finishes larger lists over several hours. Each run first deletes expired unconfirmed sign-ups and old rate-limit rows, and sends a post only once its page is live (HTTP 200).
+The Azure-managed sender allows 10 emails per hour and 5 per minute per subscription, shared by contact, confirmation and newsletter mail. Each newsletter run therefore sends at most 6, and the Newsletter workflow finishes larger lists over several runs. Each run first deletes expired unconfirmed sign-ups and old rate-limit rows, and sends a post only once its page is live (HTTP 200).
 
 ### Upgrade path
 
-Add a custom domain (for example `moedim.dev`) to the Email service, verify the SPF and DKIM DNS records, switch the `MAIL_FROM` app setting (the only copy; the Newsletter workflow reads it from the Static Web App), then request a quota increase and raise `--max`. The hourly workflow runs the CLI with the default of 6. To raise it, add `--max <n>` to the run line in `.github/workflows/newsletter.yml`; the CLI caps it at 10, and higher values need a code change.
+Add a custom domain (for example `moedim.dev`) to the Email service, verify the SPF and DKIM DNS records, switch the `MAIL_FROM` app setting (the only copy; the Newsletter workflow reads it from the Static Web App), then request a quota increase and raise `--max`. The workflow runs the CLI with the default of 6. To raise it, add `--max <n>` to the run line in `.github/workflows/newsletter.yml`; the CLI caps it at 10, and higher values need a code change.
 
 ## Never rotate `UNSUB_SECRET_KEY`
 
-It signs unsubscribe links and also derives subscriber keys. Rotating it orphans every subscriber and voids every unsubscribe link already sent. Never change the app setting. The Infrastructure workflow keeps an existing value, and the Newsletter workflow reads it from the app, so there is only one copy.
+It signs unsubscribe links, derives subscriber keys, and also derives the contact-form challenge key. Rotating it orphans every subscriber and voids every unsubscribe link already sent. Never change the app setting. The Infrastructure workflow keeps an existing value, and the Newsletter workflow reads it from the app, so there is only one copy.
 
 ## Local development
 
@@ -92,7 +93,7 @@ cd api && func start
 
 ## Privacy summary
 
-Contact messages are emailed to `CONTACT_TO`, not stored. A subscription keeps the email address, the subscribe and confirm dates, and the confirmation hash and expiry until unsubscribe. Unconfirmed sign-ups are deleted after about 7 days. Rate limiting stores a salted one-way hash of the visitor IP; those rows are deleted within about 3 hours. Delivery records keyed by a one-way code of the address remain after unsubscribe, so re-subscribing never repeats an article. Nothing is shared with third parties other than Azure as the processor.
+Contact messages are emailed to `CONTACT_TO`, not stored. A subscription keeps the email address, the subscribe and confirm dates, and the confirmation hash and expiry until unsubscribe. Unconfirmed sign-ups are deleted within about two weeks. Rate limiting stores a salted one-way hash of the visitor IP; those rows are deleted within about a week. These times depend on the Newsletter workflow running: a missed Sunday adds about a week. Delivery records keyed by a one-way code of the address remain after unsubscribe, so re-subscribing never repeats an article. Nothing is shared with third parties other than Azure as the processor.
 
 ## Costs
 
@@ -100,11 +101,12 @@ ACS email is billed per email sent (small for a blog). Table Storage costs penni
 
 ## Post-deploy check
 
-After the first deploy, submit the contact form once and confirm the `ratelimits` table gains rows (Table Storage accepts them). Later, confirm the hourly sweep removes old rows.
+After the first deploy, submit the contact form once and confirm the `ratelimits` table gains rows (Table Storage accepts them). Also confirm `/contact` shows a math question. Later, confirm the Sunday Newsletter sweep removes old rows.
 
 ## Troubleshooting
 
 - Confirmation email missing: check spam; the Azure-managed sender is often filtered.
+- The contact form shows no question (submit stays disabled): check that `GET /api/challenge` answers 200 JSON, and that the required app settings exist, including `UNSUB_SECRET_KEY` (the challenge is signed with a key derived from it).
 - Missing app settings make the API return 500 JSON (`server`), or a 303 to `/contact/error` for form posts. Check the Function log for `missing app setting(s)`.
 - The Newsletter run shows a notice "not configured yet": add the missing `AZURE_*` production environment secrets, or run the Infrastructure workflow to set the missing Static Web App application settings.
 - The Infrastructure run fails with `Missing production environment secret(s)` or `CONTACT_TO is not set`: add them under the `production` environment, then re-run. A login or role error means the federated credential subject or the `Contributor` assignment is wrong (see One-time Azure trust).

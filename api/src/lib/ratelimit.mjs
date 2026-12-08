@@ -50,6 +50,23 @@ export function createRateLimiter({ table, now, limit, windowMs, log }) {
         return true
       }
     },
+    /** True when the current window's count for `key` is below the limit. Read-only; fails open. */
+    async peek(key) {
+      try {
+        const t = Number(now())
+        const windowStart = t - (t % windowMs)
+        try {
+          const e = await table.getEntity(PK, `${key}-${windowStart}`)
+          return (num(e.count) || 0) < limit
+        } catch (err) {
+          if (err?.statusCode !== 404) throw err
+          return true
+        }
+      } catch (err) {
+        log?.('ratelimit table error; failing open', err?.statusCode ?? err?.code ?? err?.name)
+        return true
+      }
+    },
   }
 }
 

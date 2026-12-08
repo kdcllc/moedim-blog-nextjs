@@ -5,7 +5,8 @@ on:
     workflows: [Deploy]
     types: [completed]
   schedule:
-    - cron: '17 * * * *'
+    # Hourly on Sundays (UTC) only; each run sends at most 6 (ACS managed-domain quota).
+    - cron: '17 * * * 0'
   workflow_dispatch:
 
 permissions:

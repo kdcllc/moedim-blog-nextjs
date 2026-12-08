@@ -16,7 +16,7 @@ const ROOT = process.env.CONTACT_TEST_ROOT ? path.resolve(process.env.CONTACT_TE
 const imp = (rel) => import(pathToFileURL(path.join(ROOT, rel)).href)
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 
-let handlers, ratelimit, subs, tokens, http, mailer, contract
+let handlers, ratelimit, subs, tokens, http, mailer, contract, challenge
 before(async () => {
   handlers = await imp('api/src/lib/handlers.mjs')
   ratelimit = await imp('api/src/lib/ratelimit.mjs')
@@ -25,6 +25,7 @@ before(async () => {
   http = await imp('api/src/lib/http.mjs')
   mailer = await imp('api/src/lib/mailer.mjs')
   contract = await imp('api/src/shared/contract.mjs')
+  challenge = await imp('api/src/lib/challenge.mjs')
 })
 
 // ---------------------------------------------------------------- fakes
@@ -87,6 +88,7 @@ function setup({ mailFail, topLevel } = {}) {
   const rlTable = fakeTable()
   const subTable = fakeTable()
   const lim = () => ratelimit.createRateLimiter({ table: rlTable, now, limit: 5, windowMs: W, log })
+  const challengeLimiter = ratelimit.createRateLimiter({ table: rlTable, now, limit: 30, windowMs: W, log })
   const config = {
     mailFrom: 'noreply@moedim.dev',
     contactTo: 'owner@moedim.dev',
@@ -95,7 +97,7 @@ function setup({ mailFail, topLevel } = {}) {
     unsubKey: 'unsub-key',
   }
   const store = subs.createSubscriberStore({ table: subTable, now })
-  const deps = { mailer: m, subscribers: store, contactLimiter: lim(), subscribeLimiter: lim(), config, now, log, ...topLevel }
+  const deps = { mailer: m, subscribers: store, contactLimiter: lim(), subscribeLimiter: lim(), challengeLimiter, config, now, log, ...topLevel }
   return { clock, now, sent, logs, rlTable, subTable, store, deps, config }
 }
 
@@ -103,6 +105,11 @@ const JSON_HDR = { 'content-type': 'application/json', accept: 'application/json
 const FORM_HDR = { 'content-type': 'application/x-www-form-urlencoded', 'x-forwarded-for': '1.2.3.4' }
 const post = (headers, body) => ({ method: 'POST', headers, text: typeof body === 'string' ? body : JSON.stringify(body) })
 const form = (o) => new URLSearchParams(o).toString()
+// A valid challenge (3 + 3 = 6) issued 5 s before the injected clock; fresh nonce on every call.
+const chal = (s, answer = '6') => ({
+  challengeAnswer: answer,
+  challengeToken: challenge.createChallenge({ secret: s.config.unsubKey, now: s.clock.t - 5000, randomInt: () => 3 }).token,
+})
 const msg = { name: 'Ana <b>', email: 'ana@example.com', topic: 'prayer', message: 'Please pray <script>alert(1)</script> & thanks' }
 
 // ---------------------------------------------------------------- handleContact
@@ -116,7 +123,7 @@ describe('handleContact', () => {
 
   test('JSON success sends exactly one escaped message with replyTo', async () => {
     const s = setup()
-    const r = await handlers.handleContact(post(JSON_HDR, msg), s.deps)
+    const r = await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s) }), s.deps)
     assert.deepEqual([r.status, r.jsonBody], [200, { ok: true }])
     assert.equal(s.sent.length, 1)
     const m = s.sent[0]
@@ -132,21 +139,21 @@ describe('handleContact', () => {
 
   test('form-encoded success is 303 /contact/sent', async () => {
     const s = setup()
-    const r = await handlers.handleContact(post(FORM_HDR, form(msg)), s.deps)
+    const r = await handlers.handleContact(post(FORM_HDR, form({ ...msg, ...chal(s) })), s.deps)
     assert.deepEqual([r.status, r.headers.Location], [303, '/contact/sent'])
     assert.equal(s.sent.length, 1)
   })
 
   test('form-encoded invalid is 303 /contact/error and sends nothing', async () => {
     const s = setup()
-    const r = await handlers.handleContact(post(FORM_HDR, form({ ...msg, email: 'bad' })), s.deps)
+    const r = await handlers.handleContact(post(FORM_HDR, form({ ...msg, ...chal(s), email: 'bad' })), s.deps)
     assert.deepEqual([r.status, r.headers.Location], [303, '/contact/error'])
     assert.equal(s.sent.length, 0)
   })
 
   test('JSON invalid is 400 with per-field codes', async () => {
     const s = setup()
-    const r = await handlers.handleContact(post(JSON_HDR, { ...msg, email: 'bad', message: 'x' }), s.deps)
+    const r = await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s), email: 'bad', message: 'x' }), s.deps)
     assert.equal(r.status, 400)
     assert.deepEqual(r.jsonBody, { ok: false, error: 'invalid', fields: { email: 'invalid', message: 'too_short' } })
     assert.equal(s.sent.length, 0)
@@ -173,7 +180,7 @@ describe('handleContact', () => {
 
   test('rate limit: 429 after the 5th request per IP per hour, free again next window, IPs independent', async () => {
     const s = setup()
-    const go = (ip) => handlers.handleContact(post({ ...JSON_HDR, 'x-forwarded-for': ip }, msg), s.deps)
+    const go = (ip) => handlers.handleContact(post({ ...JSON_HDR, 'x-forwarded-for': ip }, { ...msg, ...chal(s) }), s.deps)
     for (let i = 0; i < 5; i++) assert.equal((await go('9.9.9.9')).status, 200, `request ${i + 1}`)
     assert.equal(s.sent.length, 5)
     const blocked = await go('9.9.9.9')
@@ -187,21 +194,21 @@ describe('handleContact', () => {
 
   test('rate limit on a form post redirects to the error page', async () => {
     const s = setup()
-    for (let i = 0; i < 5; i++) await handlers.handleContact(post(FORM_HDR, form(msg)), s.deps)
-    const r = await handlers.handleContact(post(FORM_HDR, form(msg)), s.deps)
+    for (let i = 0; i < 5; i++) await handlers.handleContact(post(FORM_HDR, form({ ...msg, ...chal(s) })), s.deps)
+    const r = await handlers.handleContact(post(FORM_HDR, form({ ...msg, ...chal(s) })), s.deps)
     assert.deepEqual([r.status, r.headers.Location], [303, '/contact/error'])
   })
 
   test('MailThrottledError maps to 429 rate_limited', async () => {
     const s = setup({ mailFail: new mailer.MailThrottledError(new Error('x')) })
-    const r = await handlers.handleContact(post(JSON_HDR, msg), s.deps)
+    const r = await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s) }), s.deps)
     assert.deepEqual([r.status, r.jsonBody], [429, { ok: false, error: 'rate_limited' }])
   })
 
   test('a failing mailer is 500 server and the log holds neither message text nor address', async () => {
     const boom = Object.assign(new Error('failed for ana@example.com: Please pray'), { statusCode: 503 })
     const s = setup({ mailFail: boom })
-    const r = await handlers.handleContact(post(JSON_HDR, msg), s.deps)
+    const r = await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s) }), s.deps)
     assert.deepEqual([r.status, r.jsonBody], [500, { ok: false, error: 'server' }])
     assert.ok(s.logs.length >= 1)
     const dump = JSON.stringify(s.logs)
@@ -284,8 +291,8 @@ describe('handleSubscribe', () => {
 
   test('rate limit is 429 after 5 and independent of the contact counter (c:/s: prefixes)', async () => {
     const s = setup()
-    for (let i = 0; i < 5; i++) assert.equal((await handlers.handleContact(post(JSON_HDR, msg), s.deps)).status, 200)
-    assert.equal((await handlers.handleContact(post(JSON_HDR, msg), s.deps)).status, 429)
+    for (let i = 0; i < 5; i++) assert.equal((await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s) }), s.deps)).status, 200)
+    assert.equal((await handlers.handleContact(post(JSON_HDR, { ...msg, ...chal(s) }), s.deps)).status, 429)
     for (let i = 0; i < 5; i++) assert.equal((await handlers.handleSubscribe(post(JSON_HDR, sub), s.deps)).status, 200, `sub ${i + 1}`)
     const r = await handlers.handleSubscribe(post(JSON_HDR, sub), s.deps)
     assert.deepEqual([r.status, r.jsonBody], [429, { ok: false, error: 'rate_limited' }])
@@ -795,12 +802,13 @@ describe('library and wiring source', () => {
 
   test('index.mjs registers every route with its methods', () => {
     const src = idx()
+    assert.match(src, /register\('challenge', \['GET'\], handleChallenge\)/)
     assert.match(src, /register\('contact', \['POST'\], handleContact\)/)
     assert.match(src, /register\('subscribe', \['POST'\], handleSubscribe\)/)
     assert.match(src, /register\('confirm', \['GET'\], handleConfirm\)/)
     assert.match(src, /register\('unsubscribe', \['GET', 'POST'\], handleUnsubscribe\)/)
     assert.match(src, /app\.http\(name, \{\s*methods,\s*authLevel: 'anonymous',\s*route: name,/)
-    assert.equal((src.match(/^register\(/gm) || []).length, 4)
+    assert.equal((src.match(/^register\(/gm) || []).length, 5)
   })
 
   test('index.mjs disables SDK retries on the email client', () => {

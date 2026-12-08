@@ -18,7 +18,7 @@ before(async () => {
   c = await import(pathToFileURL(FILE).href)
 })
 
-const good = { name: 'Ana', email: 'ana@example.com', topic: 'question', message: 'Hello there, friend.' }
+const good = { name: 'Ana', email: 'ana@example.com', topic: 'question', message: 'Hello there, friend.', challengeAnswer: '7' }
 const a = (n) => 'a'.repeat(n)
 
 describe('constants', () => {
@@ -33,7 +33,7 @@ describe('constants', () => {
     )
   })
   test('LIMITS values', () => {
-    assert.deepEqual({ ...c.LIMITS }, { nameMax: 100, emailMax: 254, messageMin: 10, messageMax: 5000 })
+    assert.deepEqual({ ...c.LIMITS }, { nameMax: 100, emailMax: 254, messageMin: 10, messageMax: 5000, messageMaxLinks: 2 })
   })
   test('ENDPOINTS values', () => {
     assert.deepEqual({ ...c.ENDPOINTS }, {
@@ -41,6 +41,7 @@ describe('constants', () => {
       subscribe: '/api/subscribe',
       confirm: '/api/confirm',
       unsubscribe: '/api/unsubscribe',
+      challenge: '/api/challenge',
     })
   })
   test('HONEYPOT_FIELD is "website"', () => {
@@ -111,7 +112,7 @@ describe('validateContact', () => {
   test('empty object reports every field', () => {
     assert.deepEqual(c.validateContact({}), {
       ok: false,
-      errors: { name: 'required', email: 'required', topic: 'invalid', message: 'too_short' },
+      errors: { name: 'required', email: 'required', topic: 'invalid', message: 'too_short', challengeAnswer: 'required' },
     })
   })
   test('name: whitespace-only is required; max boundary', () => {

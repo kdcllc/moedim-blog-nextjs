@@ -12,7 +12,10 @@ export const TOPICS = Object.freeze([
   Object.freeze({ id: 'speaking', label: 'Speaking or teaching invitation' }),
 ])
 
-export const LIMITS = Object.freeze({ nameMax: 100, emailMax: 254, messageMin: 10, messageMax: 5000 })
+export const LIMITS = Object.freeze({ nameMax: 100, emailMax: 254, messageMin: 10, messageMax: 5000, messageMaxLinks: 2 })
+
+/** Math-challenge field names and timings (the challenge itself is issued by /api/challenge). */
+export const CHALLENGE = Object.freeze({ answerField: 'challengeAnswer', tokenField: 'challengeToken', ttlMs: 600000, minFillMs: 3000 })
 
 /** Hidden spam-trap field name. */
 export const HONEYPOT_FIELD = 'website'
@@ -22,6 +25,7 @@ export const ENDPOINTS = Object.freeze({
   subscribe: '/api/subscribe',
   confirm: '/api/confirm',
   unsubscribe: '/api/unsubscribe',
+  challenge: '/api/challenge',
 })
 
 const status = (path, title, body) => Object.freeze({ path, title, body })
@@ -49,6 +53,13 @@ export function isEmail(s) {
   if (parts.length !== 2) return false
   const [local, domain] = parts
   return local.length > 0 && domain.includes('.') && !domain.startsWith('.') && !domain.endsWith('.')
+}
+
+/** Number of http(s):// or www. links in a string; non-strings count 0. */
+export function countLinks(text) {
+  if (typeof text !== 'string') return 0
+  // A www. directly after a slash is part of an earlier URL (or a path), so it is not a separate link.
+  return [...text.matchAll(/\bhttps?:\/\/|\bwww\./gi)].filter((m) => !/^www/i.test(m[0]) || text[m.index - 1] !== '/').length
 }
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -79,6 +90,12 @@ export function validateContact(input) {
   const message = typeof input.message === 'string' ? input.message.trim() : ''
   if (message.length < LIMITS.messageMin) errors.message = 'too_short'
   else if (message.length > LIMITS.messageMax) errors.message = 'too_long'
+  else if (countLinks(message) > LIMITS.messageMaxLinks) errors.message = 'too_many_links'
+
+  const rawAnswer = input[CHALLENGE.answerField]
+  const answer = typeof rawAnswer === 'string' ? rawAnswer.trim() : ''
+  if (!answer) errors[CHALLENGE.answerField] = 'required'
+  else if (!/^\d{1,3}$/.test(answer)) errors[CHALLENGE.answerField] = 'invalid'
 
   if (Object.keys(errors).length > 0) return { ok: false, errors }
   return { ok: true, value: { name, email: em.value, topic, message } }

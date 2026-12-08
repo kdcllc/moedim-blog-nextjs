@@ -44,8 +44,8 @@ export default function ContactPage() {
                 <p className="mt-3 text-base leading-relaxed text-ink-muted">
                     Messages are sent to the author by email and are not stored on the site. A subscription keeps your email address and
                     the dates you subscribed and confirmed until you unsubscribe; every newsletter email has an unsubscribe link. Unconfirmed
-                    sign-ups are deleted after about 7 days. The subscription also keeps a one-way code from your confirmation link and its expiry date. To limit abuse, a one-way salted hash of your IP address is deleted within
-                    about three hours. After you unsubscribe, a record of which articles were emailed to a one-way code derived from
+                    sign-ups are deleted within about two weeks. The subscription also keeps a one-way code from your confirmation link and its expiry date. To limit abuse, a one-way salted hash of your IP address is deleted within
+                    about a week. After you unsubscribe, a record of which articles were emailed to a one-way code derived from
                     your address is kept, so re-subscribing never repeats an article.
                 </p>
             </section>
