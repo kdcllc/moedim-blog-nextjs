@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { ReactNode } from "react";
 import { FEASTS, startEvening, upcomingFeasts } from "../../lib/feasts/calendar.mjs";
 import type { UpcomingFeast } from "../../lib/feasts/calendar.mjs";
-import { findPassageRefs } from "../../lib/scripture/scripture.mjs";
+import type { ReferenceSegment } from "../../lib/feasts/reference-links.mjs";
 
 export interface FeastPost {
     slug: string;
@@ -31,25 +30,26 @@ export function relativeLabel(item: UpcomingFeast, evening: "of" | "before"): st
     return `Begins in ${e} days`;
 }
 
-function ReferenceLine({ reference }: { reference: string }) {
-    const parts: ReactNode[] = [];
-    let pos = 0;
-    for (const ref of findPassageRefs(reference)) {
-        if (ref.start > pos) parts.push(reference.slice(pos, ref.start));
-        parts.push(
-            <a key={ref.start} href={ref.url} target="_blank" rel="noopener noreferrer" title={ref.source === "apocrypha" ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Moedim Bible`} className="text-accent underline underline-offset-2 hover:text-ink">
-                {ref.text}
-            </a>
-        );
-        pos = ref.end;
-    }
-    if (pos < reference.length) parts.push(reference.slice(pos));
-    return <p className="text-sm font-medium text-ink-muted">{parts}</p>;
+function ReferenceLine({ reference, segments }: { reference: string; segments: ReferenceSegment[] | undefined }) {
+    if (!segments || segments.length === 0) return <p className="text-sm font-medium text-ink-muted">{reference}</p>;
+    return (
+        <p className="text-sm font-medium text-ink-muted">
+            {segments.map((segment, index) =>
+                "url" in segment ? (
+                    <a key={index} href={segment.url} target="_blank" rel="noopener noreferrer" title={segment.title} className="text-accent underline underline-offset-2 hover:text-ink">
+                        {segment.text}
+                    </a>
+                ) : (
+                    segment.text
+                )
+            )}
+        </p>
+    );
 }
 
 type FeastApps = Record<string, { name: string; url: string }[]>;
 
-function FeastItem({ item, isNext, mounted, posts, apps }: { item: UpcomingFeast; isNext: boolean; mounted: boolean; posts: Record<string, FeastPost>; apps: FeastApps }) {
+function FeastItem({ item, isNext, mounted, posts, apps, references }: { item: UpcomingFeast; isNext: boolean; mounted: boolean; posts: Record<string, FeastPost>; apps: FeastApps; references: Record<string, ReferenceSegment[]> }) {
     const feast = FEASTS_BY_ID.get(item.id);
     if (!feast) return null;
     const multiDay = item.end.getTime() !== item.start.getTime();
@@ -82,7 +82,7 @@ function FeastItem({ item, isNext, mounted, posts, apps }: { item: UpcomingFeast
             <p className="text-sm text-ink-subtle">
                 {eveningLabel} <time dateTime={isoDay(evening)}>{fullDate.format(evening)}</time>
             </p>
-            <ReferenceLine reference={feast.reference} />
+            <ReferenceLine reference={feast.reference} segments={references[item.id]} />
             <p className="text-base text-ink-muted">{feast.summary}</p>
             {(linked.length > 0 || feastApps.length > 0) && (
                 <ul className="flex flex-col gap-1">
@@ -114,7 +114,7 @@ function FeastItem({ item, isNext, mounted, posts, apps }: { item: UpcomingFeast
     );
 }
 
-export default function UpcomingFeasts({ initial, posts, apps = {} }: { initial: UpcomingFeast[]; posts: Record<string, FeastPost>; apps?: Record<string, { name: string; url: string }[]> }) {
+export default function UpcomingFeasts({ initial, posts, apps = {}, references = {} }: { initial: UpcomingFeast[]; posts: Record<string, FeastPost>; apps?: Record<string, { name: string; url: string }[]>; references?: Record<string, ReferenceSegment[]> }) {
     const [items, setItems] = useState<UpcomingFeast[]>(initial);
     const [mounted, setMounted] = useState(false);
 
@@ -137,6 +137,7 @@ export default function UpcomingFeasts({ initial, posts, apps = {} }: { initial:
                     mounted={mounted}
                     posts={posts}
                     apps={apps}
+                    references={references}
                 />
             ))}
         </ol>
