@@ -1,10 +1,12 @@
 // HTTP handlers with injected dependencies. SDK-free.
 import {
+  CHALLENGE,
   STATUS,
   isHoneypotFilled,
   validateContact,
   validateSubscribe,
 } from '../shared/contract.mjs'
+import { createChallenge, verifyChallenge } from './challenge.mjs'
 import { clientIp, json, parseBody, redirect, wantsJson } from './http.mjs'
 import { MailThrottledError, confirmMessage, contactMessage } from './mailer.mjs'
 import {
@@ -44,14 +46,34 @@ async function sendOrFail(req, deps, message, what) {
   }
 }
 
+export function handleChallenge(req, deps) {
+  if (req.method !== 'GET') return json(405, { ok: false, error: 'invalid' })
+  const { question, token } = createChallenge({ secret: deps.config.unsubKey, now: deps.now() })
+  const res = json(200, { ok: true, question, token })
+  return { ...res, headers: { ...res.headers, 'Cache-Control': 'no-store' } }
+}
+
 export async function handleContact(req, deps) {
   if (req.method !== 'POST') return json(405, { ok: false, error: 'invalid' })
   const input = body(req)
   if (isHoneypotFilled(input)) return ok(req, STATUS.sent.path)
-  const ipKey = hashIp(clientIp(req.headers), deps.config.ipSalt)
-  if (!(await deps.contactLimiter.check(`c:${ipKey}`))) return fail(req, 429, 'rate_limited')
   const v = validateContact(input)
   if (!v.ok) return fail(req, 400, 'invalid', v.errors)
+  const ipKey = hashIp(clientIp(req.headers), deps.config.ipSalt)
+  const failKey = `cf:${ipKey}`
+  if (!(await deps.challengeLimiter.peek(failKey))) return fail(req, 429, 'rate_limited')
+  const c = verifyChallenge({
+    token: input[CHALLENGE.tokenField],
+    answer: input[CHALLENGE.answerField],
+    secret: deps.config.unsubKey,
+    now: deps.now(),
+  })
+  if (!c.ok) {
+    const code = c.reason === 'invalid' || c.reason === 'expired' ? 'expired' : c.reason
+    if (!(await deps.challengeLimiter.check(failKey))) return fail(req, 429, 'rate_limited')
+    return fail(req, 400, 'invalid', { [CHALLENGE.answerField]: code })
+  }
+  if (!(await deps.contactLimiter.check(`c:${ipKey}`))) return fail(req, 429, 'rate_limited')
   const failed = await sendOrFail(
     req,
     deps,

@@ -7,7 +7,7 @@ import { createSubscriberStore } from './lib/subscribers.mjs'
 import { createMailer } from './lib/mailer.mjs'
 import { toReq, toResponse, json, redirect, wantsJson } from './lib/http.mjs'
 import { STATUS } from './shared/contract.mjs'
-import { handleContact, handleSubscribe, handleConfirm, handleUnsubscribe } from './lib/handlers.mjs'
+import { handleChallenge, handleContact, handleSubscribe, handleConfirm, handleUnsubscribe } from './lib/handlers.mjs'
 
 const REQUIRED = [
   'ACS_CONNECTION_STRING',
@@ -78,6 +78,7 @@ function register(name, methods, lib) {
           subscribers: createSubscriberStore({ table: base.subsTable, now: base.now }),
           contactLimiter: createRateLimiter({ ...base.limiterOpts, log }),
           subscribeLimiter: createRateLimiter({ ...base.limiterOpts, log }),
+          challengeLimiter: createRateLimiter({ ...base.limiterOpts, limit: 30, log }),
           config: base.config,
           now: base.now,
           log,
@@ -93,6 +94,7 @@ function register(name, methods, lib) {
   })
 }
 
+register('challenge', ['GET'], handleChallenge)
 register('contact', ['POST'], handleContact)
 register('subscribe', ['POST'], handleSubscribe)
 register('confirm', ['GET'], handleConfirm)

@@ -298,10 +298,11 @@ describe('workflows and configuration', () => {
     assert.equal(stepNames(src).at(-1), 'Notify IndexNow')
   })
 
-  test('newsletter.yml runs the CLI after a successful Deploy, hourly and manually, one at a time', () => {
+  test('newsletter.yml runs the CLI after a successful Deploy, hourly on Sundays and manually, one at a time', () => {
     const src = read('.github/workflows/newsletter.yml')
     assert.match(src, /workflow_run:\s*\n\s+workflows: \[Deploy\]\s*\n\s+types: \[completed\]/)
-    assert.match(src, /cron: '\d+ \* \* \* \*'/)
+    assert.match(src, /cron: '\d+ \* \* \* 0'/)
+    assert.doesNotMatch(src, /cron: '\d+ \* \* \* \*'/)
     assert.match(src, /^\s*workflow_dispatch:/m)
     assert.match(src, /concurrency:\s*\n\s+group: newsletter\s*\n\s+cancel-in-progress: false/)
     assert.match(src, /github\.event_name != 'workflow_run' \|\| github\.event\.workflow_run\.conclusion == 'success'/)

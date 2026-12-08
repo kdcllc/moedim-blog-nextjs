@@ -17,7 +17,7 @@ Your blog has been transformed into a **Progressive Web App (PWA)** that works o
 - Service worker disabled in development mode
 - The caching rules live in `app/sw.ts`, not `next.config.js`
 - Comprehensive caching strategies implemented:
-  - **API calls**: Network-only, listed first (never cached or answered from cache): same-origin `/api/` requests, including the `/api/confirm` and `/api/unsubscribe` link navigations used by the contact and newsletter feature (see [Contact and newsletter](contact-and-newsletter.md))
+  - **API calls**: Network-only, listed first (never cached or answered from cache): same-origin `/api/` requests, including the contact form's `GET /api/challenge` question request and the `/api/confirm` and `/api/unsubscribe` link navigations used by the contact and newsletter feature (see [Contact and newsletter](contact-and-newsletter.md))
   - **Google Fonts**: Cache-first (1 year)
   - **Local Fonts**: Stale-while-revalidate (7 days)
   - **Images**: Stale-while-revalidate (24 hours, max 64 entries)
