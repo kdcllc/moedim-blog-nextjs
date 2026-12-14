@@ -64,7 +64,7 @@ describe('feastReferenceLinks', () => {
           links++
           assert.match(seg.url, /^https:\/\//)
           const bg = seg.url.startsWith('https://www.biblegateway.com')
-          assert.equal(seg.title, bg ? `Read ${seg.text} on Bible Gateway` : `Read ${seg.text} in the Moedim Bible`)
+          assert.equal(seg.title, bg ? `Read ${seg.text} on Bible Gateway` : `Read ${seg.text} in the Hebrew Bible Reader`)
           assert.deepEqual(Object.keys(seg).sort(), ['text', 'title', 'url'])
         } else {
           assert.deepEqual(Object.keys(seg), ['text'])
@@ -80,10 +80,10 @@ describe('feastReferenceLinks', () => {
     assert.deepEqual(JSON.parse(JSON.stringify(out)), out)
   })
 
-  test('Leviticus 23 reference links to the Moedim Bible', () => {
+  test('Leviticus 23 reference links to the Hebrew Bible Reader', () => {
     const out = feastReferenceLinks([{ id: 'x', reference: 'Leviticus 23:5' }])
     assert.deepEqual(out.x, [
-      { text: 'Leviticus 23:5', url: 'https://bible.moedim.dev/Leviticus/23/5', title: 'Read Leviticus 23:5 in the Moedim Bible' },
+      { text: 'Leviticus 23:5', url: 'https://bible.moedim.dev/Leviticus/23/5', title: 'Read Leviticus 23:5 in the Hebrew Bible Reader' },
     ])
     const links = feastReferenceLinks(cal.FEASTS)
     const all = Object.values(links).flat()
@@ -134,7 +134,7 @@ describe('UpcomingFeasts rendered reference line', () => {
     let pos = 0
     for (const ref of scripture.findPassageRefs(reference)) {
       if (ref.start > pos) parts.push(esc(reference.slice(pos, ref.start)))
-      const title = ref.source === 'apocrypha' ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Moedim Bible`
+      const title = ref.source === 'apocrypha' ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Hebrew Bible Reader`
       parts.push(`<a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer" title="${esc(title)}" class="text-accent underline underline-offset-2 hover:text-ink">${esc(ref.text)}</a>`)
       pos = ref.end
     }
@@ -154,7 +154,7 @@ describe('UpcomingFeasts rendered reference line', () => {
     assert.match(html, /href="https:\/\/bible\.moedim\.dev\/Leviticus\/23\//)
   })
 
-  test('without references, shows plain reference text and no Moedim Bible anchor', () => {
+  test('without references, shows plain reference text and no Hebrew Bible Reader anchor', () => {
     const mod = loadUpcomingFeasts()
     const items = initial()
     const html = renderToStaticMarkup(React.createElement(mod.default, { initial: items, posts: {} }))

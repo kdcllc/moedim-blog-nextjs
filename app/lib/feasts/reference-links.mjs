@@ -18,7 +18,7 @@ export function feastReferenceLinks(feasts) {
         segments.push({
           text: ref.text,
           url: ref.url,
-          title: ref.source === "apocrypha" ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Moedim Bible`,
+          title: ref.source === "apocrypha" ? `Read ${ref.text} on Bible Gateway` : `Read ${ref.text} in the Hebrew Bible Reader`,
         });
         pos = ref.end;
       }

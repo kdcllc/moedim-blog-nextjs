@@ -5,6 +5,13 @@ export interface CompanionApp {
   readonly url: string;
   readonly tagline: string;
   readonly description: string;
+  /** Screenshot under /public/images/apps, with its intrinsic size and alt text. */
+  readonly image: {
+    readonly src: string;
+    readonly width: number;
+    readonly height: number;
+    readonly alt: string;
+  };
   /** Feast ids (from the feast calendar) this app relates to. */
   readonly feastIds: readonly string[];
   /** Post slugs this app relates to. */

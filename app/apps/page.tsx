@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL, pageMetadata } from "../lib/seo/seo.mjs";
+import { SITE_NAME, SITE_URL, absoluteUrl, pageMetadata } from "../lib/seo/seo.mjs";
 import PageHero from "../components/PageHero";
 import JsonLd from "../components/JsonLd";
 import { getPostMetadata } from "../components/PostsService";
@@ -9,12 +10,13 @@ import { COMPANION_APPS } from "../lib/apps/apps.mjs";
 export const metadata: Metadata = {
     ...pageMetadata({ path: "/apps" }),
     title: "Apps",
-    description: "Companion apps from Moedim.dev: the Moedim Bible, Hebrew and English side by side, and The Story of Hanukkah picture book.",
+    description: "Companion apps from Moedim.dev: the Hebrew Bible Reader, The Story of Hanukkah picture book, and Shoresh for Hebrew words and roots.",
 };
 
 const APPLICATION_CATEGORY: Record<string, string> = {
     bible: "ReferenceApplication",
     hanukkah: "BookApplication",
+    shoresh: "EducationalApplication",
 };
 
 const linkClass =
@@ -34,6 +36,7 @@ export default function AppsPage() {
                 name: app.name,
                 url: app.url,
                 description: app.description,
+                image: absoluteUrl(app.image.src),
                 applicationCategory: APPLICATION_CATEGORY[app.id] ?? "ReferenceApplication",
                 operatingSystem: "Web",
                 isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
@@ -46,16 +49,25 @@ export default function AppsPage() {
             <JsonLd data={itemList} />
             <PageHero
                 title="Apps"
-                description="Companion apps that carry the study from the blog into reading and storytelling."
+                description="Companion apps that carry the study from the blog into reading, storytelling and learning Hebrew."
             />
             <ul className="space-y-6">
-                {COMPANION_APPS.map((app) => {
+                {COMPANION_APPS.map((app, index) => {
                     const posts = app.postSlugs.flatMap((slug) => {
                         const post = bySlug.get(slug);
                         return post ? [{ slug, title: post.title }] : [];
                     });
                     return (
                         <li key={app.id} className="rounded-xl border border-line bg-surface p-6">
+                            <Image
+                                src={app.image.src}
+                                alt={app.image.alt}
+                                width={app.image.width}
+                                height={app.image.height}
+                                loading={index === 0 ? "eager" : "lazy"}
+                                sizes="(min-width: 1024px) 900px, 100vw"
+                                className="mb-4 h-auto w-full rounded-lg border border-line"
+                            />
                             <h2 className="font-serif text-xl font-bold text-ink">{app.name}</h2>
                             <p className="mt-1 text-sm text-ink-muted">{app.tagline}</p>
                             <p className="mt-3 text-base leading-relaxed text-ink-muted">{app.description}</p>

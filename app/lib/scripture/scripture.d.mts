@@ -26,7 +26,7 @@ export interface ScriptureRef {
   verseEnd?: number;
   /** URL verse spec (first verse/range plus same-chapter list items), e.g. "28,31-39"; absent without a verse. */
   verses?: string;
-  /** Link to the passage in the Moedim Bible (bible.moedim.dev): `/{Book-Slug}/{chapter}` plus `/{verses}` when a verse is given (no `#` anchor). */
+  /** Link to the passage in the Hebrew Bible Reader (bible.moedim.dev): `/{Book-Slug}/{chapter}` plus `/{verses}` when a verse is given (no `#` anchor). */
   url: string;
 }
 
@@ -39,7 +39,7 @@ export type PassageRef = BibleRef | ApocryphaRef;
 /** The 66 books in canonical order. */
 export const BOOKS: readonly BibleBook[];
 
-/** Link to the passage in the Moedim Bible (bible.moedim.dev): `/{Book-Slug}/{chapter}` plus `/{verses}` when a verse is given (no `#` anchor). */
+/** Link to the passage in the Hebrew Bible Reader (bible.moedim.dev): `/{Book-Slug}/{chapter}` plus `/{verses}` when a verse is given (no `#` anchor). */
 export function scriptureUrl(book: string, chapter: number, verse?: number | string, verseEnd?: number): string;
 
 /** Ordered, non-overlapping references in `text`; a non-string yields `[]`. */
