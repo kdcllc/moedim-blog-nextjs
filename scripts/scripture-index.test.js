@@ -51,7 +51,7 @@ describe('buildScriptureIndex (library)', () => {
     assert.deepEqual(idx.map((b) => b.id), ['genesis', 'psalms', 'john', '1-john'])
   })
 
-  test('chapters sorted ascending with Moedim Bible url', () => {
+  test('chapters sorted ascending with Hebrew Bible Reader url', () => {
     const idx = lib.buildScriptureIndex([post('a', '2024-01-01', 'Leviticus 25:1 and Leviticus 23:4')])
     const lev = find(idx, 'Leviticus')
     assert.deepEqual(lev.chapters.map((c) => c.chapter), [23, 25])
@@ -219,7 +219,7 @@ describe('/scripture page', () => {
       assert.equal((html.match(/<h2 /g) || []).length, books.length + (inRoot(() => lib.buildApocryphaIndex(realPosts())).length > 0 ? 1 : 0))
     })
 
-    test('chapter links go to the Moedim Bible in a new tab with noopener noreferrer', () => {
+    test('chapter links go to the Hebrew Bible Reader in a new tab with noopener noreferrer', () => {
       const lev23 = chapterOf(books, 'Leviticus', 23)
       assert.ok(html.includes(`href="${amp(lev23.url)}" target="_blank" rel="noopener noreferrer"`))
       for (const b of books) for (const c of b.chapters) {

@@ -4,11 +4,23 @@
         <description><![CDATA[Messianic Judaism and beyond]]></description>
         <link>https://moedim.dev</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://moedim.dev/feed.xml" rel="self" type="application/rss+xml"/>
         <item>
-            <title><![CDATA[Two Companion Apps: the Moedim Bible and The Story of Hanukkah]]></title>
-            <description><![CDATA[Meet the two companion apps to Moedim.dev: the Moedim Bible, Hebrew and English side by side, and The Story of Hanukkah picture book.]]></description>
+            <title><![CDATA[Shoresh: Learn Hebrew Words by Their Roots]]></title>
+            <description><![CDATA[Meet Shoresh, the third companion app: build your own Hebrew word list, review it with spaced cards, and explore the root families behind your words.]]></description>
+            <link>https://moedim.dev/posts/shoresh-hebrew-word-roots</link>
+            <guid isPermaLink="true">https://moedim.dev/posts/shoresh-hebrew-word-roots</guid>
+            <category><![CDATA[companion apps]]></category>
+            <category><![CDATA[hebrew]]></category>
+            <category><![CDATA[bible study]]></category>
+            <category><![CDATA[messianic perspectives]]></category>
+            <dc:creator><![CDATA[Moedim.dev]]></dc:creator>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Two Companion Apps: the Hebrew Bible Reader and The Story of Hanukkah]]></title>
+            <description><![CDATA[Meet the two companion apps to Moedim.dev: the Hebrew Bible Reader, Hebrew and English side by side, and The Story of Hanukkah picture book.]]></description>
             <link>https://moedim.dev/posts/moedim-companion-apps</link>
             <guid isPermaLink="true">https://moedim.dev/posts/moedim-companion-apps</guid>
             <category><![CDATA[companion apps]]></category>

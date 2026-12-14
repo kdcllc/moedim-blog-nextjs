@@ -200,7 +200,7 @@ describe('llms.txt', () => {
     const pages = text.split('## Pages\n')[1].split('\n## ')[0].trim().split('\n')
     assert.deepEqual(pages, [
       '- [Feast Calendar](https://moedim.dev/feasts): The upcoming biblical feasts and festivals with their dates, each linked to the posts about it.',
-      '- [Apps](https://moedim.dev/apps): Companion apps on other moedim.dev subdomains: the Moedim Bible and The Story of Hanukkah.',
+      '- [Apps](https://moedim.dev/apps): Companion apps on other moedim.dev subdomains: the Hebrew Bible Reader, The Story of Hanukkah and Shoresh.',
       '- [Scripture index](https://moedim.dev/scripture): Every Bible passage cited in the posts, by book and chapter, with links to the posts that cite it.',
       '- [Glossary](https://moedim.dev/glossary): Plain definitions of the Hebrew and Messianic terms used in the posts, from A to Z.',
       '- [Search](https://moedim.dev/search): Search every Moedim.dev post, tag and page.',

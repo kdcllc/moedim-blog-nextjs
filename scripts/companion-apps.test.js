@@ -16,6 +16,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8')
 const real = (name) => require(path.join(REAL_ROOT, 'node_modules', name))
 const TS = real('typescript')
 const matter = real('gray-matter')
+const sharp = real('sharp')
 const React = real('react')
 const { renderToStaticMarkup } = real('react-dom/server')
 const imp = (rel) => import(pathToFileURL(path.join(ROOT, rel)).href)
@@ -23,6 +24,8 @@ const h = React.createElement
 
 const BIBLE_URL = 'https://bible.moedim.dev'
 const HANUKKAH_URL = 'https://hanukkah.moedim.dev'
+const SHORESH_URL = 'https://shoresh.moedim.dev'
+const OLD_NAME = ['Moedim', 'Bible'].join(' ')
 
 let apps
 let seo
@@ -31,6 +34,8 @@ let scripture
 let CompanionApps
 
 const Link = ({ href, children, className }) => h('a', { href, className }, children)
+// next/image stub: a plain <img> that carries the props the page sets (loading is only present when the page sets it).
+const NextImage = ({ src, alt, width, height, loading, sizes, className }) => h('img', { src, alt, width, height, loading, sizes, className })
 // Transpile a .ts(x) file and evaluate it with a strict require stub that throws on unexpected imports.
 function load(rel, extra = {}) {
   const code = TS.transpileModule(read(rel), {
@@ -40,6 +45,7 @@ function load(rel, extra = {}) {
   const req = (id) => {
     if (id === 'react' || id === 'react/jsx-runtime') return real(id)
     if (id === 'next/link') return { __esModule: true, default: Link }
+    if (id === 'next/image') return { __esModule: true, default: NextImage }
     if (id.endsWith('lib/apps/apps.mjs')) return apps
     if (id.endsWith('lib/seo/seo.mjs')) return seo
     if (id.endsWith('lib/feasts/calendar.mjs')) return cal
@@ -65,9 +71,9 @@ before(async () => {
 const count = (html, re) => (html.match(re) || []).length
 
 describe('registry', () => {
-  test('two apps in order with exact ids and https moedim.dev urls with trailing slash', () => {
-    assert.deepEqual(apps.COMPANION_APPS.map((a) => a.id), ['bible', 'hanukkah'])
-    assert.deepEqual(apps.COMPANION_APPS.map((a) => a.url), [`${BIBLE_URL}/`, `${HANUKKAH_URL}/`])
+  test('three apps in order with exact ids and https moedim.dev urls with trailing slash', () => {
+    assert.deepEqual(apps.COMPANION_APPS.map((a) => a.id), ['bible', 'hanukkah', 'shoresh'])
+    assert.deepEqual(apps.COMPANION_APPS.map((a) => a.url), [`${BIBLE_URL}/`, `${HANUKKAH_URL}/`, `${SHORESH_URL}/`])
     for (const a of apps.COMPANION_APPS) {
       const u = new URL(a.url)
       assert.equal(u.protocol, 'https:')
@@ -83,6 +89,7 @@ describe('registry', () => {
       assert.ok(Object.isFrozen(a), a.id)
       assert.ok(Object.isFrozen(a.feastIds), `${a.id}.feastIds`)
       assert.ok(Object.isFrozen(a.postSlugs), `${a.id}.postSlugs`)
+      assert.ok(Object.isFrozen(a.image), `${a.id}.image`)
     }
     assert.throws(() => apps.COMPANION_APPS.push({}), TypeError)
     assert.throws(() => { apps.COMPANION_APPS[0].url = 'https://evil.example/' }, TypeError)
@@ -98,6 +105,27 @@ describe('registry', () => {
     for (const bad of ['no-such-post', '', undefined, null, 42, {}, ['story_of_hanukkah']]) {
       assert.deepEqual(apps.appsForPost(bad), [], String(bad))
     }
+  })
+
+  test('appsForPost returns shoresh for both Shoresh post slugs', () => {
+    for (const slug of ['shoresh-hebrew-word-roots', 'principles-for-the-study-of-the-bible-word-study']) {
+      assert.deepEqual(apps.appsForPost(slug).map((a) => a.id), ['shoresh'], slug)
+    }
+  })
+
+  test('each app has a /images/apps/<id>.webp picture whose real size equals the registry width and height', async () => {
+    const alts = new Set()
+    for (const a of apps.COMPANION_APPS) {
+      assert.equal(a.image.src, `/images/apps/${a.id}.webp`)
+      const file = path.join(ROOT, 'public', a.image.src)
+      assert.ok(fs.existsSync(file), `missing ${a.image.src}`)
+      const meta = await sharp(file).metadata()
+      assert.equal(meta.width, a.image.width, `${a.id} width`)
+      assert.equal(meta.height, a.image.height, `${a.id} height`)
+      assert.ok(a.image.alt && a.image.alt.trim() === a.image.alt, `${a.id} alt`)
+      alts.add(a.image.alt)
+    }
+    assert.equal(alts.size, apps.COMPANION_APPS.length, 'alt text differs between apps')
   })
 
   test('appsForFeast returns the matching apps and [] for unknown or invalid input', () => {
@@ -121,13 +149,16 @@ describe('registry', () => {
         assert.ok(fs.existsSync(path.join(ROOT, 'posts', `${slug}.md`)), `${a.id}: missing posts/${slug}.md`)
       }
     }
-    assert.ok(checked >= 2)
+    assert.ok(checked >= 4)
   })
 })
 
 describe('apps page', () => {
   let page
-  const POSTS = [{ slug: 'story_of_hanukkah', title: 'The Story of Hanukkah: As Told' }]
+  const POSTS = [
+    { slug: 'story_of_hanukkah', title: 'The Story of Hanukkah: As Told' },
+    { slug: 'shoresh-hebrew-word-roots', title: 'Shoresh: Learn Hebrew Words by Their Roots' },
+  ]
   before(() => {
     page = load('app/apps/page.tsx', {
       '../components/PostsService': { getPostMetadata: () => POSTS },
@@ -137,7 +168,7 @@ describe('apps page', () => {
 
   test('metadata sets the /apps canonical path and the Apps title', () => {
     assert.equal(page.metadata.title, 'Apps')
-    assert.ok(page.metadata.description.includes('Moedim Bible'))
+    for (const n of ['Hebrew Bible Reader', 'The Story of Hanukkah', 'Shoresh']) assert.ok(page.metadata.description.includes(n), n)
     assert.equal(page.metadata.alternates.canonical, '/apps')
     assert.equal(page.metadata.openGraph.url, '/apps')
   })
@@ -151,9 +182,24 @@ describe('apps page', () => {
     }
   })
 
+  test('each card has its picture with the registry src, alt, width and height; first eager, the rest lazy', () => {
+    const html = render()
+    const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0])
+    assert.equal(imgs.length, apps.COMPANION_APPS.length)
+    const attr = (tag, name) => (tag.match(new RegExp(`[ ]${name}="([^"]*)"`)) || [])[1]
+    apps.COMPANION_APPS.forEach((a, i) => {
+      assert.equal(attr(imgs[i], 'src'), a.image.src)
+      assert.equal(attr(imgs[i], 'alt'), a.image.alt)
+      assert.equal(attr(imgs[i], 'width'), String(a.image.width))
+      assert.equal(attr(imgs[i], 'height'), String(a.image.height))
+      assert.equal(attr(imgs[i], 'loading'), i === 0 ? 'eager' : 'lazy', a.id)
+    })
+  })
+
   test('related posts are listed only for posts that exist', () => {
     const html = render()
     assert.match(html, /<a href="\/posts\/story_of_hanukkah"[^>]*>The Story of Hanukkah: As Told<\/a>/)
+    assert.match(html, /<a href="\/posts\/shoresh-hebrew-word-roots"[^>]*>Shoresh: Learn Hebrew Words by Their Roots<\/a>/)
     assert.equal(html.includes('/posts/hanukkah-feast-of-dedication'), false)
   })
 
@@ -170,9 +216,11 @@ describe('apps page', () => {
       assert.equal(el.item['@type'], 'WebApplication')
       assert.equal(el.item.url, app.url)
       assert.equal(el.item.name, app.name)
+      assert.equal(el.item.image, `${seo.SITE_URL}${app.image.src}`)
       assert.equal(el.item.isPartOf.url, seo.SITE_URL)
       assert.equal(el.item.isPartOf.name, seo.SITE_NAME)
     })
+    assert.equal(data.itemListElement[2].item.applicationCategory, 'EducationalApplication')
   })
 })
 
@@ -210,8 +258,10 @@ describe('contextual links', () => {
     assert.match(html, /^<aside aria-label="Companion app"/)
     assert.match(html, /<a href="https:\/\/hanukkah\.moedim\.dev\/" target="_blank" rel="noopener noreferrer"[^>]*>The Story of Hanukkah<\/a>/)
     const both = renderToStaticMarkup(h(CompanionApps, { apps: apps.COMPANION_APPS }))
-    assert.equal(count(both, /<li>/g), 2)
-    assert.equal(count(both, /rel="noopener noreferrer"/g), 2)
+    assert.equal(count(both, /<li>/g), 3)
+    assert.equal(count(both, /rel="noopener noreferrer"/g), 3)
+    assert.equal(both.includes('<img'), false, 'no picture in the post aside')
+    assert.equal(html.includes('<img'), false)
   })
 
   test('post page renders CompanionApps with appsForPost(slug) directly before PostLicense', () => {
@@ -283,8 +333,10 @@ describe('llms.txt', () => {
   test('Related sites pins the literal app URLs', () => {
     const lines = section('Related sites')
     assert.ok(lines)
-    assert.ok(lines.some((l) => l.startsWith(`- [Moedim Bible](${BIBLE_URL}):`)), lines.join('\n'))
+    assert.ok(lines.some((l) => l.startsWith(`- [Hebrew Bible Reader](${BIBLE_URL}):`)), lines.join('\n'))
     assert.ok(lines.some((l) => l.startsWith(`- [The Story of Hanukkah](${HANUKKAH_URL}):`)), lines.join('\n'))
+    assert.ok(lines.some((l) => l.startsWith(`- [Shoresh](${SHORESH_URL}):`)), lines.join('\n'))
+    assert.equal(lines.length, 3)
   })
 
   test('section order is Pages, Related sites, Optional, and Pages lists the Apps page', () => {
@@ -305,7 +357,7 @@ describe('intro post', () => {
   })
 
   test('frontmatter has the required title, date, tags and author, and no cover image or series', () => {
-    assert.equal(fm.title, 'Two Companion Apps: the Moedim Bible and The Story of Hanukkah')
+    assert.equal(fm.title, 'Two Companion Apps: the Hebrew Bible Reader and The Story of Hanukkah')
     assert.equal(fm.date, '2026/12/2')
     assert.equal(fm.tag, 'companion apps, moedim bible, bible study, messianic perspectives')
     assert.equal(fm.author, 'Moedim.dev')
@@ -325,11 +377,70 @@ describe('intro post', () => {
   })
 
   test('body links both apps, the Apps page, both Hanukkah posts and a Scripture reference', () => {
-    for (const link of [BIBLE_URL, HANUKKAH_URL, '(/apps)', '(/posts/story_of_hanukkah)', '(/posts/hanukkah-feast-of-dedication)']) {
+    for (const link of [BIBLE_URL, HANUKKAH_URL, '(/apps)', '(/posts/story_of_hanukkah)', '(/posts/hanukkah-feast-of-dedication)', '(/posts/shoresh-hebrew-word-roots)']) {
       assert.ok(body.includes(link), link)
     }
     assert.match(body, /\b[1-3]?\s?[A-Z][a-z]+ \d+:\d+/)
     const words = body.split(/\s+/).filter(Boolean).length
     assert.ok(words >= 500 && words <= 900, String(words))
+  })
+})
+
+describe('Shoresh post', () => {
+  let fm
+  let body
+  before(() => {
+    const parsed = matter(read('posts/shoresh-hebrew-word-roots.md'))
+    fm = parsed.data
+    body = parsed.content
+  })
+
+  test('frontmatter is complete, published and the description is 50 to 160 characters', () => {
+    assert.equal(fm.title, 'Shoresh: Learn Hebrew Words by Their Roots')
+    assert.equal(fm.date, '2026/12/14')
+    assert.equal(fm.author, 'Moedim.dev')
+    assert.ok(fm.tag && fm.tag.includes('companion apps'))
+    assert.notEqual(String(fm.draft).toLowerCase(), 'true')
+    assert.ok(fm.description.length >= 50 && fm.description.length <= 160, String(fm.description.length))
+  })
+
+  test('tags and slug name no feast', () => {
+    const tags = fm.tag.split(',').map((t) => t.trim().toLowerCase())
+    for (const t of tags) {
+      assert.equal(/hanukkah|passover|pentecost|shavuot|tabernacles|sukkot|purim|trumpets|atonement|firstfruits|unleavened/.test(t), false, t)
+    }
+    for (const f of cal.FEASTS) assert.equal(f.postSlugs.includes('shoresh-hebrew-word-roots'), false, f.id)
+  })
+
+  test('body is 500 to 900 words and links the app, the other apps, the Apps page and the word-study post', () => {
+    const words = body.split(/\s+/).filter(Boolean).length
+    assert.ok(words >= 500 && words <= 900, String(words))
+    for (const link of [SHORESH_URL, BIBLE_URL, '(/apps)', '(/posts/moedim-companion-apps)', '(/posts/principles-for-the-study-of-the-bible-word-study)']) {
+      assert.ok(body.includes(link), link)
+    }
+  })
+
+  test('the post is in the committed feed and sitemap', () => {
+    assert.ok(read('public/feed.xml').includes('https://moedim.dev/posts/shoresh-hebrew-word-roots'))
+    assert.ok(read('public/sitemap-0.xml').includes('<loc>https://moedim.dev/posts/shoresh-hebrew-word-roots</loc>'))
+  })
+})
+
+describe('old app name guard', () => {
+  test('no file under app/ or posts/ and no scripts/gen-*.js contains the old name', () => {
+    const files = []
+    const walk = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name)
+        if (e.isDirectory()) walk(p)
+        else if (/\.(tsx?|mjs|js|md|json|css)$/.test(e.name)) files.push(p)
+      }
+    }
+    walk(path.join(ROOT, 'app'))
+    walk(path.join(ROOT, 'posts'))
+    for (const f of fs.readdirSync(path.join(ROOT, 'scripts'))) if (/^gen-.*\.js$/.test(f)) files.push(path.join(ROOT, 'scripts', f))
+    assert.ok(files.length > 20, `scanned ${files.length} files`)
+    const hits = files.filter((f) => fs.readFileSync(f, 'utf8').includes(OLD_NAME))
+    assert.deepEqual(hits.map((f) => path.relative(ROOT, f)), [])
   })
 })

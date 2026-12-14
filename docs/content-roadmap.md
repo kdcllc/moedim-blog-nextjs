@@ -1,6 +1,6 @@
 # Content Roadmap
 
-**Method.** This roadmap records a review of all 30 posts in `posts/` at the goal's base commit (`0d0b9f7`), made on 2026-12-05 with the `/blog-post` skill (`.claude/skills/blog-post/SKILL.md`) as the lens: its six-point theological frame, its interpretive method, its four post types and its house voice. Each post's front matter and structure were read, and its thesis was taken from the text and its closing section, not from the title. The review looks at three gaps: Moedim coverage, series continuity and the theological frame. It also flags issues in existing posts (the review edited no post; a later amendment lowercased the tags of three posts) and ranks suggested articles by seasonal priority, with dates counted from 2026-12-05. Ranks 1-5 are drafted in this goal as unpublished (`draft: true`) posts; the rest is backlog for later `/blog-post` runs.
+**Method.** This roadmap records a review of all 30 posts in `posts/` at the goal's base commit (`0d0b9f7`), made on 2026-12-05 with the `/blog-post` skill (`.claude/skills/blog-post/SKILL.md`) as the lens: its six-point theological frame, its interpretive method, its four post types and its house voice. Each post's front matter and structure were read, and its thesis was taken from the text and its closing section, not from the title. The review looks at three gaps: Moedim coverage, series continuity and the theological frame. It also flags issues in existing posts (the review edited no post; a later amendment lowercased the tags of three posts) and ranks suggested articles by seasonal priority, with dates counted from 2026-12-05. Ranks 1-5 are drafted in this goal as unpublished (`draft: true`) posts; the rest is backlog for later `/blog-post` runs. The `shoresh-hebrew-word-roots` row was added on 2026-12-14, after the review; the other sections do not cover that post.
 
 ## 1. Inventory of existing posts
 
@@ -37,7 +37,8 @@ Post type uses the skill's names: Doctrinal / flagship, Feast / moed, Study / se
 | `land-of-israel` | Land of Israel | 2023/6/19 | Short explainer | - | The land is the promised, eternal inheritance of the descendants of Abraham, Isaac and Jacob and central to Jewish identity. |
 | `what-is-judaism` | What is Messianic Judaism? | 2023/6/19 | Short explainer | - | Messianic Judaism joins Jewish faith in the Tanakh (the faith of Abraham) with the fulfilment of messianic hope in Yeshua. |
 | `hanukkah-feast-of-dedication` | Hanukkah: The Feast That Waited for a Prophet | 2026/12/01 | Feast / moed | - | From 1 and 2 Maccabees and John 10: Hanukkah is the feast of the altar's rededication, and the stones kept "until a prophet should come" point to Yeshua, whom the Father consecrated. |
-| `moedim-companion-apps` | Two Companion Apps: the Moedim Bible and The Story of Hanukkah | 2026/12/2 | Other: announcement | - | Introduces the two companion apps that send the reader back to Scripture itself. |
+| `moedim-companion-apps` | Two Companion Apps: the Hebrew Bible Reader and The Story of Hanukkah | 2026/12/2 | Other: announcement | - | Introduces the two companion apps that send the reader back to Scripture itself. |
+| `shoresh-hebrew-word-roots` | Shoresh: Learn Hebrew Words by Their Roots | 2026/12/14 | Other: announcement | - | Introduces Shoresh, the third companion app, for building a Hebrew word list, reviewing it with spaced cards and exploring root families. |
 
 ## 2. Lens 1: Moedim coverage
 

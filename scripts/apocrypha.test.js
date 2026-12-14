@@ -390,7 +390,7 @@ describe('AnnotatedMarkdown rendering', () => {
       assert.ok(a.attrs.includes(`title="Read ${text} on Bible Gateway"`), `${text}: ${a.attrs}`)
       assert.ok(a.attrs.includes('target="_blank"'), text)
       assert.ok(a.attrs.includes('rel="noopener noreferrer"'), text)
-      assert.ok(!a.attrs.includes('Moedim Bible'), text)
+      assert.ok(!a.attrs.includes('Hebrew Bible Reader'), text)
     }
   })
 
@@ -406,15 +406,15 @@ describe('AnnotatedMarkdown rendering', () => {
         const a = as.find((x) => x.text === r.text && x.attrs.includes(`title="Read ${r.text} on Bible Gateway"`))
         assert.ok(a, `${slug}: no Bible Gateway anchor for ${r.text}`)
       }
-      for (const a of as) if (a.attrs.includes('biblegateway.com')) assert.ok(!a.attrs.includes('Moedim Bible'), `${slug}: ${a.attrs}`)
+      for (const a of as) if (a.attrs.includes('biblegateway.com')) assert.ok(!a.attrs.includes('Hebrew Bible Reader'), `${slug}: ${a.attrs}`)
     }
   })
 
-  test('a canonical ref beside an Apocrypha ref keeps the Moedim Bible title', () => {
+  test('a canonical ref beside an Apocrypha ref keeps the Hebrew Bible Reader title', () => {
     const html = renderMd('Compare John 10:22 with 1 Macc 4:59 today.')
     const as = anchors(html)
     assert.equal(as.length, 2)
-    assert.ok(as[0].attrs.includes('title="Read John 10:22 in the Moedim Bible"'), as[0].attrs)
+    assert.ok(as[0].attrs.includes('title="Read John 10:22 in the Hebrew Bible Reader"'), as[0].attrs)
     assert.ok(as[0].attrs.includes('href="https://bible.moedim.dev/'), as[0].attrs)
     assert.ok(as[1].attrs.includes('title="Read 1 Macc 4:59 on Bible Gateway"'), as[1].attrs)
     assert.ok(as[1].attrs.includes(`href="${escAttr(gw('1%20Maccabees%204%3A59'))}"`), as[1].attrs)
