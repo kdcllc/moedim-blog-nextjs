@@ -203,7 +203,7 @@ The **Infrastructure** workflow (`.github/workflows/infra.yml`) is started manua
 - **Sitemap**: post URLs get the post's frontmatter date as `<lastmod>`; every other URL gets the build time.
 - **`/llms.txt`**: generated at build time by `scripts/gen-llms.js` (before `next build`), gitignored and not committed. Its sections are Posts, Series, Pages, Related sites (the companion apps) and Optional.
 - **Real 404s**: `staticwebapp.config.json` has no `navigationFallback`; `responseOverrides` maps 404 to `/404.html`, so unknown URLs return a 404 and not the home page.
-- **Generated redirects**: `scripts/gen-swa-config.js` writes `out/staticwebapp.config.json` in `postbuild`: the committed base config plus 301 redirects from `/<slug>/` and `/blog/<slug>/` to `/posts/<slug>` (required), then `/tags/<tag>` to `/search?tag=<tag>` and the slashless `/<slug>` and `/blog/<slug>` (optional). Azure caps the config at 20 KB: optional routes fill up to 95% of it and a `::warning::` is printed when any are dropped; the build fails if the required routes exceed 20 KB or if `out/` or the base config is missing or invalid.
+- **Generated redirects**: `scripts/gen-swa-config.js` writes `out/staticwebapp.config.json` in `postbuild`: the committed base config plus 301 redirects from `/<slug>/` and `/blog/<slug>/` to `/posts/<slug>`. Azure caps the config at 20 KB: the build fails if the routes exceed it or if `out/` or the base config is missing or invalid. `/tags/<tag>` has no 301; its noindex stub redirects to `/search#tag=<tag>`, so Google never sees a `/search?tag=` URL per tag ("Alternate page with proper canonical tag" in Search Console).
 - **Search-console verification**: the verification meta tags render only when their build environment variable is set: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` (rendered as `msvalidate.01`), `YANDEX_SITE_VERIFICATION` and `BAIDU_SITE_VERIFICATION`. The Deploy workflow passes them from GitHub repository **variables** (Settings → Secrets and variables → Actions → Variables; they are not secrets). `.env.example` lists them commented out.
 - **IndexNow**: the key file `public/71816331e9cc3f0057ea6f2d347b4f02.txt` is public by protocol design. `scripts/indexnow.js` submits every page URL listed in the `out/sitemap-*.xml` files (the `sitemap.xml` index is skipped; only URLs on the site's host, at most 10,000) in one POST to `api.indexnow.org`. The Deploy workflow's last step, `Notify IndexNow`, runs after a successful deploy with `continue-on-error: true`, so a failed submission only warns. Set `INDEXNOW_DRY_RUN=1` to log the payload without sending it.
 
@@ -290,7 +290,7 @@ moedim-blog-nextjs/
 │   │   ├── theme-init.js   # Pre-paint theme script (avoids flash)
 │   │   ├── Logo.tsx        # Shofar mark + "Moedim.dev" wordmark
 │   │   ├── ShofarMark.tsx  # Inline SVG shofar mark
-│   │   ├── TagChip.tsx     # Tag chip, links to /search?tag=<slug>
+│   │   ├── TagChip.tsx     # Tag chip, links to /search#tag=<slug>
 │   │   ├── ClientRedirect.tsx # Client-side redirect used by the /tags stubs
 │   │   ├── latest/         # Home latest posts: LatestPosts, PostViews (four layouts), ViewSwitcher, Pager
 │   │   ├── search/         # Search UI (header trigger, dialog, results view)

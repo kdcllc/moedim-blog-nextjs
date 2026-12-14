@@ -20,5 +20,5 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
 
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
     const { tag: tagSlug } = await params;
-    return <ClientRedirect to={"/search?tag=" + encodeURIComponent(tagSlug)} />;
+    return <ClientRedirect to={"/search#tag=" + encodeURIComponent(tagSlug)} />;
 }

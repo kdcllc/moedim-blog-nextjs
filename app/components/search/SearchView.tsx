@@ -103,6 +103,21 @@ export default function SearchView() {
     [router, pathname],
   );
 
+  // Tag links point at /search#tag=<slug> so crawlers see one /search URL; turn the fragment into ?tag=.
+  useEffect(() => {
+    const applyHash = () => {
+      const slug = new URLSearchParams(window.location.hash.slice(1)).get('tag');
+      if (!slug) return;
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+      const sp = new URLSearchParams(window.location.search);
+      writeUrl({ q: sp.get('q') ?? '', tag: slug, sort: null });
+    };
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+  }, [writeUrl]);
+
   const onInput = (value: string) => {
     setText(value);
     if (timer.current) clearTimeout(timer.current);

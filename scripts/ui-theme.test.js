@@ -867,7 +867,7 @@ describe('Content page guards', () => {
     const index = read('app/tags/page.tsx')
     const detail = read('app/tags/[tag]/page.tsx')
     assert.match(index, /<ClientRedirect\s+to="\/search"\s*\/>/)
-    assert.match(detail, /<ClientRedirect\s+to=\{[^}]*\/search\?tag=/)
+    assert.match(detail, /<ClientRedirect\s+to=\{[^}]*\/search#tag=/)
     for (const src of [index, detail]) assert.match(src, /robots\s*:\s*\{\s*index\s*:\s*false/)
   })
   test('PostsService wraps getPostContent in cache(', () => {
