@@ -729,10 +729,16 @@ describe('Service worker: /search handling', () => {
 
 // ---------------------------------------------------------------- Wiring
 describe('Wiring', () => {
-  test('TagChip links to /search?tag=', () => {
+  test('TagChip links to /search#tag= (no crawlable ?tag= URL)', () => {
     const chip = read('app/components/TagChip.tsx')
-    assert.match(chip, /href=\{`\/search\?tag=\$\{tagToSlug\(tag\)\}`\}/)
+    assert.match(chip, /href=\{`\/search#tag=\$\{tagToSlug\(tag\)\}`\}/)
     assert.ok(!chip.includes('/tags/'))
+  })
+
+  test('SearchView turns #tag= into its URL state on mount and on hashchange', () => {
+    const view = read('app/components/search/SearchView.tsx')
+    assert.match(view, /window\.location\.hash[\s\S]*?\.get\('tag'\)/)
+    assert.match(view, /applyHash\(\);\s*window\.addEventListener\('hashchange', applyHash\)/)
   })
 
   test('NavLinks LINKS has /search and not /tags, and renders SearchTrigger', () => {
